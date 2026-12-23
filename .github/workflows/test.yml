@@ -16,6 +16,6 @@ jobs:
           python-version: '3.12'
           cache: pip
           cache-dependency-path: requirements.txt
-      - run: sudo apt-get update && sudo apt-get install -y tesseract-ocr tesseract-ocr-hin
+      - run: sudo apt-get update && sudo apt-get install -y tesseract-ocr tesseract-ocr-hin wamerican
       - run: pip install -r requirements.txt
       - run: python -m pytest -q
