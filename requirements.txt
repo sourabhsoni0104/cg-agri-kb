@@ -1,0 +1,44 @@
+# Python 3.12. scripts/setup.sh builds .venv and fetches OCR language data.
+
+# Core
+pyyaml>=6.0
+pandas>=2.0
+requests>=2.31
+truststore>=0.9      # TLS verification via the OS trust store (incomplete chains on gov sites)
+openpyxl>=3.1
+rapidfuzz>=3.0         # OCR tolerant district matching
+
+# Document tools
+pdfplumber>=0.11
+pypdf>=4.0
+pymupdf>=1.24          # rasterising scanned pages, text layer probe
+
+# OCR. Devanagari support required for the Hindi document path.
+# Tesseract binary plus hin.traineddata are fetched by scripts/setup.sh.
+pytesseract>=0.3.10
+Pillow>=10.0
+opencv-python-headless>=4.9   # table grid detection for scanned tables
+img2table>=1.2                # compared against our grid detector, see docs/pipeline
+
+# HTML
+beautifulsoup4>=4.12
+lxml>=5.0
+
+# Agent orchestration, evaluation and tracing
+langgraph>=0.2
+langsmith>=0.1
+agentevals>=0.0.9
+
+# Model and adapter training. Apple Silicon path: MLX runs the base model and
+# trains the QLoRA adapter on the 4 bit base. On CUDA machines the same adapter
+# recipe can be reproduced with transformers + peft + bitsandbytes.
+mlx-lm>=0.20; sys_platform == "darwin" and platform_machine == "arm64"
+
+# Analysis, maps and figures (v3). Maps are drawn with matplotlib and
+# shapely from GeoJSON in data/geo/, so no GDAL is needed.
+matplotlib>=3.8
+shapely>=2.0
+scipy>=1.11
+
+# Testing
+pytest>=8.0

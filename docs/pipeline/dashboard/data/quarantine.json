@@ -1,0 +1,18 @@
+[
+ {
+  "reason": "required_field_missing",
+  "rows": 51
+ },
+ {
+  "reason": "unit_missing_or_unknown",
+  "rows": 20
+ },
+ {
+  "reason": "district_unresolved",
+  "rows": 19
+ },
+ {
+  "reason": "no_measure",
+  "rows": 12
+ }
+]

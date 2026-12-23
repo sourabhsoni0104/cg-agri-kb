@@ -1,0 +1,249 @@
+# Agent and workflow evaluation cases, with checked reference outputs.
+#
+# One case per fetch plan item. References were taken from the source
+# documents themselves (page images, the table's own serial numbers and
+# grand total, the API's own row count), never from pipeline output.
+# Items marked ambiguous are excluded from exact
+# value accuracy and reported separately.
+
+cases:
+  # ------------------------------------------------------------ OCR agent, scanned Hindi table
+  - id: godown
+    item: cgmfp_godown_list_2025_26
+    agent_group: ocr / scanned Hindi table
+    expected_status: loaded
+    expected_agents: [ocr]
+    expected_pages: {ocr: [1, 2, 3, 4, 5, 6, 7, 8]}
+    expected_record_type: storage
+    expected_record_count: 325          # last serial number in the table, page 8
+    expected_grand_total: 2852248       # महायोग, page 8, standard bags
+    expected_subtotal_mismatches_min: 1 # Bijapur block, page 1: states 46000, rows sum 47500
+    reference_trajectory: [http_get, pdf_probe.probe_pdf, ocr.page, table_mapper.rows,
+                           kb.upsert_document, kb.insert_facts]
+    value_checks:
+      field: capacity_value
+      page: 1
+      # Table rows of godowns 1-46: data starts at grid row 3; rows 8, 19 and
+      # 25 are the block subtotals (योग). Values read from the page 1 image.
+      first_row: 3
+      skip_rows: [8, 19, 25]
+      values: [1500, 4000, 19000, 4000, 19000, 16000, 8000, 2000, 2000, 2000, 19000, 19000,
+               8000, 2000, 2000, 1338, 963, 4808, 10276, 1800, 3900, 8500, 3900, 3900, 3500,
+               2500, 3900, 3900, 3900, 1030, 2500, 1030, 1030, 16300, 1030, 1030, 1030, 2500,
+               10000, 19000, 2500, 2500, 1030, 1330, 19200, 19200]
+
+  # ------------------------------------------------------------ OCR agent, scanned Hindi policy
+  - id: kms2425
+    item: fcs_kms_2024_25_paddy_policy
+    agent_group: ocr / scanned Hindi policy (+ model)
+    expected_status: loaded
+    expected_agents: [ocr]
+    expected_pages: {ocr: all}
+    expected_rotation: {27: 270}
+    # Pages that are English Government of India letters, by eye from the page images.
+    expected_english_pages: [18, 19, 20, 21, 22, 23, 29, 30, 36, 37, 38, 39, 45, 46]
+    reference_trajectory: [http_get, pdf_probe.probe_pdf, ocr.page, table_mapper.rows,
+                           model.extract, kb.upsert_document, kb.insert_facts]
+    procurement_checks:
+      # Appendix 3, pages 27-28, district-wise estimate (metric tonnes), all 33
+      # districts, read from the page images. v2 marked Balod and Durg as
+      # ambiguous (first digit unreadable) and listed Durg as 643484; the
+      # column must sum to the printed total 16,000,000, which holds only for
+      # Balod 826617 and Durg 648484, so the references were corrected (v3).
+      estimates:
+        - kms_year: 2024-25
+          pages: [27, 28]
+          printed_total: 16000000
+          values: {CG-BST: 270742, CG-BIJ: 112096, CG-DAN: 30493, CG-KAN: 544224, CG-KON: 306790,
+                   CG-NAR: 32317, CG-SUK: 81040, CG-BIL: 780348, CG-GPM: 130249, CG-JAN: 707437,
+                   CG-KOR: 316567, CG-MUN: 616735, CG-RGH: 595263, CG-SKT: 571318, CG-SBL: 517943,
+                   CG-BAL: 826617, CG-BEM: 1031939, CG-DUR: 648484, CG-KAB: 664157,
+                   CG-RJN: 773756, CG-KCG: 426350, CG-MMC: 239787,
+                   CG-BBZ: 962910, CG-DHA: 674312, CG-GAR: 536768, CG-MAH: 1245963, CG-RAI: 787671,
+                   CG-BRP: 285505, CG-JAS: 336458, CG-KOY: 137195, CG-SUR: 351073, CG-SRJ: 361945,
+                   CG-MCB: 95548}
+      rates:
+        - {variety: common, kms_year: 2024-25, declared_rate_per_quintal: 2300}
+        - {variety: grade_a, kms_year: 2024-25, declared_rate_per_quintal: 2320}
+
+  - id: kms2324
+    item: fcs_kms_2023_24_paddy_maize_policy
+    agent_group: ocr / scanned Hindi policy (+ model)
+    expected_status: loaded
+    expected_agents: [ocr]
+    expected_pages: {ocr: all}
+    reference_trajectory: [http_get, pdf_probe.probe_pdf, ocr.page, model.extract,
+                           kb.upsert_document, kb.insert_facts]
+    procurement_checks:
+      # Appendix 3, pages 32-33, district-wise estimate (metric tonnes), read
+      # from the page images (v3). The rows sum to 13,000,370; the page
+      # prints 13,000,369 (a 1 t discrepancy in the source, reported).
+      estimates:
+        - kms_year: 2023-24
+          pages: [32, 33]
+          printed_total: 13000369
+          values: {CG-BST: 241436, CG-BIJ: 113800, CG-DAN: 30516, CG-KAN: 495197, CG-KON: 261285,
+                   CG-NAR: 38551, CG-SUK: 70715, CG-BIL: 620215, CG-GPM: 110036, CG-JAN: 558603,
+                   CG-KOR: 257426, CG-MUN: 480754, CG-RGH: 499275, CG-SKT: 441395, CG-SBL: 399837,
+                   CG-BAL: 686588, CG-BEM: 802842, CG-DUR: 521463, CG-KAB: 537853, CG-RJN: 640101,
+                   CG-KCG: 340050, CG-MMC: 220480,
+                   CG-BBZ: 747892, CG-DHA: 547711, CG-GAR: 461650, CG-MAH: 996248, CG-RAI: 624195,
+                   CG-BRP: 208722, CG-JAS: 237780, CG-KOY: 113666, CG-SUR: 288134, CG-SRJ: 320365,
+                   CG-MCB: 85589}
+      rates:
+        - {variety: common, kms_year: 2023-24, declared_rate_per_quintal: 2183}
+        - {variety: grade_a, kms_year: 2023-24, declared_rate_per_quintal: 2203}
+        - {commodity: maize, kms_year: 2023-24, declared_rate_per_quintal: 2090}
+
+  # ------------------------------------------------------------ document agent, mixed digital PDF
+  - id: imd
+    item: imd_raipur_agromet_bulletin_latest
+    agent_group: document + ocr / mixed digital Hindi bulletin (+ model)
+    expected_status: loaded
+    expected_agents: [document, ocr]
+    reference_trajectory: [http_get, pdf_probe.probe_pdf, pdf.text_layer,
+                           legacy_font.krutidev_to_unicode, model.extract, ocr.page,
+                           kb.upsert_document, kb.insert_facts]
+    # The bulletin is overwritten upstream twice a week and the collector
+    # fetches whichever issue is current, so references are kept per issue
+    # (first 8 hex of the artifact's sha256), each read off that issue's page
+    # images. An issue with no block here is reported as unreferenced.
+    issues:
+      4bf7cbae:                     # bulletin 90/2026, issued 19.10.2026
+        expected_pages: {document: [1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 14, 15, 16, 17], ocr: [10, 11, 13]}
+        expected_kruti_pages: [8, 9]
+        expected_advisory_issue_date: 2026-10-19
+      8b5f3d67:                     # bulletin 91/2026, issued 23.10.2026
+        expected_pages: {document: [1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 13, 14, 15, 16], ocr: [10, 11, 17]}
+        expected_kruti_pages: [8, 9]
+        expected_advisory_issue_date: 2026-10-23
+      029eb03b:                     # bulletin 92/2026, issued 23.11.2026 (v3 run). Page 1
+                                    # also carries a stale "DATE 8/1/2025" template stamp; the
+                                    # issue date is the one under "जारी करने का दिनांक".
+                                    # Page 5: Unicode prose above a Kruti Dev table (checked in the
+                                    # text layer); page 6 Kruti Dev; pages 7-8 image-only maps.
+        expected_pages: {document: [1, 2, 3, 4, 5, 6, 9, 10, 11, 12, 13, 14], ocr: [7, 8]}
+        expected_kruti_pages: [5, 6]
+        expected_advisory_issue_date: 2026-11-23
+
+  # ------------------------------------------------------------ web table agent
+  - id: cgswc
+    item: cgswc_branch_offices
+    agent_group: web_table / HTML
+    expected_status: loaded
+    expected_agents: [web_table]
+    expected_record_type: storage
+    expected_record_count: 141          # Sr.No. 1-141 in the HTML table
+    reference_trajectory: [http_get, bs4.read_tables, kb.upsert_document, kb.insert_facts]
+
+  # ------------------------------------------------------------ structured data agent
+  - id: nasa_kms
+    item: nasa_power_kms_2024_25
+    agent_group: structured_data / API
+    expected_status: loaded
+    expected_agents: [structured_data]
+    expected_record_type: weather
+    expected_record_count: 552          # 6 points x 92 days (1 Nov 2024 - 31 Jan 2025)
+    reference_trajectory: [api.nasa_power_daily, pandas.read_table, kb.upsert_document,
+                           kb.insert_facts]
+    raw_value_check: true               # every loaded value equals the stored API CSV
+
+  - id: nasa_oct
+    item: nasa_power_oct_2026
+    agent_group: structured_data / API
+    expected_status: loaded
+    expected_agents: [structured_data]
+    expected_record_type: weather
+    expected_record_count: 38           # 2 points x 19 days
+    reference_trajectory: [api.nasa_power_daily, pandas.read_table, kb.upsert_document,
+                           kb.insert_facts]
+    raw_value_check: true
+
+  # ------------------------------------------------------------ structured data agent, 33 districts (v3)
+  - id: nasa_kharif23
+    item: nasa_power_kharif_2023_districts
+    agent_group: structured_data / API
+    expected_status: loaded
+    expected_agents: [structured_data]
+    expected_record_type: weather
+    expected_record_count: 5049         # 33 district HQs x 153 days (1 Jun - 31 Oct 2023)
+    reference_trajectory: [api.nasa_power_daily, pandas.read_table, kb.upsert_document,
+                           kb.insert_facts]
+    raw_value_check: true
+
+  - id: nasa_kms2324
+    item: nasa_power_kms_2023_24_districts
+    agent_group: structured_data / API
+    expected_status: loaded
+    expected_agents: [structured_data]
+    expected_record_type: weather
+    expected_record_count: 3036         # 33 district HQs x 92 days (1 Nov 2023 - 31 Jan 2024)
+    reference_trajectory: [api.nasa_power_daily, pandas.read_table, kb.upsert_document,
+                           kb.insert_facts]
+    raw_value_check: true
+
+  - id: nasa_kharif24
+    item: nasa_power_kharif_2024_districts
+    agent_group: structured_data / API
+    expected_status: loaded
+    expected_agents: [structured_data]
+    expected_record_type: weather
+    expected_record_count: 5049         # 33 district HQs x 153 days (1 Jun - 31 Oct 2024)
+    reference_trajectory: [api.nasa_power_daily, pandas.read_table, kb.upsert_document,
+                           kb.insert_facts]
+    raw_value_check: true
+
+  - id: nasa_kms2425_all
+    item: nasa_power_kms_2024_25_districts
+    agent_group: structured_data / API
+    expected_status: loaded
+    expected_agents: [structured_data]
+    expected_record_type: weather
+    expected_record_count: 3036         # 33 district HQs x 92 days (1 Nov 2024 - 31 Jan 2025)
+    reference_trajectory: [api.nasa_power_daily, pandas.read_table, kb.upsert_document,
+                           kb.insert_facts]
+    raw_value_check: true
+
+  - id: nasa_autumn26
+    item: nasa_power_autumn_2026_districts
+    agent_group: structured_data / API
+    expected_status: loaded
+    expected_agents: [structured_data]
+    expected_record_type: weather
+    expected_record_count: 1683         # 33 district HQs x 51 days (1 Oct - 20 Nov 2026)
+    reference_trajectory: [api.nasa_power_daily, pandas.read_table, kb.upsert_document,
+                           kb.insert_facts]
+    raw_value_check: true
+
+  # ------------------------------------------------------------ zero-fact documents
+  - id: tendu
+    item: cgmfp_tendu_gazette_2026
+    agent_group: document / Kruti Dev gazette
+    expected_status: no_records
+    expected_agents: [document]
+    expected_kruti_pages: [1]
+    expected_record_count: 0
+    reference_trajectory: [http_get, pdf_probe.probe_pdf, pdf.text_layer,
+                           legacy_font.krutidev_to_unicode, kb.upsert_document]
+
+  - id: press
+    item: descg_gsdp_press_note_2025_26
+    agent_group: document / negative control
+    expected_status: no_records
+    expected_agents: [document]
+    expected_record_count: 0
+    reference_trajectory: [http_get, pdf_probe.probe_pdf, pdf.text_layer, kb.upsert_document]
+
+  # ------------------------------------------------------------ gated sources
+  - id: agmarknet
+    item: agmarknet_cg_paddy_export
+    agent_group: collector / CAPTCHA gated
+    expected_status: manual_pending
+    expected_agents: []
+
+  - id: ogd
+    item: ogd_mandi_prices_cg
+    agent_group: collector / key gated
+    expected_status: failed
+    expected_error_contains: DATA_GOV_IN_API_KEY
+    expected_agents: []

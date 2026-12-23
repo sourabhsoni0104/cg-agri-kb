@@ -1,0 +1,42 @@
+# Unseen document test: live extraction on at least 3 unseen documents, at
+# least one non-English.
+#
+# None of these documents appears in config/fetch_plan.yaml, in the held out
+# set, in the adapter training set, or was used while building or tuning the
+# pipeline. They were chosen on 26 October 2026 for being in scope or a
+# deliberate negative, and are processed with `--file`, the way any
+# new document would be. References below were read off the
+# page images AFTER the blind run, and every loaded row is checked against
+# the page (scripts/unseen_test.py writes the verification sheet).
+
+documents:
+  - id: des_msp_kharif_2026_27
+    url: "https://desagri.gov.in/wp-content/uploads/2026/05/Kharif-2026-27-English-Notification-website.pdf"
+    title: "MSP for Kharif crops, KMS 2026-27 (DES, Ministry of Agriculture)"
+    language: en
+    note: Scanned English table with faint rulings. National MSP, applies in Chhattisgarh.
+    expected:                       # in-scope facts the document states (page image)
+      - {record_type: procurement, commodity: paddy, variety: common, kms_year: 2026-27, declared_rate_per_quintal: 2441}
+      - {record_type: procurement, commodity: paddy, variety: grade_a, kms_year: 2026-27, declared_rate_per_quintal: 2461}
+      - {record_type: procurement, commodity: maize, kms_year: 2026-27, declared_rate_per_quintal: 2410}
+
+  - id: fcs_custom_milling_2024_25
+    url: "https://fcs.cg.gov.in/Documents/KMS%202024-25%20coustom%20milling%20neeti%20(1).pdf"
+    title: "खरीफ विपणन वर्ष 2024-25 कस्टम मिलिंग नीति (FCS custom milling policy)"
+    language: hi
+    note: 46 scanned Hindi pages. Milling policy; restates the procurement start date.
+    expected: []                    # filled from the page images after the blind run
+
+  - id: imd_raipur_press_2026_10_25
+    url: "https://mausam.imd.gov.in/raipur/mcdata/press.pdf"
+    title: "मौसम की प्रेस विज्ञप्ति, मौसम विज्ञान केंद्र रायपुर (IMD Raipur weather press release)"
+    language: mixed
+    note: Unicode Hindi with broken glyph mapping plus English; station observations and forecast. Refreshed daily upstream.
+    expected: []
+
+  - id: cgmfp_herbals_distribution_policy
+    url: "https://www.cgmfpfed.org/new/news_upload/Distributionpolicy.pdf"
+    title: "छत्तीसगढ़ हर्बल्स उत्पाद वितरण नीति (CGMFP Herbals distribution policy)"
+    language: hi
+    note: Negative control. Retail distribution of forest produce products; no procurement, price, storage or advisory facts for the four commodities.
+    expected: []

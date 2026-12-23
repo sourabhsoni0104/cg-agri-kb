@@ -1,0 +1,245 @@
+# Held out extraction evaluation set: ground truth.
+#
+# This file is the source artifact; the model
+# inputs in extraction_eval.jsonl are regenerated from it by
+# evaluation/build_eval_set.py, which reads each span through the SAME text
+# path the pipeline uses (OCR v6 for scans, text layer, Kruti Dev conversion),
+# so the model is evaluated on what it actually sees, OCR noise included.
+#
+# Labelling: every value below refers to the rendered page image of the
+# source document. Set verified_by on each item once it has been checked.
+# Unverified items are reported separately by the harness.
+#
+# Spans:
+#   page: true          the whole page text
+#   lines: [...]        lines containing each anchor, in order, joined: a
+#                       verbatim excerpt (section header + one advice bullet)
+#
+# None of these documents, pages or values is used for adapter training:
+# the training set is generated from templates (models/build_training_set.py)
+# and the harness checks n-gram overlap between the two before every run.
+
+# Verification (24 November 2026): every item, including the five negative
+# items, was checked value by value against the rendered page of its source
+# document (FCS policies pp. 1, 2, 5 and 49; CGMFP gazette p. 1; DESCG press
+# note p. 2; IMD bulletin 90/2026 pp. 2, 3, 4, 8, 9, including the AMFU
+# section each advisory page falls under). No label was changed. Two
+# judgement calls are recorded in the item notes (eval_p02, eval_a07).
+# Checked by S. K. Soni.
+
+defaults:
+  verified_by: "S. K. Soni (page-image check, 2026-11-24)"
+
+items:
+  # ===================================================== procurement, scanned Hindi (OCR)
+  - id: eval_p01
+    record_type: procurement
+    doc: fcs_kms_2024_25_paddy_policy
+    page: 1
+    span: {page: true}
+    language: hi
+    notes: Two MSP varieties and the paddy procurement window. Digits rely on the re-read (14 नवंबर).
+    ground_truth:
+      - {commodity: धान, district: null, kms_year: 2024-25, variety: कॉमन, declared_rate: 2300,
+         rate_unit: per_quintal, quantity: null, quantity_unit: null, quantity_kind: policy,
+         centre_count: null, season_start_date: 2024-11-14, season_end_date: 2025-01-31}
+      - {commodity: धान, district: null, kms_year: 2024-25, variety: ग्रेड ए, declared_rate: 2320,
+         rate_unit: per_quintal, quantity: null, quantity_unit: null, quantity_kind: policy,
+         centre_count: null, season_start_date: 2024-11-14, season_end_date: 2025-01-31}
+
+  - id: eval_p02
+    record_type: procurement
+    doc: fcs_kms_2024_25_paddy_policy
+    page: 2
+    span: {page: true}
+    language: hi
+    notes: Centre count belongs to the previous season (2023-24); the estimate to 2024-25. 160 needs the leading digit re-read. The 56 mandi and 85 sub-mandi yards on the same page are premises used as centres, not a second count, so they are not labelled.
+    ground_truth:
+      - {commodity: धान, district: null, kms_year: 2023-24, variety: null, declared_rate: null,
+         rate_unit: null, quantity: null, quantity_unit: null, quantity_kind: actual,
+         centre_count: 2739, season_start_date: null, season_end_date: null}
+      - {commodity: धान, district: null, kms_year: 2024-25, variety: null, declared_rate: null,
+         rate_unit: null, quantity: 160, quantity_unit: lakh_metric_tonne, quantity_kind: estimated,
+         centre_count: null, season_start_date: null, season_end_date: null}
+
+  - id: eval_p03
+    record_type: procurement
+    doc: fcs_kms_2023_24_paddy_maize_policy
+    page: 1
+    span: {page: true}
+    language: hi
+    notes: Three rates, two commodities with different procurement windows.
+    ground_truth:
+      - {commodity: धान, district: null, kms_year: 2023-24, variety: कॉमन, declared_rate: 2183,
+         rate_unit: per_quintal, quantity: null, quantity_unit: null, quantity_kind: policy,
+         centre_count: null, season_start_date: 2023-11-01, season_end_date: 2024-01-31}
+      - {commodity: धान, district: null, kms_year: 2023-24, variety: ग्रेड ए, declared_rate: 2203,
+         rate_unit: per_quintal, quantity: null, quantity_unit: null, quantity_kind: policy,
+         centre_count: null, season_start_date: 2023-11-01, season_end_date: 2024-01-31}
+      - {commodity: मक्का, district: null, kms_year: 2023-24, variety: null, declared_rate: 2090,
+         rate_unit: per_quintal, quantity: null, quantity_unit: null, quantity_kind: policy,
+         centre_count: null, season_start_date: 2023-11-01, season_end_date: 2024-02-28}
+
+  - id: eval_p04
+    record_type: procurement
+    doc: fcs_kms_2023_24_paddy_maize_policy
+    page: 2
+    span: {page: true}
+    language: hi
+    ground_truth:
+      - {commodity: धान, district: null, kms_year: 2022-23, variety: null, declared_rate: null,
+         rate_unit: null, quantity: null, quantity_unit: null, quantity_kind: actual,
+         centre_count: 2617, season_start_date: null, season_end_date: null}
+      - {commodity: धान, district: null, kms_year: 2023-24, variety: null, declared_rate: null,
+         rate_unit: null, quantity: 130, quantity_unit: lakh_metric_tonne, quantity_kind: estimated,
+         centre_count: null, season_start_date: null, season_end_date: null}
+      - {commodity: मक्का, district: null, kms_year: 2023-24, variety: null, declared_rate: null,
+         rate_unit: null, quantity: 10000, quantity_unit: metric_tonne, quantity_kind: estimated,
+         centre_count: null, season_start_date: null, season_end_date: null}
+
+  # ===================================================== negatives: numbers, but nothing to store
+  - id: eval_n01
+    record_type: procurement
+    doc: fcs_kms_2024_25_paddy_policy
+    page: 5
+    span: {page: true}
+    language: hi
+    notes: Gunny bag policy (50:50 ratio, 0.30 lakh bales). No procurement quantity, rate or centre count.
+    ground_truth: []
+
+  - id: eval_n02
+    record_type: procurement
+    doc: fcs_kms_2023_24_paddy_maize_policy
+    page: 49
+    span: {page: true}
+    language: en
+    notes: English Government of India letter (2017 usage charges for gunny bags), noisy OCR.
+    ground_truth: []
+
+  - id: eval_n03
+    record_type: procurement
+    doc: cgmfp_tendu_gazette_2026
+    page: 1
+    span: {page: true}
+    language: hi
+    notes: Kruti Dev text layer, converted. Essential services order for the 2026 tendu season; no rate.
+    ground_truth: []
+
+  - id: eval_n04
+    record_type: procurement
+    doc: descg_gsdp_press_note_2025_26
+    page: 2
+    span: {page: true}
+    language: hi
+    notes: GSDP press note, Kruti Dev converted. Economic aggregates, no procurement facts.
+    ground_truth: []
+
+  # ===================================================== advisories, digital PDF (IMD Raipur bulletin 90/2026)
+  - id: eval_a01
+    record_type: advisories
+    doc: imd_raipur_agromet_bulletin_latest@4bf7cbae   # bulletin 90/2026, pinned
+    page: 8
+    span: {lines: ["एएमएफयू जग", "धान की बाली अवस्था में हरा माहु", "आक्रमण बहुत होता", "के लिए ब्युपरोफेजीन", "800 मिली"]}
+    language: hi
+    context: {document_date: 2026-10-19}
+    notes: Kruti Dev page, converted. Pest advice for paddy, six Bastar division districts.
+    ground_truth:
+      - {districts: [बस्तर, कोंडागांव, सुकमा, दंतेवाड़ा, बीजापुर, नारायणपुर], commodity: धान,
+         issue_date: 2026-10-19, valid_until: null, advisory_type: pest,
+         summary_text: "धान की बाली अवस्था में हरा माहु के नियंत्रण के लिए ब्युपरोफेजीन 25 प्रतिशत एस सी 800 मिली/हेक्टेयर का प्रयोग करें"}
+
+  - id: eval_a02
+    record_type: advisories
+    doc: imd_raipur_agromet_bulletin_latest@4bf7cbae   # bulletin 90/2026, pinned
+    page: 8
+    span: {lines: ["एएमएफयू जग", "धान की फसल में बाली निकलते समय", "पानी की कोई कमी न होने"]}
+    language: hi
+    context: {document_date: 2026-10-19}
+    ground_truth:
+      - {districts: [बस्तर, कोंडागांव, सुकमा, दंतेवाड़ा, बीजापुर, नारायणपुर], commodity: धान,
+         issue_date: 2026-10-19, valid_until: null, advisory_type: irrigation,
+         summary_text: "धान में बाली निकलते, दाने भरते व पकते समय पानी की कमी न होने दें"}
+
+  - id: eval_a03
+    record_type: advisories
+    doc: imd_raipur_agromet_bulletin_latest@4bf7cbae   # bulletin 90/2026, pinned
+    page: 8
+    span: {lines: ["एएमएफयू जग", "वर्षा के समय या वर्षा होने की स्थिति", "प्रकार के कीटनाशकों"]}
+    language: hi
+    context: {document_date: 2026-10-19}
+    ground_truth:
+      - {districts: [बस्तर, कोंडागांव, सुकमा, दंतेवाड़ा, बीजापुर, नारायणपुर], commodity: null,
+         issue_date: 2026-10-19, valid_until: null, advisory_type: weather,
+         summary_text: "वर्षा के समय फसलों पर कीटनाशकों या नींदानाशकों का छिड़काव न करें"}
+
+  - id: eval_a04
+    record_type: advisories
+    doc: imd_raipur_agromet_bulletin_latest@4bf7cbae   # bulletin 90/2026, pinned
+    page: 9
+    span: {lines: ["जिन क्षेत्रों में लघु धान्य फसलें परिपक्व", "हो गयी हो उन क्षेत्रों में फसलों की शीघ्र", "कटाई करे एवं सुरक्षित स्थान में भण्डारण"]}
+    language: hi
+    context: {document_date: 2026-10-19, document_districts: [बस्तर, कोंडागांव, सुकमा, दंतेवाड़ा, बीजापुर, नारायणपुर]}
+    notes: No district line in the span; the AMFU districts come from context.
+    ground_truth:
+      - {districts: [बस्तर, कोंडागांव, सुकमा, दंतेवाड़ा, बीजापुर, नारायणपुर], commodity: लघु धान्य,
+         issue_date: 2026-10-19, valid_until: null, advisory_type: harvest,
+         summary_text: "परिपक्व लघु धान्य फसलों की शीघ्र कटाई कर सुरक्षित स्थान में भण्डारण करें"}
+
+  - id: eval_a05
+    record_type: advisories
+    doc: imd_raipur_agromet_bulletin_latest@4bf7cbae   # bulletin 90/2026, pinned
+    page: 9
+    span: {lines: ["अरहर की बुवाई के लिए", "(N:P:K)", "प्रति हेक्टेयर दर से"]}
+    language: hi
+    context: {document_date: 2026-10-19, document_districts: [बस्तर, कोंडागांव, सुकमा, दंतेवाड़ा, बीजापुर, नारायणपुर]}
+    ground_truth:
+      - {districts: [बस्तर, कोंडागांव, सुकमा, दंतेवाड़ा, बीजापुर, नारायणपुर], commodity: अरहर,
+         issue_date: 2026-10-19, valid_until: null, advisory_type: nutrient,
+         summary_text: "अरहर में उर्वरकों की अनुशंसित मात्रा 20-25:45-50:15-20 (N:P:K) एवं जिंक सल्फेट 25 किलोग्राम प्रति हेक्टेयर दें"}
+
+  - id: eval_a06
+    record_type: advisories
+    doc: imd_raipur_agromet_bulletin_latest@4bf7cbae   # bulletin 90/2026, pinned
+    page: 2
+    span: {lines: ["एएमएफयू अम्ब", "ककसानों को सलाह द  जाती है कक शुष्प्क मौसम", "रखें। भंडारण से पहले"]}
+    language: hi
+    context: {document_date: 2026-10-19}
+    notes: Unicode text layer with broken glyph mapping (ककसानों, जर्पुर, कोररया). Districts must still resolve.
+    ground_truth:
+      - {districts: [सरगुजा, बलरामपुर, जशपुर, सूरजपुर, कोरिया], commodity: धान,
+         issue_date: 2026-10-19, valid_until: null, advisory_type: harvest,
+         summary_text: "शुष्क मौसम में परिपक्व धान एवं अन्य खरीफ फसलों की कटाई जारी रखें और भंडारण से पहले उपज को सुखाएं"}
+
+  - id: eval_a07
+    record_type: advisories
+    notes: The page's "भूरा एकफड (Brown Aphid)" is the broken glyph form of एफिड; the summary uses भूरा माहू.
+    doc: imd_raipur_agromet_bulletin_latest@4bf7cbae   # bulletin 90/2026, pinned
+    page: 3
+    span: {lines: ["खड़ी फसल में पणलगुच्छ माइट", "की तनगरानी करें। आवचयकता"]}
+    language: hi
+    context: {document_date: 2026-10-19, document_districts: [सरगुजा, बलरामपुर, जशपुर, सूरजपुर, कोरिया]}
+    ground_truth:
+      - {districts: [सरगुजा, बलरामपुर, जशपुर, सूरजपुर, कोरिया], commodity: धान,
+         issue_date: 2026-10-19, valid_until: null, advisory_type: pest,
+         summary_text: "खड़ी फसल में पेनिकल माइट, भूरा माहू तथा ब्लास्ट रोग के लक्षणों की निगरानी करें"}
+
+  - id: eval_a08
+    record_type: advisories
+    doc: imd_raipur_agromet_bulletin_latest@4bf7cbae   # bulletin 90/2026, pinned
+    page: 4
+    span: {lines: ["तना छेदक (Stem Borer)", "वयस्क पतंगों की तनगरानी", "तनयंत्रण उपाय अपनाएााँ।"]}
+    language: hi
+    context: {document_date: 2026-10-19, document_districts: [सरगुजा, बलरामपुर, जशपुर, सूरजपुर, कोरिया]}
+    ground_truth:
+      - {districts: [सरगुजा, बलरामपुर, जशपुर, सूरजपुर, कोरिया], commodity: धान,
+         issue_date: 2026-10-19, valid_until: null, advisory_type: pest,
+         summary_text: "तना छेदक की निगरानी करें और वयस्क पतंगों के लिए फेरोमोन ट्रैप लगाएं"}
+
+  - id: eval_a09
+    record_type: advisories
+    doc: descg_gsdp_press_note_2025_26
+    page: 2
+    span: {page: true}
+    language: hi
+    notes: Negative for advisories.
+    ground_truth: []

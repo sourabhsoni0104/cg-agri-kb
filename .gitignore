@@ -1,0 +1,39 @@
+# Environments
+.venv/
+.venv-exp/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+
+# Secrets
+.env
+
+# Collected and derived data. Large files go to designated storage, the
+# manifest stays in git. See data/README.md.
+data/raw/
+data/processed/
+data/sentinel/
+data/tessdata/
+data/unseen/
+
+# Runtime databases and traces are rebuilt by the pipeline. The published
+# snapshot lives under db/snapshots/ and is tracked.
+*.db
+*.db-journal
+!db/snapshots/*.db
+runs/
+
+# Model weights
+models/adapters/*/
+!models/adapters/.gitkeep
+
+# Editor and local tool state
+.vscode/
+.specstory/
+q.sql
+
+~$*
+.assets/
+backups/
+* - Repaired.*

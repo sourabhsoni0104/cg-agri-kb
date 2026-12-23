@@ -1,0 +1,1633 @@
+{
+  "model_view": {
+    "records": 23,
+    "exact_match": 0.0435,
+    "field_accuracy": 0.3784,
+    "precision": 0.292,
+    "recall": 0.396,
+    "f1": 0.3361,
+    "numeric_accuracy": 0.2,
+    "schema_validity": 1.0,
+    "counts": {
+      "records": 23,
+      "exact_matches": 1,
+      "fields_total": 222,
+      "fields_correct": 84,
+      "true_positive": 40,
+      "false_positive": 97,
+      "false_negative": 61,
+      "numeric_total": 10,
+      "numeric_correct": 2,
+      "schema_valid": 23
+    },
+    "per_field_accuracy": {
+      "procurement.commodity": 0.2143,
+      "procurement.district": 0.4286,
+      "procurement.kms_year": 0.2857,
+      "procurement.variety": 0.4286,
+      "procurement.declared_rate": 0.3571,
+      "procurement.rate_unit": 0.2857,
+      "procurement.quantity": 0.3571,
+      "procurement.quantity_unit": 0.4286,
+      "procurement.quantity_kind": 0.0,
+      "procurement.centre_count": 0.2857,
+      "procurement.season_start_date": 0.2857,
+      "procurement.season_end_date": 0.3571,
+      "advisories.districts": 0.6667,
+      "advisories.commodity": 0.2222,
+      "advisories.issue_date": 0.7778,
+      "advisories.valid_until": 0.8889,
+      "advisories.advisory_type": 0.3333,
+      "advisories.summary_text": 0.6667
+    },
+    "by_record_type": {
+      "procurement": {
+        "records": 14,
+        "exact_match": 0.0,
+        "field_accuracy": 0.3095,
+        "precision": 0.1667,
+        "recall": 0.2581,
+        "f1": 0.2025,
+        "numeric_accuracy": 0.2,
+        "schema_validity": 1.0,
+        "counts": {
+          "records": 14,
+          "exact_matches": 0,
+          "fields_total": 168,
+          "fields_correct": 52,
+          "true_positive": 16,
+          "false_positive": 80,
+          "false_negative": 46,
+          "numeric_total": 10,
+          "numeric_correct": 2,
+          "schema_valid": 14
+        },
+        "per_field_accuracy": {
+          "commodity": 0.2143,
+          "district": 0.4286,
+          "kms_year": 0.2857,
+          "variety": 0.4286,
+          "declared_rate": 0.3571,
+          "rate_unit": 0.2857,
+          "quantity": 0.3571,
+          "quantity_unit": 0.4286,
+          "quantity_kind": 0.0,
+          "centre_count": 0.2857,
+          "season_start_date": 0.2857,
+          "season_end_date": 0.3571
+        }
+      },
+      "advisories": {
+        "records": 9,
+        "exact_match": 0.1111,
+        "field_accuracy": 0.5926,
+        "precision": 0.5854,
+        "recall": 0.6154,
+        "f1": 0.6,
+        "numeric_accuracy": 0.0,
+        "schema_validity": 1.0,
+        "counts": {
+          "records": 9,
+          "exact_matches": 1,
+          "fields_total": 54,
+          "fields_correct": 32,
+          "true_positive": 24,
+          "false_positive": 17,
+          "false_negative": 15,
+          "numeric_total": 0,
+          "numeric_correct": 0,
+          "schema_valid": 9
+        },
+        "per_field_accuracy": {
+          "districts": 0.6667,
+          "commodity": 0.2222,
+          "issue_date": 0.7778,
+          "valid_until": 0.8889,
+          "advisory_type": 0.3333,
+          "summary_text": 0.6667
+        }
+      }
+    },
+    "item_exact_match": 0.0588,
+    "record_precision": 0.0625,
+    "record_recall": 0.0556,
+    "negative_hallucination_rate": 1.0,
+    "per_item": [
+      {
+        "id": "eval_p01",
+        "record_type": "procurement",
+        "truth": 2,
+        "pred": 1,
+        "missed": 1,
+        "invented": 0,
+        "exact": false,
+        "verified": true
+      },
+      {
+        "id": "eval_p02",
+        "record_type": "procurement",
+        "truth": 2,
+        "pred": 1,
+        "missed": 1,
+        "invented": 0,
+        "exact": false,
+        "verified": true
+      },
+      {
+        "id": "eval_p03",
+        "record_type": "procurement",
+        "truth": 3,
+        "pred": 1,
+        "missed": 2,
+        "invented": 0,
+        "exact": false,
+        "verified": true
+      },
+      {
+        "id": "eval_p04",
+        "record_type": "procurement",
+        "truth": 3,
+        "pred": 1,
+        "missed": 2,
+        "invented": 0,
+        "exact": false,
+        "verified": true
+      },
+      {
+        "id": "eval_n01",
+        "record_type": "procurement",
+        "truth": 0,
+        "pred": 1,
+        "missed": 0,
+        "invented": 1,
+        "exact": false,
+        "verified": true
+      },
+      {
+        "id": "eval_n02",
+        "record_type": "procurement",
+        "truth": 0,
+        "pred": 1,
+        "missed": 0,
+        "invented": 1,
+        "exact": false,
+        "verified": true
+      },
+      {
+        "id": "eval_n03",
+        "record_type": "procurement",
+        "truth": 0,
+        "pred": 1,
+        "missed": 0,
+        "invented": 1,
+        "exact": false,
+        "verified": true
+      },
+      {
+        "id": "eval_n04",
+        "record_type": "procurement",
+        "truth": 0,
+        "pred": 1,
+        "missed": 0,
+        "invented": 1,
+        "exact": false,
+        "verified": true
+      },
+      {
+        "id": "eval_a01",
+        "record_type": "advisories",
+        "truth": 1,
+        "pred": 1,
+        "missed": 0,
+        "invented": 0,
+        "exact": true,
+        "verified": true
+      },
+      {
+        "id": "eval_a02",
+        "record_type": "advisories",
+        "truth": 1,
+        "pred": 1,
+        "missed": 0,
+        "invented": 0,
+        "exact": false,
+        "verified": true
+      },
+      {
+        "id": "eval_a03",
+        "record_type": "advisories",
+        "truth": 1,
+        "pred": 1,
+        "missed": 0,
+        "invented": 0,
+        "exact": false,
+        "verified": true
+      },
+      {
+        "id": "eval_a04",
+        "record_type": "advisories",
+        "truth": 1,
+        "pred": 1,
+        "missed": 0,
+        "invented": 0,
+        "exact": false,
+        "verified": true
+      },
+      {
+        "id": "eval_a05",
+        "record_type": "advisories",
+        "truth": 1,
+        "pred": 0,
+        "missed": 1,
+        "invented": 0,
+        "exact": false,
+        "verified": true
+      },
+      {
+        "id": "eval_a06",
+        "record_type": "advisories",
+        "truth": 1,
+        "pred": 1,
+        "missed": 0,
+        "invented": 0,
+        "exact": false,
+        "verified": true
+      },
+      {
+        "id": "eval_a07",
+        "record_type": "advisories",
+        "truth": 1,
+        "pred": 1,
+        "missed": 0,
+        "invented": 0,
+        "exact": false,
+        "verified": true
+      },
+      {
+        "id": "eval_a08",
+        "record_type": "advisories",
+        "truth": 1,
+        "pred": 1,
+        "missed": 0,
+        "invented": 0,
+        "exact": false,
+        "verified": true
+      },
+      {
+        "id": "eval_a09",
+        "record_type": "advisories",
+        "truth": 0,
+        "pred": 1,
+        "missed": 0,
+        "invented": 1,
+        "exact": false,
+        "verified": true
+      }
+    ]
+  },
+  "pipeline_view": {
+    "records": 22,
+    "exact_match": 0.0455,
+    "field_accuracy": 0.537,
+    "precision": 0.4384,
+    "recall": 0.3168,
+    "f1": 0.3678,
+    "numeric_accuracy": 0.2,
+    "schema_validity": 1.0,
+    "counts": {
+      "records": 22,
+      "exact_matches": 1,
+      "fields_total": 216,
+      "fields_correct": 116,
+      "true_positive": 32,
+      "false_positive": 41,
+      "false_negative": 69,
+      "numeric_total": 10,
+      "numeric_correct": 2,
+      "schema_valid": 22
+    },
+    "per_field_accuracy": {
+      "procurement.commodity": 0.2143,
+      "procurement.district": 0.7857,
+      "procurement.kms_year": 0.2857,
+      "procurement.variety": 0.7857,
+      "procurement.declared_rate": 0.7143,
+      "procurement.rate_unit": 0.5714,
+      "procurement.quantity": 0.5714,
+      "procurement.quantity_unit": 0.5,
+      "procurement.quantity_kind": 0.1429,
+      "procurement.centre_count": 0.7143,
+      "procurement.season_start_date": 0.5714,
+      "procurement.season_end_date": 0.6429,
+      "advisories.districts": 0.5,
+      "advisories.commodity": 0.125,
+      "advisories.issue_date": 0.625,
+      "advisories.valid_until": 1.0,
+      "advisories.advisory_type": 0.375,
+      "advisories.summary_text": 0.5
+    },
+    "by_record_type": {
+      "procurement": {
+        "records": 14,
+        "exact_match": 0.0,
+        "field_accuracy": 0.5417,
+        "precision": 0.3125,
+        "recall": 0.2419,
+        "f1": 0.2727,
+        "numeric_accuracy": 0.2,
+        "schema_validity": 1.0,
+        "counts": {
+          "records": 14,
+          "exact_matches": 0,
+          "fields_total": 168,
+          "fields_correct": 91,
+          "true_positive": 15,
+          "false_positive": 33,
+          "false_negative": 47,
+          "numeric_total": 10,
+          "numeric_correct": 2,
+          "schema_valid": 14
+        },
+        "per_field_accuracy": {
+          "commodity": 0.2143,
+          "district": 0.7857,
+          "kms_year": 0.2857,
+          "variety": 0.7857,
+          "declared_rate": 0.7143,
+          "rate_unit": 0.5714,
+          "quantity": 0.5714,
+          "quantity_unit": 0.5,
+          "quantity_kind": 0.1429,
+          "centre_count": 0.7143,
+          "season_start_date": 0.5714,
+          "season_end_date": 0.6429
+        }
+      },
+      "advisories": {
+        "records": 8,
+        "exact_match": 0.125,
+        "field_accuracy": 0.5208,
+        "precision": 0.68,
+        "recall": 0.4359,
+        "f1": 0.5312,
+        "numeric_accuracy": 0.0,
+        "schema_validity": 1.0,
+        "counts": {
+          "records": 8,
+          "exact_matches": 1,
+          "fields_total": 48,
+          "fields_correct": 25,
+          "true_positive": 17,
+          "false_positive": 8,
+          "false_negative": 22,
+          "numeric_total": 0,
+          "numeric_correct": 0,
+          "schema_valid": 8
+        },
+        "per_field_accuracy": {
+          "districts": 0.5,
+          "commodity": 0.125,
+          "issue_date": 0.625,
+          "valid_until": 1.0,
+          "advisory_type": 0.375,
+          "summary_text": 0.5
+        }
+      }
+    },
+    "item_exact_match": 0.1176,
+    "record_precision": 0.0769,
+    "record_recall": 0.0556,
+    "negative_hallucination_rate": 0.8,
+    "per_item": [
+      {
+        "id": "eval_p01",
+        "record_type": "procurement",
+        "truth": 2,
+        "pred": 1,
+        "missed": 1,
+        "invented": 0,
+        "exact": false,
+        "verified": true
+      },
+      {
+        "id": "eval_p02",
+        "record_type": "procurement",
+        "truth": 2,
+        "pred": 1,
+        "missed": 1,
+        "invented": 0,
+        "exact": false,
+        "verified": true
+      },
+      {
+        "id": "eval_p03",
+        "record_type": "procurement",
+        "truth": 3,
+        "pred": 1,
+        "missed": 2,
+        "invented": 0,
+        "exact": false,
+        "verified": true
+      },
+      {
+        "id": "eval_p04",
+        "record_type": "procurement",
+        "truth": 3,
+        "pred": 1,
+        "missed": 2,
+        "invented": 0,
+        "exact": false,
+        "verified": true
+      },
+      {
+        "id": "eval_n01",
+        "record_type": "procurement",
+        "truth": 0,
+        "pred": 1,
+        "missed": 0,
+        "invented": 1,
+        "exact": false,
+        "verified": true
+      },
+      {
+        "id": "eval_n02",
+        "record_type": "procurement",
+        "truth": 0,
+        "pred": 1,
+        "missed": 0,
+        "invented": 1,
+        "exact": false,
+        "verified": true
+      },
+      {
+        "id": "eval_n03",
+        "record_type": "procurement",
+        "truth": 0,
+        "pred": 1,
+        "missed": 0,
+        "invented": 1,
+        "exact": false,
+        "verified": true
+      },
+      {
+        "id": "eval_n04",
+        "record_type": "procurement",
+        "truth": 0,
+        "pred": 1,
+        "missed": 0,
+        "invented": 1,
+        "exact": false,
+        "verified": true
+      },
+      {
+        "id": "eval_a01",
+        "record_type": "advisories",
+        "truth": 1,
+        "pred": 1,
+        "missed": 0,
+        "invented": 0,
+        "exact": true,
+        "verified": true
+      },
+      {
+        "id": "eval_a02",
+        "record_type": "advisories",
+        "truth": 1,
+        "pred": 0,
+        "missed": 1,
+        "invented": 0,
+        "exact": false,
+        "verified": true
+      },
+      {
+        "id": "eval_a03",
+        "record_type": "advisories",
+        "truth": 1,
+        "pred": 1,
+        "missed": 0,
+        "invented": 0,
+        "exact": false,
+        "verified": true
+      },
+      {
+        "id": "eval_a04",
+        "record_type": "advisories",
+        "truth": 1,
+        "pred": 0,
+        "missed": 1,
+        "invented": 0,
+        "exact": false,
+        "verified": true
+      },
+      {
+        "id": "eval_a05",
+        "record_type": "advisories",
+        "truth": 1,
+        "pred": 0,
+        "missed": 1,
+        "invented": 0,
+        "exact": false,
+        "verified": true
+      },
+      {
+        "id": "eval_a06",
+        "record_type": "advisories",
+        "truth": 1,
+        "pred": 1,
+        "missed": 0,
+        "invented": 0,
+        "exact": false,
+        "verified": true
+      },
+      {
+        "id": "eval_a07",
+        "record_type": "advisories",
+        "truth": 1,
+        "pred": 1,
+        "missed": 0,
+        "invented": 0,
+        "exact": false,
+        "verified": true
+      },
+      {
+        "id": "eval_a08",
+        "record_type": "advisories",
+        "truth": 1,
+        "pred": 1,
+        "missed": 0,
+        "invented": 0,
+        "exact": false,
+        "verified": true
+      },
+      {
+        "id": "eval_a09",
+        "record_type": "advisories",
+        "truth": 0,
+        "pred": 0,
+        "missed": 0,
+        "invented": 0,
+        "exact": true,
+        "verified": true
+      }
+    ]
+  },
+  "validated_view": {
+    "records": 18,
+    "exact_match": 0.0556,
+    "field_accuracy": 0.5238,
+    "precision": 0.6512,
+    "recall": 0.2772,
+    "f1": 0.3889,
+    "numeric_accuracy": 0.2,
+    "schema_validity": 1.0,
+    "counts": {
+      "records": 18,
+      "exact_matches": 1,
+      "fields_total": 168,
+      "fields_correct": 88,
+      "true_positive": 28,
+      "false_positive": 15,
+      "false_negative": 73,
+      "numeric_total": 10,
+      "numeric_correct": 2,
+      "schema_valid": 18
+    },
+    "per_field_accuracy": {
+      "procurement.commodity": 0.2,
+      "procurement.district": 0.8,
+      "procurement.kms_year": 0.2,
+      "procurement.variety": 0.8,
+      "procurement.declared_rate": 0.7,
+      "procurement.rate_unit": 0.5,
+      "procurement.quantity": 0.6,
+      "procurement.quantity_unit": 0.5,
+      "procurement.quantity_kind": 0.0,
+      "procurement.centre_count": 0.7,
+      "procurement.season_start_date": 0.6,
+      "procurement.season_end_date": 0.7,
+      "advisories.districts": 0.5,
+      "advisories.commodity": 0.125,
+      "advisories.issue_date": 0.625,
+      "advisories.valid_until": 1.0,
+      "advisories.advisory_type": 0.375,
+      "advisories.summary_text": 0.5
+    },
+    "by_record_type": {
+      "procurement": {
+        "records": 10,
+        "exact_match": 0.0,
+        "field_accuracy": 0.525,
+        "precision": 0.6111,
+        "recall": 0.1774,
+        "f1": 0.275,
+        "numeric_accuracy": 0.2,
+        "schema_validity": 1.0,
+        "counts": {
+          "records": 10,
+          "exact_matches": 0,
+          "fields_total": 120,
+          "fields_correct": 63,
+          "true_positive": 11,
+          "false_positive": 7,
+          "false_negative": 51,
+          "numeric_total": 10,
+          "numeric_correct": 2,
+          "schema_valid": 10
+        },
+        "per_field_accuracy": {
+          "commodity": 0.2,
+          "district": 0.8,
+          "kms_year": 0.2,
+          "variety": 0.8,
+          "declared_rate": 0.7,
+          "rate_unit": 0.5,
+          "quantity": 0.6,
+          "quantity_unit": 0.5,
+          "quantity_kind": 0.0,
+          "centre_count": 0.7,
+          "season_start_date": 0.6,
+          "season_end_date": 0.7
+        }
+      },
+      "advisories": {
+        "records": 8,
+        "exact_match": 0.125,
+        "field_accuracy": 0.5208,
+        "precision": 0.68,
+        "recall": 0.4359,
+        "f1": 0.5312,
+        "numeric_accuracy": 0.0,
+        "schema_validity": 1.0,
+        "counts": {
+          "records": 8,
+          "exact_matches": 1,
+          "fields_total": 48,
+          "fields_correct": 25,
+          "true_positive": 17,
+          "false_positive": 8,
+          "false_negative": 22,
+          "numeric_total": 0,
+          "numeric_correct": 0,
+          "schema_valid": 8
+        },
+        "per_field_accuracy": {
+          "districts": 0.5,
+          "commodity": 0.125,
+          "issue_date": 0.625,
+          "valid_until": 1.0,
+          "advisory_type": 0.375,
+          "summary_text": 0.5
+        }
+      }
+    },
+    "item_exact_match": 0.3529,
+    "record_precision": 0.1429,
+    "record_recall": 0.0556,
+    "negative_hallucination_rate": 0.0,
+    "per_item": [
+      {
+        "id": "eval_p01",
+        "record_type": "procurement",
+        "truth": 2,
+        "pred": 1,
+        "missed": 1,
+        "invented": 0,
+        "exact": false,
+        "verified": true
+      },
+      {
+        "id": "eval_p02",
+        "record_type": "procurement",
+        "truth": 2,
+        "pred": 0,
+        "missed": 2,
+        "invented": 0,
+        "exact": false,
+        "verified": true
+      },
+      {
+        "id": "eval_p03",
+        "record_type": "procurement",
+        "truth": 3,
+        "pred": 1,
+        "missed": 2,
+        "invented": 0,
+        "exact": false,
+        "verified": true
+      },
+      {
+        "id": "eval_p04",
+        "record_type": "procurement",
+        "truth": 3,
+        "pred": 0,
+        "missed": 3,
+        "invented": 0,
+        "exact": false,
+        "verified": true
+      },
+      {
+        "id": "eval_n01",
+        "record_type": "procurement",
+        "truth": 0,
+        "pred": 0,
+        "missed": 0,
+        "invented": 0,
+        "exact": true,
+        "verified": true
+      },
+      {
+        "id": "eval_n02",
+        "record_type": "procurement",
+        "truth": 0,
+        "pred": 0,
+        "missed": 0,
+        "invented": 0,
+        "exact": true,
+        "verified": true
+      },
+      {
+        "id": "eval_n03",
+        "record_type": "procurement",
+        "truth": 0,
+        "pred": 0,
+        "missed": 0,
+        "invented": 0,
+        "exact": true,
+        "verified": true
+      },
+      {
+        "id": "eval_n04",
+        "record_type": "procurement",
+        "truth": 0,
+        "pred": 0,
+        "missed": 0,
+        "invented": 0,
+        "exact": true,
+        "verified": true
+      },
+      {
+        "id": "eval_a01",
+        "record_type": "advisories",
+        "truth": 1,
+        "pred": 1,
+        "missed": 0,
+        "invented": 0,
+        "exact": true,
+        "verified": true
+      },
+      {
+        "id": "eval_a02",
+        "record_type": "advisories",
+        "truth": 1,
+        "pred": 0,
+        "missed": 1,
+        "invented": 0,
+        "exact": false,
+        "verified": true
+      },
+      {
+        "id": "eval_a03",
+        "record_type": "advisories",
+        "truth": 1,
+        "pred": 1,
+        "missed": 0,
+        "invented": 0,
+        "exact": false,
+        "verified": true
+      },
+      {
+        "id": "eval_a04",
+        "record_type": "advisories",
+        "truth": 1,
+        "pred": 0,
+        "missed": 1,
+        "invented": 0,
+        "exact": false,
+        "verified": true
+      },
+      {
+        "id": "eval_a05",
+        "record_type": "advisories",
+        "truth": 1,
+        "pred": 0,
+        "missed": 1,
+        "invented": 0,
+        "exact": false,
+        "verified": true
+      },
+      {
+        "id": "eval_a06",
+        "record_type": "advisories",
+        "truth": 1,
+        "pred": 1,
+        "missed": 0,
+        "invented": 0,
+        "exact": false,
+        "verified": true
+      },
+      {
+        "id": "eval_a07",
+        "record_type": "advisories",
+        "truth": 1,
+        "pred": 1,
+        "missed": 0,
+        "invented": 0,
+        "exact": false,
+        "verified": true
+      },
+      {
+        "id": "eval_a08",
+        "record_type": "advisories",
+        "truth": 1,
+        "pred": 1,
+        "missed": 0,
+        "invented": 0,
+        "exact": false,
+        "verified": true
+      },
+      {
+        "id": "eval_a09",
+        "record_type": "advisories",
+        "truth": 0,
+        "pred": 0,
+        "missed": 0,
+        "invented": 0,
+        "exact": true,
+        "verified": true
+      }
+    ]
+  },
+  "exact_match": 0.0435,
+  "field_accuracy": 0.3784,
+  "precision": 0.292,
+  "recall": 0.396,
+  "f1": 0.3361,
+  "numeric_accuracy": 0.2,
+  "item_exact_match": 0.0588,
+  "record_precision": 0.0625,
+  "record_recall": 0.0556,
+  "negative_hallucination_rate": 1.0,
+  "schema_validity": 0.9412,
+  "outputs": {
+    "eval_p01": {
+      "model_records": [
+        {
+          "commodity": "धान",
+          "district": "नवा रायपुर",
+          "kms_year": "2024-25",
+          "variety": "कॉमन",
+          "declared_rate": "2300",
+          "rate_unit": "प्रति क्विंटल",
+          "quantity": "100000",
+          "quantity_unit": "क्विंटल",
+          "quantity_kind": "नगद",
+          "centre_count": "1",
+          "season_start_date": "2024-10-14",
+          "season_end_date": "2025-01-31"
+        }
+      ],
+      "pipeline_records": [
+        {
+          "commodity": "धान",
+          "district": "नवा रायपुर",
+          "kms_year": "2024-25",
+          "variety": "कॉमन",
+          "declared_rate": 2300.0,
+          "rate_unit": null,
+          "quantity": null,
+          "quantity_unit": "क्विंटल",
+          "quantity_kind": null,
+          "centre_count": 1.0,
+          "season_start_date": "2024-10-14",
+          "season_end_date": "2025-01-31"
+        }
+      ],
+      "validated_records": [
+        {
+          "commodity": "धान",
+          "district": "नवा रायपुर",
+          "kms_year": "2024-25",
+          "variety": "कॉमन",
+          "declared_rate": 2300.0,
+          "rate_unit": null,
+          "quantity": null,
+          "quantity_unit": "क्विंटल",
+          "quantity_kind": null,
+          "centre_count": 1.0,
+          "season_start_date": "2024-10-14",
+          "season_end_date": "2025-01-31"
+        }
+      ],
+      "schema_valid": true,
+      "raw_output": "{\"records\": [{\"commodity\": \"धान\", \"district\": \"नवा रायपुर\", \"kms_year\": \"2024-25\", \"variety\": \"कॉमन\", \"declared_rate\": \"2300\", \"rate_unit\": \"प्रति क्विंटल\", \"quantity\": \"100000\", \"quantity_unit\": \"क्विंटल\", \"quantity_kind\": \"नगद\", \"centre_count\": \"1\", \"season_start_date\": \"2024-10-14\", \"season_end_date\": \"2025-01-31\"}]}",
+      "problems": [],
+      "nulled": [
+        "quantity"
+      ],
+      "seconds": 5.77
+    },
+    "eval_p02": {
+      "model_records": [
+        {
+          "commodity": "धान",
+          "district": "null",
+          "kms_year": "2024-25",
+          "variety": "null",
+          "declared_rate": "null",
+          "rate_unit": "null",
+          "quantity": "16000000",
+          "quantity_unit": "मेट्रिक टन",
+          "quantity_kind": "अनुमानित",
+          "centre_count": "null",
+          "season_start_date": "null",
+          "season_end_date": "null"
+        }
+      ],
+      "pipeline_records": [
+        {
+          "commodity": "धान",
+          "district": null,
+          "kms_year": "2024-25",
+          "variety": null,
+          "declared_rate": null,
+          "rate_unit": null,
+          "quantity": null,
+          "quantity_unit": "मेट्रिक टन",
+          "quantity_kind": null,
+          "centre_count": null,
+          "season_start_date": null,
+          "season_end_date": null
+        }
+      ],
+      "validated_records": [],
+      "schema_valid": true,
+      "raw_output": "{\"records\": [{\"commodity\": \"धान\", \"district\": \"null\", \"kms_year\": \"2024-25\", \"variety\": \"null\", \"declared_rate\": \"null\", \"rate_unit\": \"null\", \"quantity\": \"16000000\", \"quantity_unit\": \"मेट्रिक टन\", \"quantity_kind\": \"अनुमानित\", \"centre_count\": \"null\", \"season_start_date\": \"null\", \"season_end_date\": \"null\"}]}",
+      "problems": [],
+      "nulled": [
+        "quantity"
+      ],
+      "seconds": 5.19
+    },
+    "eval_p03": {
+      "model_records": [
+        {
+          "commodity": "धान",
+          "district": "नवा रायपुर",
+          "kms_year": "2023-24",
+          "variety": "कॉमन",
+          "declared_rate": "2183",
+          "rate_unit": "रूपए प्रति क्विंटल",
+          "quantity": "20",
+          "quantity_unit": "क्विंटल",
+          "quantity_kind": "अधिकतम सीमा",
+          "centre_count": "null",
+          "season_start_date": "2023-11-01",
+          "season_end_date": "2024-01-31"
+        }
+      ],
+      "pipeline_records": [
+        {
+          "commodity": "धान",
+          "district": "नवा रायपुर",
+          "kms_year": "2023-24",
+          "variety": "कॉमन",
+          "declared_rate": 2183.0,
+          "rate_unit": null,
+          "quantity": 20.0,
+          "quantity_unit": "क्विंटल",
+          "quantity_kind": null,
+          "centre_count": null,
+          "season_start_date": "2023-11-01",
+          "season_end_date": "2024-01-31"
+        }
+      ],
+      "validated_records": [
+        {
+          "commodity": "धान",
+          "district": "नवा रायपुर",
+          "kms_year": "2023-24",
+          "variety": "कॉमन",
+          "declared_rate": 2183.0,
+          "rate_unit": null,
+          "quantity": 20.0,
+          "quantity_unit": "क्विंटल",
+          "quantity_kind": null,
+          "centre_count": null,
+          "season_start_date": "2023-11-01",
+          "season_end_date": "2024-01-31"
+        }
+      ],
+      "schema_valid": true,
+      "raw_output": "{\"records\": [{\"commodity\": \"धान\", \"district\": \"नवा रायपुर\", \"kms_year\": \"2023-24\", \"variety\": \"कॉमन\", \"declared_rate\": \"2183\", \"rate_unit\": \"रूपए प्रति क्विंटल\", \"quantity\": \"20\", \"quantity_unit\": \"क्विंटल\", \"quantity_kind\": \"अधिकतम सीमा\", \"centre_count\": \"null\", \"season_start_date\": \"2023-11-01\", \"season_end_date\": \"2024-01-31\"}]}",
+      "problems": [],
+      "nulled": [],
+      "seconds": 4.32
+    },
+    "eval_p04": {
+      "model_records": [
+        {
+          "commodity": "धान",
+          "district": "null",
+          "kms_year": "2023-24",
+          "variety": "null",
+          "declared_rate": "null",
+          "rate_unit": "null",
+          "quantity": "130000000",
+          "quantity_unit": "मेट्रिक टन",
+          "quantity_kind": "अनुमानित",
+          "centre_count": "null",
+          "season_start_date": "2023-07-01",
+          "season_end_date": "2023-09-30"
+        }
+      ],
+      "pipeline_records": [
+        {
+          "commodity": "धान",
+          "district": null,
+          "kms_year": "2023-24",
+          "variety": null,
+          "declared_rate": null,
+          "rate_unit": null,
+          "quantity": null,
+          "quantity_unit": "मेट्रिक टन",
+          "quantity_kind": null,
+          "centre_count": null,
+          "season_start_date": null,
+          "season_end_date": null
+        }
+      ],
+      "validated_records": [],
+      "schema_valid": true,
+      "raw_output": "{\"records\": [{\"commodity\": \"धान\", \"district\": \"null\", \"kms_year\": \"2023-24\", \"variety\": \"null\", \"declared_rate\": \"null\", \"rate_unit\": \"null\", \"quantity\": \"130000000\", \"quantity_unit\": \"मेट्रिक टन\", \"quantity_kind\": \"अनुमानित\", \"centre_count\": \"null\", \"season_start_date\": \"2023-07-01\", \"season_end_date\": \"2023-09-30\"}]}",
+      "problems": [],
+      "nulled": [
+        "quantity",
+        "season_start_date",
+        "season_end_date"
+      ],
+      "seconds": 4.25
+    },
+    "eval_n01": {
+      "model_records": [
+        {
+          "commodity": "धान",
+          "district": "null",
+          "kms_year": "2024-25",
+          "variety": "null",
+          "declared_rate": "null",
+          "rate_unit": "null",
+          "quantity": "null",
+          "quantity_unit": "null",
+          "quantity_kind": "null",
+          "centre_count": "null",
+          "season_start_date": "null",
+          "season_end_date": "null"
+        }
+      ],
+      "pipeline_records": [
+        {
+          "commodity": "धान",
+          "district": null,
+          "kms_year": "2024-25",
+          "variety": null,
+          "declared_rate": null,
+          "rate_unit": null,
+          "quantity": null,
+          "quantity_unit": null,
+          "quantity_kind": null,
+          "centre_count": null,
+          "season_start_date": null,
+          "season_end_date": null
+        }
+      ],
+      "validated_records": [],
+      "schema_valid": true,
+      "raw_output": "{\"records\": [{\"commodity\": \"धान\", \"district\": \"null\", \"kms_year\": \"2024-25\", \"variety\": \"null\", \"declared_rate\": \"null\", \"rate_unit\": \"null\", \"quantity\": \"null\", \"quantity_unit\": \"null\", \"quantity_kind\": \"null\", \"centre_count\": \"null\", \"season_start_date\": \"null\", \"season_end_date\": \"null\"}]}",
+      "problems": [],
+      "nulled": [],
+      "seconds": 4.1
+    },
+    "eval_n02": {
+      "model_records": [
+        {
+          "commodity": "पaddy",
+          "district": "null",
+          "kms_year": "2017-18",
+          "variety": "null",
+          "declared_rate": "null",
+          "rate_unit": "per_quintal",
+          "quantity": "88",
+          "quantity_unit": "metric_tonne",
+          "quantity_kind": "actual",
+          "centre_count": "null",
+          "season_start_date": "2017-08-01",
+          "season_end_date": "2017-10-01"
+        }
+      ],
+      "pipeline_records": [
+        {
+          "commodity": "पaddy",
+          "district": null,
+          "kms_year": "2017-18",
+          "variety": null,
+          "declared_rate": null,
+          "rate_unit": "per_quintal",
+          "quantity": 88.0,
+          "quantity_unit": "metric_tonne",
+          "quantity_kind": "actual",
+          "centre_count": null,
+          "season_start_date": "2017-08-01",
+          "season_end_date": "2017-10-01"
+        }
+      ],
+      "validated_records": [],
+      "schema_valid": true,
+      "raw_output": "{\"records\": [\n  {\n    \"commodity\": \"पaddy\",\n    \"district\": \"null\",\n    \"kms_year\": \"2017-18\",\n    \"variety\": \"null\",\n    \"declared_rate\": \"null\",\n    \"rate_unit\": \"per_quintal\",\n    \"quantity\": \"88\",\n    \"quantity_unit\": \"metric_tonne\",\n    \"quantity_kind\": \"actual\",\n    \"centre_count\": \"null\",\n    \"season_start_date\": \"2017-08-01\",\n    \"season_end_date\": \"2017-10-01\"\n  }\n]}",
+      "problems": [],
+      "nulled": [],
+      "seconds": 3.22
+    },
+    "eval_n03": {
+      "model_records": [
+        {
+          "commodity": "धान",
+          "district": "नवा रायपुर अटल नगर",
+          "kms_year": "2026-29",
+          "variety": "नहीं",
+          "declared_rate": "9",
+          "rate_unit": "र्ँह्नध्अ",
+          "quantity": "9",
+          "quantity_unit": "ए ट्ठह्न",
+          "quantity_kind": "नहीं",
+          "centre_count": "1",
+          "season_start_date": "2026-04-29",
+          "season_end_date": "2026-04-29"
+        }
+      ],
+      "pipeline_records": [
+        {
+          "commodity": "धान",
+          "district": "नवा रायपुर अटल नगर",
+          "kms_year": "2026-29",
+          "variety": "नहीं",
+          "declared_rate": 9.0,
+          "rate_unit": null,
+          "quantity": 9.0,
+          "quantity_unit": "ए ट्ठह्न",
+          "quantity_kind": null,
+          "centre_count": 1.0,
+          "season_start_date": "2026-04-29",
+          "season_end_date": "2026-04-29"
+        }
+      ],
+      "validated_records": [],
+      "schema_valid": true,
+      "raw_output": "{\"records\": [{\"commodity\": \"धान\", \"district\": \"नवा रायपुर अटल नगर\", \"kms_year\": \"2026-29\", \"variety\": \"नहीं\", \"declared_rate\": \"9\", \"rate_unit\": \"र्ँह्नध्अ\", \"quantity\": \"9\", \"quantity_unit\": \"ए ट्ठह्न\", \"quantity_kind\": \"नहीं\", \"centre_count\": \"1\", \"season_start_date\": \"2026-04-29\", \"season_end_date\": \"2026-04-29\"}]}",
+      "problems": [],
+      "nulled": [],
+      "seconds": 4.09
+    },
+    "eval_n04": {
+      "model_records": [
+        {
+          "commodity": "धान",
+          "district": "null",
+          "kms_year": "2024-25",
+          "variety": "null",
+          "declared_rate": "56584.45",
+          "rate_unit": "करोड़",
+          "quantity": "100000",
+          "quantity_unit": "करोड़",
+          "quantity_kind": "actual",
+          "centre_count": "null",
+          "season_start_date": "2025-01-01",
+          "season_end_date": "2025-12-31"
+        }
+      ],
+      "pipeline_records": [
+        {
+          "commodity": "धान",
+          "district": null,
+          "kms_year": "2024-25",
+          "variety": null,
+          "declared_rate": null,
+          "rate_unit": null,
+          "quantity": null,
+          "quantity_unit": "करोड़",
+          "quantity_kind": "actual",
+          "centre_count": null,
+          "season_start_date": null,
+          "season_end_date": null
+        }
+      ],
+      "validated_records": [],
+      "schema_valid": true,
+      "raw_output": "{\"records\": [{\"commodity\": \"धान\", \"district\": \"null\", \"kms_year\": \"2024-25\", \"variety\": \"null\", \"declared_rate\": \"56584.45\", \"rate_unit\": \"करोड़\", \"quantity\": \"100000\", \"quantity_unit\": \"करोड़\", \"quantity_kind\": \"actual\", \"centre_count\": \"null\", \"season_start_date\": \"2025-01-01\", \"season_end_date\": \"2025-12-31\"}]}",
+      "problems": [],
+      "nulled": [
+        "declared_rate",
+        "quantity",
+        "season_start_date",
+        "season_end_date"
+      ],
+      "seconds": 4.48
+    },
+    "eval_a01": {
+      "model_records": [
+        {
+          "districts": [
+            "बस्तर",
+            "कोंडागांव",
+            "सुकमा",
+            "दंतेवाड़ा",
+            "बीजापुर",
+            "नारायणपुर"
+          ],
+          "commodity": "धान",
+          "issue_date": "2026-10-19",
+          "valid_until": null,
+          "advisory_type": "pest",
+          "summary_text": "हरा माहु का आक्रमण बहुत होता है इसे नियंत्रण करने के लिए ब्युपरोफेजीन 25 प्रतिशत एस सी 800 मिली/हेक्टेयर का प्रयोग करे।"
+        }
+      ],
+      "pipeline_records": [
+        {
+          "districts": [
+            "बस्तर",
+            "कोंडागांव",
+            "सुकमा",
+            "दंतेवाड़ा",
+            "बीजापुर",
+            "नारायणपुर"
+          ],
+          "commodity": "धान",
+          "issue_date": "2026-10-19",
+          "valid_until": null,
+          "advisory_type": "pest",
+          "summary_text": "हरा माहु का आक्रमण बहुत होता है इसे नियंत्रण करने के लिए ब्युपरोफेजीन 25 प्रतिशत एस सी 800 मिली/हेक्टेयर का प्रयोग करे।"
+        }
+      ],
+      "validated_records": [
+        {
+          "districts": [
+            "बस्तर",
+            "कोंडागांव",
+            "सुकमा",
+            "दंतेवाड़ा",
+            "बीजापुर",
+            "नारायणपुर"
+          ],
+          "commodity": "धान",
+          "issue_date": "2026-10-19",
+          "valid_until": null,
+          "advisory_type": "pest",
+          "summary_text": "हरा माहु का आक्रमण बहुत होता है इसे नियंत्रण करने के लिए ब्युपरोफेजीन 25 प्रतिशत एस सी 800 मिली/हेक्टेयर का प्रयोग करे।"
+        }
+      ],
+      "schema_valid": true,
+      "raw_output": "{\"records\": [\n  {\n    \"districts\": [\"बस्तर\", \"कोंडागांव\", \"सुकमा\", \"दंतेवाड़ा\", \"बीजापुर\", \"नारायणपुर\"],\n    \"commodity\": \"धान\",\n    \"issue_date\": \"2026-10-19\",\n    \"valid_until\": null,\n    \"advisory_type\": \"pest\",\n    \"summary_text\": \"हरा माहु का आक्रमण बहुत होता है इसे नियंत्रण करने के लिए ब्युपरोफेजीन 25 प्रतिशत एस सी 800 मिली/हेक्टेयर का प्रयोग करे।\"\n  }\n]}",
+      "problems": [],
+      "nulled": [],
+      "seconds": 3.13
+    },
+    "eval_a02": {
+      "model_records": [
+        {
+          "districts": [
+            "बस्तर",
+            "कोंडागांव",
+            "सुकमा",
+            "दंतेवाड़ा",
+            "बीजापुर",
+            "नारायणपुर"
+          ],
+          "commodity": "धान",
+          "issue_date": "2026-10-19",
+          "valid_until": null,
+          "advisory_type": "pest",
+          "summary_text": "बाली निकलते समय, दाने भरते समय व दाने पकने के समय पानी की कोई कमी न होने"
+        }
+      ],
+      "pipeline_records": [],
+      "validated_records": [],
+      "schema_valid": true,
+      "raw_output": "{\"records\": [\n  {\n    \"districts\": [\"बस्तर\", \"कोंडागांव\", \"सुकमा\", \"दंतेवाड़ा\", \"बीजापुर\", \"नारायणपुर\"],\n    \"commodity\": \"धान\",\n    \"issue_date\": \"2026-10-19\",\n    \"valid_until\": null,\n    \"advisory_type\": \"pest\",\n    \"summary_text\": \"बाली निकलते समय, दाने भरते समय व दाने पकने के समय पानी की कोई कमी न होने\"\n  }\n]}",
+      "problems": [
+        "no_advice_language"
+      ],
+      "nulled": [],
+      "seconds": 2.72
+    },
+    "eval_a03": {
+      "model_records": [
+        {
+          "districts": [
+            "बस्तर",
+            "कोंडागांव",
+            "सुकमा",
+            "दंतेवाड़ा",
+            "बीजापुर",
+            "नारायणपुर"
+          ],
+          "commodity": "किसान भाइयों को परामर्श दिया जाता है",
+          "issue_date": "2026-10-19",
+          "valid_until": null,
+          "advisory_type": "pest",
+          "summary_text": "वर्षा के समय या वर्षा होने की स्थिति में फसलों पर किसी भी प्रकार के कीटनाशकों या नींदानाशकों का छिड़काव न करें"
+        }
+      ],
+      "pipeline_records": [
+        {
+          "districts": [
+            "बस्तर",
+            "कोंडागांव",
+            "सुकमा",
+            "दंतेवाड़ा",
+            "बीजापुर",
+            "नारायणपुर"
+          ],
+          "commodity": "किसान भाइयों को परामर्श दिया जाता है",
+          "issue_date": "2026-10-19",
+          "valid_until": null,
+          "advisory_type": "pest",
+          "summary_text": "वर्षा के समय या वर्षा होने की स्थिति में फसलों पर किसी भी प्रकार के कीटनाशकों या नींदानाशकों का छिड़काव न करें"
+        }
+      ],
+      "validated_records": [
+        {
+          "districts": [
+            "बस्तर",
+            "कोंडागांव",
+            "सुकमा",
+            "दंतेवाड़ा",
+            "बीजापुर",
+            "नारायणपुर"
+          ],
+          "commodity": "किसान भाइयों को परामर्श दिया जाता है",
+          "issue_date": "2026-10-19",
+          "valid_until": null,
+          "advisory_type": "pest",
+          "summary_text": "वर्षा के समय या वर्षा होने की स्थिति में फसलों पर किसी भी प्रकार के कीटनाशकों या नींदानाशकों का छिड़काव न करें"
+        }
+      ],
+      "schema_valid": true,
+      "raw_output": "{\"records\": [\n  {\n    \"districts\": [\"बस्तर\", \"कोंडागांव\", \"सुकमा\", \"दंतेवाड़ा\", \"बीजापुर\", \"नारायणपुर\"],\n    \"commodity\": \"किसान भाइयों को परामर्श दिया जाता है\",\n    \"issue_date\": \"2026-10-19\",\n    \"valid_until\": null,\n    \"advisory_type\": \"pest\",\n    \"summary_text\": \"वर्षा के समय या वर्षा होने की स्थिति में फसलों पर किसी भी प्रकार के कीटनाशकों या नींदानाशकों का छिड़काव न करें\"\n  }\n]}",
+      "problems": [],
+      "nulled": [],
+      "seconds": 3.08
+    },
+    "eval_a04": {
+      "model_records": [
+        {
+          "districts": [
+            "बस्तर",
+            "कोंडागांव",
+            "सुकमा",
+            "दंतेवाड़ा",
+            "बीजापुर",
+            "नारायणपुर"
+          ],
+          "commodity": "लघु धान्य फसलें",
+          "issue_date": "2026-10-19",
+          "valid_until": null,
+          "advisory_type": "pest",
+          "summary_text": "जिन क्षेत्रों में लघु धान्य फसलें परिपक्व हो गयी हो उन क्षेत्रों में फसलों की शीघ्र कटाई करे एवं सुरक्षित स्थान में भण्डारण"
+        }
+      ],
+      "pipeline_records": [],
+      "validated_records": [],
+      "schema_valid": true,
+      "raw_output": "{\"records\": [\n  {\n    \"districts\": [\"बस्तर\", \"कोंडागांव\", \"सुकमा\", \"दंतेवाड़ा\", \"बीजापुर\", \"नारायणपुर\"],\n    \"commodity\": \"लघु धान्य फसलें\",\n    \"issue_date\": \"2026-10-19\",\n    \"valid_until\": null,\n    \"advisory_type\": \"pest\",\n    \"summary_text\": \"जिन क्षेत्रों में लघु धान्य फसलें परिपक्व हो गयी हो उन क्षेत्रों में फसलों की शीघ्र कटाई करे एवं सुरक्षित स्थान में भण्डारण\"\n  }\n]}",
+      "problems": [
+        "no_advice_language"
+      ],
+      "nulled": [],
+      "seconds": 3.28
+    },
+    "eval_a05": {
+      "model_records": [],
+      "pipeline_records": [],
+      "validated_records": [],
+      "schema_valid": false,
+      "raw_output": "{\"records\": [\n  {\n    \"districts\": [\"बस्तर\", \"कोंडागांव\", \"सुकमा\", \"दंतेवाड़ा\", \"बीजापुर\", \"नारायणपुर\"],\n    \"commodity\": \"अरहर\",\n    \"issue_date\": \"2026-10-19\",\n    \"valid_until\": null,\n    \"advisory_type\": \"nutrient\",\n    \"summary_text\": \"उर्वरकों (N:P:K) \\u0928\\u094d\\u0928\\u0947 \\u0926\\u094d\\u0928\\u0947 \\u092b\\u094d\\u0928\\u0947 25 \\u0928\\u094d\\u0928\\u0947 \\u092b\\u094d\\u0928\\u0947 \\u0938\\u094d\\u0928\\u0947 \\u0928\\u094d\\u0928\\u0947 \\u092b\\u094d\\u0928\\u0947 \\u0938\\u094d\\u0928\\u0947 \\u0928\\u094d\\u0928\\u0947 \\u092b\\u094d\\u0928\\u0947 \\u0938\\u094d\\u0928\\u0947 \\u0928\\u094d\\u0928\\u0947 \\u092b\\u094d\\u0928\\u0947 \\u0938\\u094d\\u0928\\u0947 \\u0928\\u094d\\u0928\\u0947 \\u092b\\u094d\\u0928\\u0947 \\u0938\\u094d\\u0928\\u0947 \\u0928\\u094d\\u0928\\u0947 \\u092b\\u094d\\u0928\\u0947 \\u0938\\u094d\\u0928\\u0947 \\u0928\\u094d\\u0928\\u0947 \\u092b\\u094d\\u0928\\u0947 \\u0938\\u094d\\u0928\\u0947 \\u0928\\u094d\\u0928\\u0947 \\u092b\\u094d\\u0928\\u0947 \\u0938\\u094d\\u0928\\u0947 \\u0928\\u094d\\u0928\\u0947 \\u092b\\u094d\\u0928\\u0947 \\u0938\\u094d\\u0928\\u0947 \\u0928\\u094d\\u0928\\u0947 \\u092b\\u094d\\u0928\\u0947 \\u0938\\u094d\\u0928\\u0947 \\u0928\\u094d\\u0928\\u0947 \\u092b\\u094d\\u0928\\u0947 \\u0938\\u094d\\u0928\\u0947 \\u0928\\u094d\\u0928\\u0947 \\u092b\\u094d\\u0928\\u0947 \\u0938\\u094d\\u0928\\u0947 \\u0928\\u094d\\u0928\\u0947 \\u092b\\u094d\\u0928\\u0947 \\u0938\\u094d\\u0928\\u0947 \\u0928\\u094d\\u0928\\u0947 \\u092b\\u094d\\u0928\\u0947 \\u0938\\u094d\\u0928\\u0947 \\u0928\\u094d\\u0928\\u0947 \\u092b\\u094d\\u0928\\u0947 \\u0938\\u094d\\u0928\\u0947 \\u0928\\u094d\\u0928\\u0947 \\u092b\\u094d\\u0928\\u0947 \\u0938\\u094d",
+      "problems": [
+        "unparseable_output"
+      ],
+      "nulled": [],
+      "seconds": 11.47
+    },
+    "eval_a06": {
+      "model_records": [
+        {
+          "districts": [
+            "सरगुजा",
+            "बलरामपुर",
+            "जर्पुर",
+            "सूरजपुर",
+            "कोररया"
+          ],
+          "commodity": "पररपक्व धान एवं अन्य खर फ फसलों",
+          "issue_date": "2026-10-19",
+          "valid_until": null,
+          "advisory_type": "pest",
+          "summary_text": "कक सुष्प्क मौसम के दौरान कक शुष्प्क मौसम के दौरान पररपक्व धान एवं अन्य खर फ फसलों की कटाई जार रखें"
+        }
+      ],
+      "pipeline_records": [
+        {
+          "districts": [
+            "सरगुजा",
+            "बलरामपुर",
+            "जर्पुर",
+            "सूरजपुर",
+            "कोररया"
+          ],
+          "commodity": "पररपक्व धान एवं अन्य खर फ फसलों",
+          "issue_date": "2026-10-19",
+          "valid_until": null,
+          "advisory_type": "pest",
+          "summary_text": "कक सुष्प्क मौसम के दौरान कक शुष्प्क मौसम के दौरान पररपक्व धान एवं अन्य खर फ फसलों की कटाई जार रखें"
+        }
+      ],
+      "validated_records": [
+        {
+          "districts": [
+            "सरगुजा",
+            "बलरामपुर",
+            "जर्पुर",
+            "सूरजपुर",
+            "कोररया"
+          ],
+          "commodity": "पररपक्व धान एवं अन्य खर फ फसलों",
+          "issue_date": "2026-10-19",
+          "valid_until": null,
+          "advisory_type": "pest",
+          "summary_text": "कक सुष्प्क मौसम के दौरान कक शुष्प्क मौसम के दौरान पररपक्व धान एवं अन्य खर फ फसलों की कटाई जार रखें"
+        }
+      ],
+      "schema_valid": true,
+      "raw_output": "{\"records\": [\n  {\n    \"districts\": [\"सरगुजा\", \"बलरामपुर\", \"जर्पुर\", \"सूरजपुर\", \"कोररया\"],\n    \"commodity\": \"पररपक्व धान एवं अन्य खर फ फसलों\",\n    \"issue_date\": \"2026-10-19\",\n    \"valid_until\": null,\n    \"advisory_type\": \"pest\",\n    \"summary_text\": \"कक सुष्प्क मौसम के दौरान कक शुष्प्क मौसम के दौरान पररपक्व धान एवं अन्य खर फ फसलों की कटाई जार रखें\"\n  }\n]}",
+      "problems": [],
+      "nulled": [],
+      "seconds": 3.69
+    },
+    "eval_a07": {
+      "model_records": [
+        {
+          "districts": [
+            "सरगुजा",
+            "बलरामपुर",
+            "जशपुर",
+            "सूरजपुर",
+            "कोरिया"
+          ],
+          "commodity": "पणलगुच्छ",
+          "issue_date": "2026-10-19",
+          "valid_until": null,
+          "advisory_type": "pest",
+          "summary_text": "खड़ी फसल में पणलगुच्छ माइट, भूरा एकफड तथा ब्लास्ट रोग के लिणों की तनगरानी करें।"
+        }
+      ],
+      "pipeline_records": [
+        {
+          "districts": [
+            "सरगुजा",
+            "बलरामपुर",
+            "जशपुर",
+            "सूरजपुर",
+            "कोरिया"
+          ],
+          "commodity": "पणलगुच्छ",
+          "issue_date": "2026-10-19",
+          "valid_until": null,
+          "advisory_type": "pest",
+          "summary_text": "खड़ी फसल में पणलगुच्छ माइट, भूरा एकफड तथा ब्लास्ट रोग के लिणों की तनगरानी करें।"
+        }
+      ],
+      "validated_records": [
+        {
+          "districts": [
+            "सरगुजा",
+            "बलरामपुर",
+            "जशपुर",
+            "सूरजपुर",
+            "कोरिया"
+          ],
+          "commodity": "पणलगुच्छ",
+          "issue_date": "2026-10-19",
+          "valid_until": null,
+          "advisory_type": "pest",
+          "summary_text": "खड़ी फसल में पणलगुच्छ माइट, भूरा एकफड तथा ब्लास्ट रोग के लिणों की तनगरानी करें।"
+        }
+      ],
+      "schema_valid": true,
+      "raw_output": "{\"records\": [\n  {\n    \"districts\": [\"सरगुजा\", \"बलरामपुर\", \"जशपुर\", \"सूरजपुर\", \"कोरिया\"],\n    \"commodity\": \"पणलगुच्छ\",\n    \"issue_date\": \"2026-10-19\",\n    \"valid_until\": null,\n    \"advisory_type\": \"pest\",\n    \"summary_text\": \"खड़ी फसल में पणलगुच्छ माइट, भूरा एकफड तथा ब्लास्ट रोग के लिणों की तनगरानी करें।\"\n  }\n]}",
+      "problems": [],
+      "nulled": [],
+      "seconds": 3.36
+    },
+    "eval_a08": {
+      "model_records": [
+        {
+          "districts": [
+            "सरगुजा",
+            "बलरामपुर",
+            "जशपुर",
+            "सूरजपुर",
+            "कोरिया"
+          ],
+          "commodity": "तना छेदक",
+          "issue_date": "2026-10-19",
+          "valid_until": null,
+          "advisory_type": "pest",
+          "summary_text": "फसल में मृत गोभ तथा सफेद बाललयों की तनगरानी करें।"
+        }
+      ],
+      "pipeline_records": [
+        {
+          "districts": [
+            "सरगुजा",
+            "बलरामपुर",
+            "जशपुर",
+            "सूरजपुर",
+            "कोरिया"
+          ],
+          "commodity": "तना छेदक",
+          "issue_date": "2026-10-19",
+          "valid_until": null,
+          "advisory_type": "pest",
+          "summary_text": "फसल में मृत गोभ तथा सफेद बाललयों की तनगरानी करें।"
+        }
+      ],
+      "validated_records": [
+        {
+          "districts": [
+            "सरगुजा",
+            "बलरामपुर",
+            "जशपुर",
+            "सूरजपुर",
+            "कोरिया"
+          ],
+          "commodity": "तना छेदक",
+          "issue_date": "2026-10-19",
+          "valid_until": null,
+          "advisory_type": "pest",
+          "summary_text": "फसल में मृत गोभ तथा सफेद बाललयों की तनगरानी करें।"
+        }
+      ],
+      "schema_valid": true,
+      "raw_output": "{\"records\": [\n  {\n    \"districts\": [\"सरगुजा\", \"बलरामपुर\", \"जशपुर\", \"सूरजपुर\", \"कोरिया\"],\n    \"commodity\": \"तना छेदक\",\n    \"issue_date\": \"2026-10-19\",\n    \"valid_until\": null,\n    \"advisory_type\": \"pest\",\n    \"summary_text\": \"फसल में मृत गोभ तथा सफेद बाललयों की तनगरानी करें।\"\n  }\n]}",
+      "problems": [],
+      "nulled": [],
+      "seconds": 3.38
+    },
+    "eval_a09": {
+      "model_records": [
+        {
+          "districts": [
+            "Raipur",
+            "Bilaspur",
+            "Durg",
+            "Korba",
+            "Janjgir-Champa",
+            "Gwaltoli",
+            "Bastar",
+            "Surguja"
+          ],
+          "commodity": [
+            "धान",
+            "Paddy",
+            "Rice",
+            "Maize",
+            "Cotton",
+            "Sugarcane",
+            "Groundnut",
+            "Mustard"
+          ],
+          "issue_date": "2025-01-01",
+          "valid_until": "2025-12-31",
+          "advisory_type": "departmental",
+          "summary_text": "आर्थिक सर्वेक्षण वर्ष 2025-26 के प्रमुख बिन्दू, सकल राज्य घरेलू उत्पाद GSDP(Gross State Domestic Product) वर्ष 2024-25 (त्वरित) एवं 2025-26 (अग्रिम) अनुमान"
+        }
+      ],
+      "pipeline_records": [],
+      "validated_records": [],
+      "schema_valid": true,
+      "raw_output": "{\"records\": [{\"districts\": [\"Raipur\", \"Bilaspur\", \"Durg\", \"Korba\", \"Janjgir-Champa\", \"Gwaltoli\", \"Bastar\", \"Surguja\"], \"commodity\": [\"धान\", \"Paddy\", \"Rice\", \"Maize\", \"Cotton\", \"Sugarcane\", \"Groundnut\", \"Mustard\"], \"issue_date\": \"2025-01-01\", \"valid_until\": \"2025-12-31\", \"advisory_type\": \"departmental\", \"summary_text\": \"आर्थिक सर्वेक्षण वर्ष 2025-26 के प्रमुख बिन्दू, सकल राज्य घरेलू उत्पाद GSDP(Gross State Domestic Product) वर्ष 2024-25 (त्वरित) एवं 2025-26 (अग्रिम) अनुमान\"}]}",
+      "problems": [
+        "no_advice_language"
+      ],
+      "nulled": [],
+      "seconds": 5.66
+    }
+  },
+  "run": {
+    "config_name": "baseline",
+    "base_model": "mlx-community/Llama-3.2-3B-Instruct-4bit",
+    "adapter_path": null,
+    "eval_set": "data/eval/extraction_eval.jsonl",
+    "eval_fingerprint": "80a463943937412b",
+    "run_at": "2026-11-24T13:23:47.606175+00:00",
+    "verified_items": 17
+  }
+}

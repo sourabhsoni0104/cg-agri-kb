@@ -1,0 +1,149 @@
+# Query evaluation set (ten queries live, at least two spatial,
+# two temporal and one provenance query traced to a page).
+#
+# Expected answers come from the sources, never from the database:
+#   - appendix 3 estimates: the page images, as recorded in
+#     evaluation/agents/cases.yaml (kms2425, kms2324), whose columns sum to the
+#     printed totals (16,000,000 t; 13,000,369 t printed, rows sum 13,000,370 t)
+#   - support prices: page 1 of each KMS policy order
+#   - godown capacity: page 1 image of the CGMFP godown list
+#   - weather: the raw NASA POWER API files in data/raw/nasa_power/, summed
+#     with pandas by evaluation/query_eval.py --refs (independent of the
+#     pipeline's structured data agent and of SQL)
+#
+# `expect.rows`: the first rows of the answer, in order, field by field
+# (numbers within `tolerance`). `expect.source`: the document and page the
+# answer must cite. `intent`: the catalogue query that should answer it.
+
+tolerance: 0.5
+
+queries:
+  - id: Q1
+    type: spatial
+    question: "Which five districts had the largest estimated paddy procurement in KMS 2024-25?"
+    intent: district_estimate_rank
+    expect:
+      rows:
+        - {district_name: Mahasamund, estimate_tonnes: 1245963}
+        - {district_name: Bemetara, estimate_tonnes: 1031939}
+        - {district_name: Baloda Bazar, estimate_tonnes: 962910}
+        - {district_name: Balod, estimate_tonnes: 826617}
+        - {district_name: Raipur, estimate_tonnes: 787671}
+      source: {document_contains: "2024-25", pages: [27, 28]}
+    reference: FCS KMS 2024-25 paddy procurement policy, appendix 3, pages 27-28 (page images)
+
+  - id: Q2
+    type: spatial
+    question: "Which district had the smallest estimated paddy procurement in KMS 2023-24?"
+    intent: district_estimate_rank
+    expect:
+      rows:
+        - {district_name: Dantewada, estimate_tonnes: 30516}
+      source: {document_contains: "2023-24", pages: [32]}
+    reference: FCS KMS 2023-24 paddy and maize procurement policy, appendix 3, page 32
+
+  - id: Q3
+    type: spatial
+    question: "Which three districts received the most rain in the 2024 kharif season?"
+    intent: rainfall_by_district
+    expect:
+      rows_from_raw: {kind: rain_rank, start: "2024-06-01", end: "2024-10-31", n: 3}
+    reference: NASA POWER daily API, one point per district headquarters (raw CSV)
+
+  - id: Q4
+    type: temporal
+    question: "How did the MSP for common paddy change between KMS 2023-24 and 2024-25?"
+    intent: msp_by_season
+    expect:
+      rows:
+        - {kms_year: "2023-24", msp_rs_per_quintal: 2183}
+        - {kms_year: "2024-25", msp_rs_per_quintal: 2300}
+      source: {document_contains: "", pages: [1]}
+    reference: page 1 of each policy order (Rs 2183 and Rs 2300 per quintal)
+
+  - id: Q5
+    type: temporal
+    question: "How did the statewide estimated paddy procurement change from KMS 2023-24 to 2024-25?"
+    intent: statewide_estimate
+    expect:
+      rows:
+        - {kms_year: "2023-24", district_sum_t: 13000370, districts: 33}
+        - {kms_year: "2024-25", district_sum_t: 16000000, districts: 33}
+    reference: column sums of appendix 3 in both policies (+23.1%)
+
+  - id: Q6
+    type: temporal
+    question: "Which districts' estimated paddy procurement grew the most between KMS 2023-24 and 2024-25?"
+    intent: district_estimate_change
+    expect:
+      rows:
+        - {district_name: Mahasamund, change_t: 249715}
+        - {district_name: Bemetara, change_t: 229097}
+        - {district_name: Baloda Bazar, change_t: 215018}
+        - {district_name: Raipur, change_t: 163476}
+        - {district_name: Bilaspur, change_t: 160133}
+    reference: differences of the two appendix 3 tables (page images)
+
+  - id: Q7
+    type: temporal
+    question: "How much rain fell in the week before the latest agromet advisory was issued?"
+    intent: weather_before_advisory
+    expect:
+      rows_from_raw: {kind: rain_before_advisory}
+    reference: advisory issue date from the bulletin; rain from the raw NASA POWER CSV
+
+  - id: Q8
+    type: provenance
+    question: "Which document and page did the Mahasamund estimate for KMS 2024-25 come from?"
+    intent: procurement_provenance
+    expect:
+      rows:
+        - {district_name: Mahasamund, value: 1245963, page_number: 28}
+      source: {document_contains: "2024-25", pages: [28]}
+    reference: appendix 3, page 28, serial 26
+
+  - id: Q9
+    type: provenance
+    question: "Which document, page and row gives the capacity of the first godown listed for Bijapur?"
+    intent: storage_provenance
+    expect:
+      rows:
+        - {district_name: Bijapur, capacity_value: 1500, page_number: 1}
+      source: {document_contains: "2025-26", pages: [1]}
+    reference: CGMFP godown list 2025-26, page 1, first data row (1500 standard bags)
+
+  - id: Q10
+    type: provenance
+    question: "Where does the Rs 2300 per quintal support price for KMS 2024-25 come from?"
+    intent: rate_provenance
+    expect:
+      rows:
+        - {kms_year: "2024-25", declared_rate_per_quintal: 2300, page_number: 1}
+      source: {document_contains: "2024-25", pages: [1]}
+    reference: FCS KMS 2024-25 paddy procurement policy, page 1
+
+  # ---------------------------------------------------------------- extra (not in the ten)
+  - id: Q11
+    type: spatio-temporal
+    extra: true
+    question: "How did kharif rainfall change by district between 2023 and 2024?"
+    intent: rainfall_change
+    expect:
+      rows_from_raw: {kind: rain_change, year_a: "2023", year_b: "2024", n: 3}
+    reference: NASA POWER raw CSV, June-October of each year
+
+  - id: Q12
+    type: spatial
+    extra: true
+    question: "Which districts with large paddy estimates have the fewest warehouse branches?"
+    intent: storage_vs_procurement
+    expect: {}
+    reference: routing only (CGSWC branch towns resolved through the gazetteer)
+
+  - id: Q13
+    type: temporal
+    extra: true
+    question: "Were mandi prices for paddy below the MSP during the procurement season?"
+    intent: price_vs_msp
+    expect: {}
+    reference: needs the data.gov.in price sources (routing only until a key is configured)

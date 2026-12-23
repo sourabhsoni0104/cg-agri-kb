@@ -1,0 +1,187 @@
+{
+  "label": "v3_adapted",
+  "run_id": "beaa884b-70b7-4899-bc0b-847a72567b28",
+  "model": "mlx-community/Llama-3.2-3B-Instruct-4bit + models/adapters/cg-agri-extract-v1",
+  "per_agent": [
+    {
+      "agent": "OCR: scanned Hindi district tables",
+      "n": 66,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "provenance": 1.0,
+      "tool_selection": 1.0,
+      "task_completion": 1.0
+    },
+    {
+      "agent": "OCR: scanned Hindi godown list (p. 1)",
+      "n": 46,
+      "precision": 1.0,
+      "recall": 0.87,
+      "f1": 0.93,
+      "provenance": 1.0,
+      "tool_selection": 1.0,
+      "task_completion": 1.0
+    },
+    {
+      "agent": "OCR + LLM: MSP in policy prose",
+      "n": 5,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "provenance": 1.0,
+      "tool_selection": 1.0,
+      "task_completion": 1.0
+    },
+    {
+      "agent": "Document + LLM: advisories (held-out spans)",
+      "n": 9,
+      "precision": 0.85,
+      "recall": 0.872,
+      "f1": 0.861,
+      "provenance": 1.0,
+      "tool_selection": 1.0,
+      "task_completion": 1.0
+    },
+    {
+      "agent": "Web table: CGSWC branches (HTML)",
+      "n": 141,
+      "precision": 1.0,
+      "recall": 0.716,
+      "f1": 0.835,
+      "provenance": 1.0,
+      "tool_selection": 1.0,
+      "task_completion": 1.0
+    },
+    {
+      "agent": "Structured data: NASA POWER API",
+      "n": 17853,
+      "n_requested": 18443,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "provenance": 1.0,
+      "tool_selection": 1.0,
+      "task_completion": 1.0
+    }
+  ],
+  "macro_average": {
+    "precision": 0.975,
+    "recall": 0.91,
+    "f1": 0.938,
+    "provenance": 1.0,
+    "tool_selection": 1.0,
+    "task_completion": 1.0
+  },
+  "workflow": {
+    "task_completion": 1.0,
+    "record_coverage": 0.9654,
+    "tool_selection": 1.0,
+    "tool_call_success": 1.0,
+    "tool_output_utilization": 1.0,
+    "groundedness": 0.99444,
+    "trajectory_superset": 1.0,
+    "trajectory_order": 1.0,
+    "value_accuracy": 0.9881454545454545,
+    "grand_total_recovered": 0.9666,
+    "tool_input_accuracy": 1.0,
+    "table_f1": 1.0,
+    "task_adherence": 1.0
+  },
+  "automation": {
+    "inputs_attempted": 16,
+    "inputs_completed_automatically": 14,
+    "manual_items": [
+      "agmarknet_cg_paddy_export"
+    ]
+  },
+  "appendix_tables": [
+    {
+      "table": "KMS 2023-24 appendix 3 (pages 32-33)",
+      "n": 33,
+      "v2_loaded": 0,
+      "v2_correct": 0,
+      "v3_loaded": 33,
+      "v3_correct": 33,
+      "sum_loaded": 13000370.0,
+      "printed_total": 13000369
+    },
+    {
+      "table": "KMS 2024-25 appendix 3 (pages 27-28)",
+      "n": 33,
+      "v2_loaded": 19,
+      "v2_correct": 19,
+      "v3_loaded": 33,
+      "v3_correct": 33,
+      "sum_loaded": 16000000.0,
+      "printed_total": 16000000
+    }
+  ],
+  "model_harness": {
+    "baseline": {
+      "f1": 0.336,
+      "numeric_accuracy": 0.2,
+      "record_recall": 0.056,
+      "precision_loaded": 0.651,
+      "f1_loaded": 0.389,
+      "negative_hallucination": 1.0,
+      "schema_validity": 1.0
+    },
+    "adapted": {
+      "f1": 0.762,
+      "numeric_accuracy": 0.7,
+      "record_recall": 0.5,
+      "precision_loaded": 0.946,
+      "f1_loaded": 0.8,
+      "negative_hallucination": 1.0,
+      "schema_validity": 1.0
+    },
+    "adapted_v2": {
+      "f1": 0.3,
+      "numeric_accuracy": 0.0,
+      "record_recall": 0.167,
+      "precision_loaded": 0.929,
+      "f1_loaded": 0.226,
+      "negative_hallucination": 0.0,
+      "schema_validity": 1.0
+    }
+  },
+  "query_eval": {
+    "db": "db/snapshots/agri_v3.db",
+    "date": "2026-11-24",
+    "queries": 10,
+    "correct": 10,
+    "routing_ok": 10,
+    "by_type": {
+      "provenance": "3/3",
+      "spatial": "3/3",
+      "temporal": "4/4"
+    },
+    "provenance_traced": "3/3",
+    "sources_traced_all": "6/6",
+    "extra_routing_ok": "3/3",
+    "mean_seconds": 0.004
+  },
+  "provenance": 1.0,
+  "rows_loaded": 18358,
+  "quarantined": 66,
+  "quarantine_by_reason": {
+    "required_field_missing": 50,
+    "no_measure": 11,
+    "district_unresolved": 4,
+    "unit_missing_or_unknown": 1
+  },
+  "table_engines": {
+    "district_by_elimination": 12,
+    "agree": 42,
+    "disagree": 3,
+    "surya_only": 19,
+    "tesseract_only": 0,
+    "aligned_by_row": 4,
+    "surya_unplaced": 0,
+    "tesseract_unplaced": 2,
+    "district_from_surya": 7,
+    "resolved_by_column_total": 7,
+    "column_total_ok": 2
+  }
+}

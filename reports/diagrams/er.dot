@@ -1,0 +1,16 @@
+digraph ER {
+  rankdir=LR; nodesep=0.25; ranksep=0.55;
+  graph [fontname="Helvetica", fontsize=10, bgcolor="white", pad=0.15];
+  node [shape=plain, fontname="Helvetica", fontsize=9];
+  edge [color="#6b7785", arrowsize=0.6, arrowhead=crow, arrowtail=none];
+  source [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" color="#2f6db5" bgcolor="#e8f1fb"><tr><td><b>source</b></td></tr><tr><td align="left">source_id PK</td></tr><tr><td align="left">source_key (registry id)</td></tr><tr><td align="left">modality, licence</td></tr></table>>];
+  document [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" color="#2f6db5" bgcolor="#e8f1fb"><tr><td><b>document</b></td></tr><tr><td align="left">document_id PK</td></tr><tr><td align="left">source_id FK</td></tr><tr><td align="left">manifest_doc_id, sha256 UQ</td></tr><tr><td align="left">url, routed_modality, language</td></tr></table>>];
+  run [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" color="#c2532b" bgcolor="#fdeeea"><tr><td><b>extraction_run</b></td></tr><tr><td align="left">run_id PK</td></tr><tr><td align="left">model, adapter, git_commit</td></tr><tr><td align="left">attempted / completed / manual</td></tr></table>>];
+  step [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" color="#c2532b" bgcolor="#fdeeea"><tr><td><b>agent_step</b></td></tr><tr><td align="left">run_id FK, document_id FK</td></tr><tr><td align="left">agent, step_type, name</td></tr><tr><td align="left">decided_by, payload_json</td></tr></table>>];
+  loc [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" color="#1b7f5b" bgcolor="#eaf6f0"><tr><td><b>location</b></td></tr><tr><td align="left">location_id PK</td></tr><tr><td align="left">district_code (CG-xxx), name, name_hi</td></tr><tr><td align="left">place_name, place_type, lat, lon</td></tr><tr><td align="left">predecessor_district_code</td></tr></table>>];
+  com [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" color="#1b7f5b" bgcolor="#eaf6f0"><tr><td><b>commodity</b> (+ alias)</td></tr><tr><td align="left">commodity_id PK, key</td></tr><tr><td align="left">name, name_hi, unit factor</td></tr></table>>];
+  facts [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" color="#1f2933" bgcolor="#f5f7fa"><tr><td><b>fact tables</b></td></tr><tr><td align="left">procurement · prices · storage</td></tr><tr><td align="left">advisories · weather_observation</td></tr><tr><td align="left">value + unit as published, converted value</td></tr><tr><td align="left"><i>provenance on every row:</i></td></tr><tr><td align="left">source_id, document_id, page, table, row,</td></tr><tr><td align="left">record_ref, evidence_text, run, agent,</td></tr><tr><td align="left">method, confidence, natural_key UQ</td></tr></table>>];
+  q [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" color="#d8b27a" bgcolor="#fbf3e8"><tr><td><b>quarantine</b></td></tr><tr><td align="left">target_table, payload_json</td></tr><tr><td align="left">failure_reason, page, run, agent</td></tr></table>>];
+  source -> document; document -> facts; run -> facts; run -> step; document -> step;
+  loc -> facts; com -> facts; document -> q; run -> q;
+}

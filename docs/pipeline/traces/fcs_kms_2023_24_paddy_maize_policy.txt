@@ -1,0 +1,76 @@
+SOURCE INPUT  Department of Food, Civil Supplies and Consumer Protection (cg_fcs_procurement_policy)
+              खरीफ विपणन वर्ष 2023-24 धान एवं मक्का उपार्जन नीति (KMS 2023-24 paddy and maize policy)
+              https://fcs.cg.gov.in/Documents/Dhaan_Kharid_Policy.pdf  pages=67  sha256=6c4534d3c70e
+RUN           4f2cfe75-7879-4fd5-a324-79fb6f48df85  model=mlx-community/Llama-3.2-3B-Instruct-4bit  adapter=models/adapters/cg-agri-extract-v1
+
+DECIDE collector       select_fetch_method                [rule]  {"kind": "download", "item": "fcs_kms_2023_24_paddy_maize_policy", "source": "cg_fcs_procurement_policy"}
+CALL   collector       http_get                                   {"url": "https://fcs.cg.gov.in/Documents/Dhaan_Kharid_Policy.pdf"}
+RESULT collector       http_get                                   {"status": "ok", "bytes": 24391988, "content_type": "application/pdf", "attempts": 1} 5388ms
+DECIDE collector       skip_unchanged                     [rule]  {"sha256": "6c4534d3c70e366e", "reason": "identical bytes already collected"}
+CALL   router          pdf_probe.probe_pdf                        {"file": "fcs_kms_2023_24_paddy_maize_policy_6c4534d3.pdf"}
+RESULT router          pdf_probe.probe_pdf                        {"status": "ok", "pages": 67, "labels": {"no_text_layer": 67}} 58ms
+DECIDE router          route                              [rule]  {"agents": ["ocr"], "modality": "scanned_pdf_ocr", "document_pages": [], "ocr_pages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, …
+DECIDE supervisor      dispatch                           [rule]  {"agent": "ocr", "remaining": []}
+CALL   ocr             ocr.page                                   {"page": 1}
+RESULT ocr             ocr.page                                   {"status": "ok", "cached": true, "rotation": 0, "skew_deg": -0.48, "lang": "hin+eng", "mean_word_confidence": 88.8, "grid": null, "digit_rereads": 5}
+CALL   ocr             ocr.page                                   {"page": 2}
+RESULT ocr             ocr.page                                   {"status": "ok", "cached": true, "rotation": 0, "skew_deg": 0.0, "lang": "hin+eng", "mean_word_confidence": 91.7, "grid": null, "digit_rereads": 4}
+CALL   ocr             ocr.page                                   {"page": 3}
+RESULT ocr             ocr.page                                   {"status": "ok", "cached": true, "rotation": 0, "skew_deg": -0.14, "lang": "hin+eng", "mean_word_confidence": 92.4, "grid": null, "digit_rereads": 2}
+CALL   ocr             ocr.page                                   {"page": 4}
+RESULT ocr             ocr.page                                   {"status": "ok", "cached": true, "rotation": 0, "skew_deg": 0.0, "lang": "hin+eng", "mean_word_confidence": 89.1, "grid": null, "digit_rereads": 6}
+CALL   ocr             ocr.page                                   {"page": 5}
+RESULT ocr             ocr.page                                   {"status": "ok", "cached": true, "rotation": 0, "skew_deg": 0.24, "lang": "hin+eng", "mean_word_confidence": 91.9, "grid": null, "digit_rereads": 4}
+CALL   ocr             ocr.page                                   {"page": 6}
+RESULT ocr             ocr.page                                   {"status": "ok", "cached": true, "rotation": 0, "skew_deg": 0.26, "lang": "hin+eng", "mean_word_confidence": 90.8, "grid": null, "digit_rereads": 11}
+CALL   ocr             ocr.page                                   {"page": 7}
+RESULT ocr             ocr.page                                   {"status": "ok", "cached": true, "rotation": 0, "skew_deg": 0.32, "lang": "hin+eng", "mean_word_confidence": 89.7, "grid": null, "digit_rereads": 14}
+CALL   ocr             ocr.page                                   {"page": 8}
+RESULT ocr             ocr.page                                   {"status": "ok", "cached": true, "rotation": 0, "skew_deg": 0.48, "lang": "hin+eng", "mean_word_confidence": 90.6, "grid": null, "digit_rereads": 11}
+CALL   ocr             ocr.page                                   {"page": 9}
+RESULT ocr             ocr.page                                   {"status": "ok", "cached": true, "rotation": 0, "skew_deg": 0.38, "lang": "hin+eng", "mean_word_confidence": 90.4, "grid": null, "digit_rereads": 7}
+CALL   ocr             ocr.page                                   {"page": 10}
+RESULT ocr             ocr.page                                   {"status": "ok", "cached": true, "rotation": 0, "skew_deg": 0.0, "lang": "hin+eng", "mean_word_confidence": 90.7, "grid": null, "digit_rereads": 6} 1ms
+CALL   ocr             ocr.page                                   {"page": 11}
+RESULT ocr             ocr.page                                   {"status": "ok", "cached": true, "rotation": 0, "skew_deg": 0.0, "lang": "hin+eng", "mean_word_confidence": 89.5, "grid": null, "digit_rereads": 9}
+CALL   ocr             ocr.page                                   {"page": 12}
+RESULT ocr             ocr.page                                   {"status": "ok", "cached": true, "rotation": 0, "skew_deg": 0.11, "lang": "hin+eng", "mean_word_confidence": 90.5, "grid": null, "digit_rereads": 10}
+CALL   ocr             ocr.page                                   {"page": 13}
+RESULT ocr             ocr.page                                   {"status": "ok", "cached": true, "rotation": 0, "skew_deg": 0.46, "lang": "hin+eng", "mean_word_confidence": 89.8, "grid": null, "digit_rereads": 11}
+CALL   ocr             ocr.page                                   {"page": 14}
+RESULT ocr             ocr.page                                   {"status": "ok", "cached": true, "rotation": 0, "skew_deg": 0.54, "lang": "hin+eng", "mean_word_confidence": 89.9, "grid": null, "digit_rereads": 11}
+CALL   ocr             ocr.page                                   {"page": 15}
+RESULT ocr             ocr.page                                   {"status": "ok", "cached": true, "rotation": 0, "skew_deg": 0.6, "lang": "hin+eng", "mean_word_confidence": 91.0, "grid": null, "digit_rereads": 10}
+CALL   ocr             ocr.page                                   {"page": 16}
+RESULT ocr             ocr.page                                   {"status": "ok", "cached": true, "rotation": 0, "skew_deg": 0.62, "lang": "hin+eng", "mean_word_confidence": 88.8, "grid": null, "digit_rereads": 15}
+CALL   ocr             ocr.page                                   {"page": 17}
+RESULT ocr             ocr.page                                   {"status": "ok", "cached": true, "rotation": 0, "skew_deg": 0.69, "lang": "hin+eng", "mean_word_confidence": 91.2, "grid": null, "digit_rereads": 3}
+CALL   ocr             ocr.page                                   {"page": 18}
+RESULT ocr             ocr.page                                   {"status": "ok", "cached": true, "rotation": 0, "skew_deg": 0.69, "lang": "hin+eng", "mean_word_confidence": 88.0, "grid": null, "digit_rereads": 10}
+CALL   ocr             ocr.page                                   {"page": 19}
+RESULT ocr             ocr.page                                   {"status": "ok", "cached": true, "rotation": 0, "skew_deg": 0.0, "lang": "hin+eng", "mean_word_confidence": 86.6, "grid": null, "digit_rereads": 6}
+CALL   ocr             ocr.page                                   {"page": 20}
+RESULT ocr             ocr.page                                   {"status": "ok", "cached": true, "rotation": 180, "skew_deg": 0.0, "lang": "eng", "mean_word_confidence": 30.2, "grid": null, "digit_rereads": 7}
+CALL   ocr             ocr.page                                   {"page": 21}
+RESULT ocr             ocr.page                                   {"status": "ok", "cached": true, "rotation": 180, "skew_deg": 0.0, "lang": "eng", "mean_word_confidence": 28.8, "grid": null, "digit_rereads": 6}
+CALL   ocr             ocr.page                                   {"page": 22}
+RESULT ocr             ocr.page                                   {"status": "ok", "cached": true, "rotation": 0, "skew_deg": 0.0, "lang": "eng", "mean_word_confidence": 88.3, "grid": null, "digit_rereads": 3}
+CALL   ocr             ocr.page                                   {"page": 23}
+RESULT ocr             ocr.page                                   {"status": "ok", "cached": true, "rotation": 0, "skew_deg": 0.0, "lang": "eng", "mean_word_confidence": 80.8, "grid": null, "digit_rereads": 1}
+CALL   ocr             ocr.page                                   {"page": 24}
+RESULT ocr             ocr.page                                   {"status": "ok", "cached": true, "rotation": 0, "skew_deg": 1.82, "lang": "eng", "mean_word_confidence": 89.1, "grid": null, "digit_rereads": 6}
+CALL   ocr             ocr.page                                   {"page": 25}
+RESULT ocr             ocr.page                                   {"status": "ok", "cached": true, "rotation": 0, "skew_deg": 1.8, "lang": "eng", "mean_word_confidence": 86.6, "grid": null, "digit_rereads": 10}
+CALL   ocr             ocr.page                                   {"page": 26}
+RESULT ocr             ocr.page                                   {"status": "ok", "cached": true, "rotation": 0, "skew_deg": 1.96, "lang": "eng", "mean_word_confidence": 85.9, "grid": null, "digit_rereads": 3}
+   … 194 more steps (agent_step table)
+
+OUTPUT  procurement: 5 rows. First 3:
+    {"procurement_id": 23, "location_id": 1, "commodity_id": 1, "kms_year": "2023-24", "quantity_kind": "policy", "declared_rate": 2183.0, "declared_rate_unit": "per_quintal", "declared_rate_per_quintal": 2183.0, "variety": "common", "source_id": 3, "document_id": 2, "page_number": 1, "evidence_text": "धान कॉमन ms रूपए 2183 प्रति क्विंटल", "agent": "ocr", "extraction_method": "model", "confidence": "l…
+    {"procurement_id": 24, "location_id": 1, "commodity_id": 1, "kms_year": "2023-24", "quantity_kind": "policy", "declared_rate": 2203.0, "declared_rate_unit": "per_quintal", "declared_rate_per_quintal": 2203.0, "variety": "grade_a", "source_id": 3, "document_id": 2, "page_number": 1, "evidence_text": "धान ग्रेड ए _ रूपए 2203 प्रति क्विंटल", "agent": "ocr", "extraction_method": "model", "confidence":…
+    {"procurement_id": 25, "location_id": 1, "commodity_id": 2, "kms_year": "2023-24", "quantity_kind": "policy", "declared_rate": 2090.0, "declared_rate_unit": "per_quintal", "declared_rate_per_quintal": 2090.0, "source_id": 3, "document_id": 2, "page_number": 1, "evidence_text": "मक्का = रूपए 2090 प्रति क्विंटल", "agent": "ocr", "extraction_method": "model", "confidence": "low", "natural_key": "cg_f…
+
+QUARANTINE  24 rows. First 3:
+    p2 required_field_missing:kms_year;no_measure:quantity_rate_or_centres  {"commodity": "धान", "district": null, "kms_year": null, "variety": null, "declared_rate": null, "rate_unit": null, "quantity": null, "quantity_unit": null, "quantity_kind": "actual", "centre_count": …
+    p2 no_measure:quantity_rate_or_centres  {"commodity": "धान", "district": null, "kms_year": "2022-23", "variety": null, "declared_rate": null, "rate_unit": null, "quantity": null, "quantity_unit": null, "quantity_kind": "actual", "centre_cou…
+    p5 no_measure:quantity_rate_or_centres  {"commodity": "धान", "district": null, "kms_year": "2023-24", "variety": null, "declared_rate": null, "rate_unit": null, "quantity": null, "quantity_unit": null, "quantity_kind": "actual", "centre_cou…

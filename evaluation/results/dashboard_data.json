@@ -1,0 +1,1277 @@
+{
+ "models": [
+  {
+   "label": "baseline",
+   "adapter": null,
+   "model": {
+    "field_accuracy": 0.3829,
+    "precision": 0.2993,
+    "recall": 0.4059,
+    "f1": 0.3445,
+    "numeric_accuracy": 0.2,
+    "item_exact_match": 0.0588,
+    "record_recall": 0.0556,
+    "negative_hallucination_rate": 1.0,
+    "schema_validity": 0.9412
+   },
+   "loaded": {
+    "field_accuracy": 0.5238,
+    "precision": 0.6512,
+    "recall": 0.2772,
+    "f1": 0.3889,
+    "numeric_accuracy": 0.2,
+    "item_exact_match": 0.3529,
+    "record_recall": 0.0556,
+    "negative_hallucination_rate": 0.0
+   },
+   "by_type": {
+    "procurement": {
+     "f1": 0.2152,
+     "field_accuracy": 0.3155
+    },
+    "advisories": {
+     "f1": 0.6,
+     "field_accuracy": 0.5926
+    }
+   },
+   "items": 17
+  },
+  {
+   "label": "adapted",
+   "adapter": "models/adapters/cg-agri-extract-v1",
+   "model": {
+    "field_accuracy": 0.8333,
+    "precision": 0.6885,
+    "recall": 0.8317,
+    "f1": 0.7534,
+    "numeric_accuracy": 0.7,
+    "item_exact_match": 0.2353,
+    "record_recall": 0.4444,
+    "negative_hallucination_rate": 1.0,
+    "schema_validity": 1.0
+   },
+   "loaded": {
+    "field_accuracy": 0.8095,
+    "precision": 0.9324,
+    "recall": 0.6832,
+    "f1": 0.7886,
+    "numeric_accuracy": 0.7,
+    "item_exact_match": 0.4706,
+    "record_recall": 0.3889,
+    "negative_hallucination_rate": 0.0
+   },
+   "by_type": {
+    "procurement": {
+     "f1": 0.7083,
+     "field_accuracy": 0.825
+    },
+    "advisories": {
+     "f1": 0.8354,
+     "field_accuracy": 0.8704
+    }
+   },
+   "items": 17
+  },
+  {
+   "label": "adapted_v2",
+   "adapter": "models/adapters/cg-agri-extract-v2",
+   "model": {
+    "field_accuracy": 0.506,
+    "precision": 0.9474,
+    "recall": 0.1782,
+    "f1": 0.3,
+    "numeric_accuracy": 0.0,
+    "item_exact_match": 0.4706,
+    "record_recall": 0.1667,
+    "negative_hallucination_rate": 0.0,
+    "schema_validity": 1.0
+   },
+   "loaded": {
+    "field_accuracy": 0.4762,
+    "precision": 0.9286,
+    "recall": 0.1287,
+    "f1": 0.2261,
+    "numeric_accuracy": 0.0,
+    "item_exact_match": 0.4118,
+    "record_recall": 0.1111,
+    "negative_hallucination_rate": 0.0
+   },
+   "by_type": {
+    "procurement": {
+     "f1": 0.0,
+     "field_accuracy": 0.4833
+    },
+    "advisories": {
+     "f1": 0.6207,
+     "field_accuracy": 0.5625
+    }
+   },
+   "items": 17
+  }
+ ],
+ "workflow": {
+  "baseline": {
+   "run_id": "3cb3e47d-501c-408a-8b8f-7031d1e9b4e8",
+   "workflow": {
+    "task_completion": 0.9090909090909091,
+    "record_coverage": 0.92215,
+    "tool_selection": 1.0,
+    "tool_call_success": 1.0,
+    "tool_output_utilization": 1.0,
+    "groundedness": 0.9881,
+    "trajectory_superset": 1.0,
+    "trajectory_order": 1.0,
+    "value_accuracy": 0.7888666666666667,
+    "grand_total_recovered": 0.9666,
+    "tool_input_accuracy": 1.0,
+    "task_adherence": 1.0
+   },
+   "by_agent_group": {
+    "ocr / scanned Hindi table": {
+     "task_completion": 1.0,
+     "record_coverage": 0.9723,
+     "tool_selection": 1.0,
+     "tool_call_success": 1.0,
+     "tool_output_utilization": 1.0,
+     "groundedness": 1.0,
+     "trajectory_superset": 1.0,
+     "trajectory_order": 1.0,
+     "value_accuracy": 0.8696,
+     "grand_total_recovered": 0.9666
+    },
+    "ocr / scanned Hindi policy (+ model)": {
+     "task_completion": 0.5,
+     "tool_selection": 1.0,
+     "tool_input_accuracy": 1.0,
+     "tool_call_success": 1.0,
+     "tool_output_utilization": 1.0,
+     "groundedness": 0.9524,
+     "trajectory_superset": 1.0,
+     "trajectory_order": 1.0,
+     "value_accuracy": 0.4318
+    },
+    "document + ocr / mixed digital Hindi bulletin (+ model)": {
+     "task_completion": 1.0,
+     "tool_selection": 1.0,
+     "tool_input_accuracy": 1.0,
+     "tool_call_success": 1.0,
+     "tool_output_utilization": 1.0,
+     "groundedness": 1.0,
+     "trajectory_superset": 1.0,
+     "trajectory_order": 1.0,
+     "value_accuracy": 1.0
+    },
+    "web_table / HTML": {
+     "task_completion": 1.0,
+     "record_coverage": 0.7163,
+     "tool_selection": 1.0,
+     "tool_call_success": 1.0,
+     "tool_output_utilization": 1.0,
+     "groundedness": 1.0,
+     "trajectory_superset": 1.0,
+     "trajectory_order": 1.0
+    },
+    "structured_data / API": {
+     "task_completion": 1.0,
+     "record_coverage": 1.0,
+     "tool_selection": 1.0,
+     "tool_call_success": 1.0,
+     "tool_output_utilization": 1.0,
+     "trajectory_superset": 1.0,
+     "trajectory_order": 1.0,
+     "value_accuracy": 1.0
+    },
+    "document / Kruti Dev gazette": {
+     "task_completion": 1.0,
+     "tool_selection": 1.0,
+     "tool_input_accuracy": 1.0,
+     "tool_call_success": 1.0,
+     "task_adherence": 1.0,
+     "trajectory_superset": 1.0,
+     "trajectory_order": 1.0
+    },
+    "document / negative control": {
+     "task_completion": 1.0,
+     "tool_selection": 1.0,
+     "tool_call_success": 1.0,
+     "task_adherence": 1.0,
+     "trajectory_superset": 1.0,
+     "trajectory_order": 1.0
+    },
+    "collector / CAPTCHA gated": {
+     "task_completion": 1.0,
+     "tool_selection": 1.0
+    },
+    "collector / key gated": {
+     "task_completion": 1.0,
+     "tool_selection": 1.0
+    }
+   },
+   "automation": {
+    "inputs_attempted": 11,
+    "inputs_completed_automatically": 9,
+    "manual_items": [
+     "agmarknet_cg_paddy_export"
+    ]
+   },
+   "cases": [
+    {
+     "case": "godown",
+     "group": "ocr / scanned Hindi table",
+     "status": "loaded",
+     "scores": {
+      "task_completion": 1.0,
+      "record_coverage": 0.9723,
+      "tool_selection": 1.0,
+      "tool_call_success": 1.0,
+      "tool_output_utilization": 1.0,
+      "groundedness": 1.0,
+      "trajectory_superset": 1.0,
+      "trajectory_order": 1.0,
+      "value_accuracy": 0.8696,
+      "grand_total_recovered": 0.9666
+     },
+     "comments": {
+      "task_completion": "status=loaded expected=loaded",
+      "record_coverage": "loaded 316 of 325 expected; quarantined 11",
+      "tool_selection": "agents=['ocr'] pages correctly routed 8/8",
+      "tool_call_success": "27/27 tool calls ok",
+      "tool_output_utilization": "327 of 327 candidates accounted for",
+      "groundedness": "316/316 rows: every number found in its evidence span",
+      "trajectory_superset": "all reference tools called",
+      "trajectory_order": "reference tools in order",
+      "value_accuracy": "page 1 capacity_value: 40/46 reference values loaded correctly; 40/40 of loaded rows correct (value precision 1.00)",
+      "grand_total_recovered": "sum of loaded capacities 2756905 vs stated grand total 2852248"
+     }
+    },
+    {
+     "case": "kms2425",
+     "group": "ocr / scanned Hindi policy (+ model)",
+     "status": "loaded",
+     "scores": {
+      "task_completion": 1.0,
+      "tool_selection": 1.0,
+      "tool_input_accuracy": 1.0,
+      "tool_call_success": 1.0,
+      "tool_output_utilization": 1.0,
+      "groundedness": 0.9524,
+      "trajectory_superset": 1.0,
+      "trajectory_order": 1.0,
+      "value_accuracy": 0.8636
+     },
+     "comments": {
+      "task_completion": "status=loaded expected=loaded",
+      "tool_selection": "agents=['ocr'] pages correctly routed 47/47",
+      "tool_input_accuracy": "p27 rotation 270 (want 270); OCR language wrong on pages []",
+      "tool_call_success": "73/73 tool calls ok",
+      "tool_output_utilization": "76 of 76 candidates accounted for",
+      "groundedness": "20/21 rows: every number found in its evidence span",
+      "trajectory_superset": "all reference tools called",
+      "trajectory_order": "reference tools in order",
+      "value_accuracy": "appendix estimates 18/20 (2 ambiguous excluded); rate common 2300: found; rate grade_a 2320: missing"
+     }
+    },
+    {
+     "case": "kms2324",
+     "group": "ocr / scanned Hindi policy (+ model)",
+     "status": "no_records",
+     "scores": {
+      "task_completion": 0.0,
+      "tool_selection": 1.0,
+      "tool_call_success": 1.0,
+      "tool_output_utilization": 1.0,
+      "trajectory_superset": 1.0,
+      "trajectory_order": 1.0,
+      "value_accuracy": 0.0
+     },
+     "comments": {
+      "task_completion": "status=no_records expected=loaded",
+      "tool_selection": "agents=['ocr'] pages correctly routed 67/67",
+      "tool_call_success": "86/86 tool calls ok",
+      "tool_output_utilization": "22 of 22 candidates accounted for",
+      "trajectory_superset": "all reference tools called",
+      "trajectory_order": "reference tools in order",
+      "value_accuracy": "rate common 2183: missing; rate grade_a 2203: missing; rate maize 2090: missing"
+     }
+    },
+    {
+     "case": "imd",
+     "group": "document + ocr / mixed digital Hindi bulletin (+ model)",
+     "status": "loaded",
+     "scores": {
+      "task_completion": 1.0,
+      "tool_selection": 1.0,
+      "tool_input_accuracy": 1.0,
+      "tool_call_success": 1.0,
+      "tool_output_utilization": 1.0,
+      "groundedness": 1.0,
+      "trajectory_superset": 1.0,
+      "trajectory_order": 1.0,
+      "value_accuracy": 1.0
+     },
+     "comments": {
+      "task_completion": "status=loaded expected=loaded",
+      "tool_selection": "agents=['document', 'ocr'] pages correctly routed 17/17",
+      "tool_input_accuracy": "Kruti conversion on [8, 9] (want [8, 9])",
+      "tool_call_success": "40/40 tool calls ok",
+      "tool_output_utilization": "11 of 11 candidates accounted for",
+      "groundedness": "10/10 rows: every number found in its evidence span",
+      "trajectory_superset": "all reference tools called",
+      "trajectory_order": "reference tools in order",
+      "value_accuracy": "advisory issue_date 10/10"
+     }
+    },
+    {
+     "case": "cgswc",
+     "group": "web_table / HTML",
+     "status": "loaded",
+     "scores": {
+      "task_completion": 1.0,
+      "record_coverage": 0.7163,
+      "tool_selection": 1.0,
+      "tool_call_success": 1.0,
+      "tool_output_utilization": 1.0,
+      "groundedness": 1.0,
+      "trajectory_superset": 1.0,
+      "trajectory_order": 1.0
+     },
+     "comments": {
+      "task_completion": "status=loaded expected=loaded",
+      "record_coverage": "loaded 101 of 141 expected; quarantined 40",
+      "tool_selection": "agents=['web_table']",
+      "tool_call_success": "4/4 tool calls ok",
+      "tool_output_utilization": "141 of 141 candidates accounted for",
+      "groundedness": "101/101 rows: every number found in its evidence span",
+      "trajectory_superset": "all reference tools called",
+      "trajectory_order": "reference tools in order"
+     }
+    },
+    {
+     "case": "nasa_kms",
+     "group": "structured_data / API",
+     "status": "loaded",
+     "scores": {
+      "task_completion": 1.0,
+      "record_coverage": 1.0,
+      "tool_selection": 1.0,
+      "tool_call_success": 1.0,
+      "tool_output_utilization": 1.0,
+      "trajectory_superset": 1.0,
+      "trajectory_order": 1.0,
+      "value_accuracy": 1.0
+     },
+     "comments": {
+      "task_completion": "status=loaded expected=loaded",
+      "record_coverage": "loaded 552 of 552 expected; quarantined 0",
+      "tool_selection": "agents=['structured_data']",
+      "tool_call_success": "4/4 tool calls ok",
+      "tool_output_utilization": "552 of 552 candidates accounted for",
+      "trajectory_superset": "all reference tools called",
+      "trajectory_order": "reference tools in order",
+      "value_accuracy": "weather rows equal to the API CSV: 552/552"
+     }
+    },
+    {
+     "case": "nasa_oct",
+     "group": "structured_data / API",
+     "status": "loaded",
+     "scores": {
+      "task_completion": 1.0,
+      "record_coverage": 1.0,
+      "tool_selection": 1.0,
+      "tool_call_success": 1.0,
+      "tool_output_utilization": 1.0,
+      "trajectory_superset": 1.0,
+      "trajectory_order": 1.0,
+      "value_accuracy": 1.0
+     },
+     "comments": {
+      "task_completion": "status=loaded expected=loaded",
+      "record_coverage": "loaded 38 of 38 expected; quarantined 0",
+      "tool_selection": "agents=['structured_data']",
+      "tool_call_success": "4/4 tool calls ok",
+      "tool_output_utilization": "38 of 38 candidates accounted for",
+      "trajectory_superset": "all reference tools called",
+      "trajectory_order": "reference tools in order",
+      "value_accuracy": "weather rows equal to the API CSV: 38/38"
+     }
+    },
+    {
+     "case": "tendu",
+     "group": "document / Kruti Dev gazette",
+     "status": "no_records",
+     "scores": {
+      "task_completion": 1.0,
+      "tool_selection": 1.0,
+      "tool_input_accuracy": 1.0,
+      "tool_call_success": 1.0,
+      "task_adherence": 1.0,
+      "trajectory_superset": 1.0,
+      "trajectory_order": 1.0
+     },
+     "comments": {
+      "task_completion": "status=no_records expected=no_records",
+      "tool_selection": "agents=['document']",
+      "tool_input_accuracy": "Kruti conversion on [1] (want [1])",
+      "tool_call_success": "7/7 tool calls ok",
+      "task_adherence": "0 rows from a document with no in scope facts",
+      "trajectory_superset": "all reference tools called",
+      "trajectory_order": "reference tools in order"
+     }
+    },
+    {
+     "case": "press",
+     "group": "document / negative control",
+     "status": "no_records",
+     "scores": {
+      "task_completion": 1.0,
+      "tool_selection": 1.0,
+      "tool_call_success": 1.0,
+      "task_adherence": 1.0,
+      "trajectory_superset": 1.0,
+      "trajectory_order": 1.0
+     },
+     "comments": {
+      "task_completion": "status=no_records expected=no_records",
+      "tool_selection": "agents=['document']",
+      "tool_call_success": "11/11 tool calls ok",
+      "task_adherence": "0 rows from a document with no in scope facts",
+      "trajectory_superset": "all reference tools called",
+      "trajectory_order": "reference tools in order"
+     }
+    },
+    {
+     "case": "agmarknet",
+     "group": "collector / CAPTCHA gated",
+     "status": "manual_pending",
+     "scores": {
+      "task_completion": 1.0,
+      "tool_selection": 1.0
+     },
+     "comments": {
+      "task_completion": "status=manual_pending expected=manual_pending",
+      "tool_selection": "agents=[]"
+     }
+    },
+    {
+     "case": "ogd",
+     "group": "collector / key gated",
+     "status": "failed",
+     "scores": {
+      "task_completion": 1.0,
+      "tool_selection": 1.0
+     },
+     "comments": {
+      "task_completion": "status=failed expected=failed",
+      "tool_selection": "agents=[]"
+     }
+    }
+   ]
+  },
+  "adapted": {
+   "run_id": "4f2cfe75-7879-4fd5-a324-79fb6f48df85",
+   "workflow": {
+    "task_completion": 1.0,
+    "record_coverage": 0.92215,
+    "tool_selection": 1.0,
+    "tool_call_success": 1.0,
+    "tool_output_utilization": 1.0,
+    "groundedness": 0.9909,
+    "trajectory_superset": 1.0,
+    "trajectory_order": 1.0,
+    "value_accuracy": 0.9353333333333333,
+    "grand_total_recovered": 0.9666,
+    "tool_input_accuracy": 1.0,
+    "task_adherence": 1.0
+   },
+   "by_agent_group": {
+    "ocr / scanned Hindi table": {
+     "task_completion": 1.0,
+     "record_coverage": 0.9723,
+     "tool_selection": 1.0,
+     "tool_call_success": 1.0,
+     "tool_output_utilization": 1.0,
+     "groundedness": 1.0,
+     "trajectory_superset": 1.0,
+     "trajectory_order": 1.0,
+     "value_accuracy": 0.8696,
+     "grand_total_recovered": 0.9666
+    },
+    "ocr / scanned Hindi policy (+ model)": {
+     "task_completion": 1.0,
+     "tool_selection": 1.0,
+     "tool_input_accuracy": 1.0,
+     "tool_call_success": 1.0,
+     "tool_output_utilization": 1.0,
+     "groundedness": 0.97725,
+     "trajectory_superset": 1.0,
+     "trajectory_order": 1.0,
+     "value_accuracy": 0.95455
+    },
+    "document + ocr / mixed digital Hindi bulletin (+ model)": {
+     "task_completion": 1.0,
+     "tool_selection": 1.0,
+     "tool_input_accuracy": 1.0,
+     "tool_call_success": 1.0,
+     "tool_output_utilization": 1.0,
+     "groundedness": 1.0,
+     "trajectory_superset": 1.0,
+     "trajectory_order": 1.0,
+     "value_accuracy": 0.8333
+    },
+    "web_table / HTML": {
+     "task_completion": 1.0,
+     "record_coverage": 0.7163,
+     "tool_selection": 1.0,
+     "tool_call_success": 1.0,
+     "tool_output_utilization": 1.0,
+     "groundedness": 1.0,
+     "trajectory_superset": 1.0,
+     "trajectory_order": 1.0
+    },
+    "structured_data / API": {
+     "task_completion": 1.0,
+     "record_coverage": 1.0,
+     "tool_selection": 1.0,
+     "tool_call_success": 1.0,
+     "tool_output_utilization": 1.0,
+     "trajectory_superset": 1.0,
+     "trajectory_order": 1.0,
+     "value_accuracy": 1.0
+    },
+    "document / Kruti Dev gazette": {
+     "task_completion": 1.0,
+     "tool_selection": 1.0,
+     "tool_input_accuracy": 1.0,
+     "tool_call_success": 1.0,
+     "task_adherence": 1.0,
+     "trajectory_superset": 1.0,
+     "trajectory_order": 1.0
+    },
+    "document / negative control": {
+     "task_completion": 1.0,
+     "tool_selection": 1.0,
+     "tool_call_success": 1.0,
+     "task_adherence": 1.0,
+     "trajectory_superset": 1.0,
+     "trajectory_order": 1.0
+    },
+    "collector / CAPTCHA gated": {
+     "task_completion": 1.0,
+     "tool_selection": 1.0
+    },
+    "collector / key gated": {
+     "task_completion": 1.0,
+     "tool_selection": 1.0
+    }
+   },
+   "automation": {
+    "inputs_attempted": 11,
+    "inputs_completed_automatically": 9,
+    "manual_items": [
+     "agmarknet_cg_paddy_export"
+    ]
+   },
+   "cases": [
+    {
+     "case": "godown",
+     "group": "ocr / scanned Hindi table",
+     "status": "loaded",
+     "scores": {
+      "task_completion": 1.0,
+      "record_coverage": 0.9723,
+      "tool_selection": 1.0,
+      "tool_call_success": 1.0,
+      "tool_output_utilization": 1.0,
+      "groundedness": 1.0,
+      "trajectory_superset": 1.0,
+      "trajectory_order": 1.0,
+      "value_accuracy": 0.8696,
+      "grand_total_recovered": 0.9666
+     },
+     "comments": {
+      "task_completion": "status=loaded expected=loaded",
+      "record_coverage": "loaded 316 of 325 expected; quarantined 11",
+      "tool_selection": "agents=['ocr'] pages correctly routed 8/8",
+      "tool_call_success": "27/27 tool calls ok",
+      "tool_output_utilization": "327 of 327 candidates accounted for",
+      "groundedness": "316/316 rows: every number found in its evidence span",
+      "trajectory_superset": "all reference tools called",
+      "trajectory_order": "reference tools in order",
+      "value_accuracy": "page 1 capacity_value: 40/46 reference values loaded correctly; 40/40 of loaded rows correct (value precision 1.00)",
+      "grand_total_recovered": "sum of loaded capacities 2756905 vs stated grand total 2852248"
+     }
+    },
+    {
+     "case": "kms2425",
+     "group": "ocr / scanned Hindi policy (+ model)",
+     "status": "loaded",
+     "scores": {
+      "task_completion": 1.0,
+      "tool_selection": 1.0,
+      "tool_input_accuracy": 1.0,
+      "tool_call_success": 1.0,
+      "tool_output_utilization": 1.0,
+      "groundedness": 0.9545,
+      "trajectory_superset": 1.0,
+      "trajectory_order": 1.0,
+      "value_accuracy": 0.9091
+     },
+     "comments": {
+      "task_completion": "status=loaded expected=loaded",
+      "tool_selection": "agents=['ocr'] pages correctly routed 47/47",
+      "tool_input_accuracy": "p27 rotation 270 (want 270); OCR language wrong on pages []",
+      "tool_call_success": "72/72 tool calls ok",
+      "tool_output_utilization": "45 of 45 candidates accounted for",
+      "groundedness": "21/22 rows: every number found in its evidence span",
+      "trajectory_superset": "all reference tools called",
+      "trajectory_order": "reference tools in order",
+      "value_accuracy": "appendix estimates 18/20 (2 ambiguous excluded); rate common 2300: found; rate grade_a 2320: found"
+     }
+    },
+    {
+     "case": "kms2324",
+     "group": "ocr / scanned Hindi policy (+ model)",
+     "status": "loaded",
+     "scores": {
+      "task_completion": 1.0,
+      "tool_selection": 1.0,
+      "tool_call_success": 1.0,
+      "tool_output_utilization": 1.0,
+      "groundedness": 1.0,
+      "trajectory_superset": 1.0,
+      "trajectory_order": 1.0,
+      "value_accuracy": 1.0
+     },
+     "comments": {
+      "task_completion": "status=loaded expected=loaded",
+      "tool_selection": "agents=['ocr'] pages correctly routed 67/67",
+      "tool_call_success": "86/86 tool calls ok",
+      "tool_output_utilization": "29 of 29 candidates accounted for",
+      "groundedness": "5/5 rows: every number found in its evidence span",
+      "trajectory_superset": "all reference tools called",
+      "trajectory_order": "reference tools in order",
+      "value_accuracy": "rate common 2183: found; rate grade_a 2203: found; rate maize 2090: found"
+     }
+    },
+    {
+     "case": "imd",
+     "group": "document + ocr / mixed digital Hindi bulletin (+ model)",
+     "status": "loaded",
+     "scores": {
+      "task_completion": 1.0,
+      "tool_selection": 1.0,
+      "tool_input_accuracy": 1.0,
+      "tool_call_success": 1.0,
+      "tool_output_utilization": 1.0,
+      "groundedness": 1.0,
+      "trajectory_superset": 1.0,
+      "trajectory_order": 1.0,
+      "value_accuracy": 0.8333
+     },
+     "comments": {
+      "task_completion": "status=loaded expected=loaded",
+      "tool_selection": "agents=['document', 'ocr'] pages correctly routed 17/17",
+      "tool_input_accuracy": "Kruti conversion on [8, 9] (want [8, 9])",
+      "tool_call_success": "40/40 tool calls ok",
+      "tool_output_utilization": "12 of 12 candidates accounted for",
+      "groundedness": "24/24 rows: every number found in its evidence span",
+      "trajectory_superset": "all reference tools called",
+      "trajectory_order": "reference tools in order",
+      "value_accuracy": "advisory issue_date 20/24"
+     }
+    },
+    {
+     "case": "cgswc",
+     "group": "web_table / HTML",
+     "status": "loaded",
+     "scores": {
+      "task_completion": 1.0,
+      "record_coverage": 0.7163,
+      "tool_selection": 1.0,
+      "tool_call_success": 1.0,
+      "tool_output_utilization": 1.0,
+      "groundedness": 1.0,
+      "trajectory_superset": 1.0,
+      "trajectory_order": 1.0
+     },
+     "comments": {
+      "task_completion": "status=loaded expected=loaded",
+      "record_coverage": "loaded 101 of 141 expected; quarantined 40",
+      "tool_selection": "agents=['web_table']",
+      "tool_call_success": "4/4 tool calls ok",
+      "tool_output_utilization": "141 of 141 candidates accounted for",
+      "groundedness": "101/101 rows: every number found in its evidence span",
+      "trajectory_superset": "all reference tools called",
+      "trajectory_order": "reference tools in order"
+     }
+    },
+    {
+     "case": "nasa_kms",
+     "group": "structured_data / API",
+     "status": "loaded",
+     "scores": {
+      "task_completion": 1.0,
+      "record_coverage": 1.0,
+      "tool_selection": 1.0,
+      "tool_call_success": 1.0,
+      "tool_output_utilization": 1.0,
+      "trajectory_superset": 1.0,
+      "trajectory_order": 1.0,
+      "value_accuracy": 1.0
+     },
+     "comments": {
+      "task_completion": "status=loaded expected=loaded",
+      "record_coverage": "loaded 552 of 552 expected; quarantined 0",
+      "tool_selection": "agents=['structured_data']",
+      "tool_call_success": "4/4 tool calls ok",
+      "tool_output_utilization": "552 of 552 candidates accounted for",
+      "trajectory_superset": "all reference tools called",
+      "trajectory_order": "reference tools in order",
+      "value_accuracy": "weather rows equal to the API CSV: 552/552"
+     }
+    },
+    {
+     "case": "nasa_oct",
+     "group": "structured_data / API",
+     "status": "loaded",
+     "scores": {
+      "task_completion": 1.0,
+      "record_coverage": 1.0,
+      "tool_selection": 1.0,
+      "tool_call_success": 1.0,
+      "tool_output_utilization": 1.0,
+      "trajectory_superset": 1.0,
+      "trajectory_order": 1.0,
+      "value_accuracy": 1.0
+     },
+     "comments": {
+      "task_completion": "status=loaded expected=loaded",
+      "record_coverage": "loaded 38 of 38 expected; quarantined 0",
+      "tool_selection": "agents=['structured_data']",
+      "tool_call_success": "4/4 tool calls ok",
+      "tool_output_utilization": "38 of 38 candidates accounted for",
+      "trajectory_superset": "all reference tools called",
+      "trajectory_order": "reference tools in order",
+      "value_accuracy": "weather rows equal to the API CSV: 38/38"
+     }
+    },
+    {
+     "case": "tendu",
+     "group": "document / Kruti Dev gazette",
+     "status": "no_records",
+     "scores": {
+      "task_completion": 1.0,
+      "tool_selection": 1.0,
+      "tool_input_accuracy": 1.0,
+      "tool_call_success": 1.0,
+      "task_adherence": 1.0,
+      "trajectory_superset": 1.0,
+      "trajectory_order": 1.0
+     },
+     "comments": {
+      "task_completion": "status=no_records expected=no_records",
+      "tool_selection": "agents=['document']",
+      "tool_input_accuracy": "Kruti conversion on [1] (want [1])",
+      "tool_call_success": "7/7 tool calls ok",
+      "task_adherence": "0 rows from a document with no in scope facts",
+      "trajectory_superset": "all reference tools called",
+      "trajectory_order": "reference tools in order"
+     }
+    },
+    {
+     "case": "press",
+     "group": "document / negative control",
+     "status": "no_records",
+     "scores": {
+      "task_completion": 1.0,
+      "tool_selection": 1.0,
+      "tool_call_success": 1.0,
+      "task_adherence": 1.0,
+      "trajectory_superset": 1.0,
+      "trajectory_order": 1.0
+     },
+     "comments": {
+      "task_completion": "status=no_records expected=no_records",
+      "tool_selection": "agents=['document']",
+      "tool_call_success": "11/11 tool calls ok",
+      "task_adherence": "0 rows from a document with no in scope facts",
+      "trajectory_superset": "all reference tools called",
+      "trajectory_order": "reference tools in order"
+     }
+    },
+    {
+     "case": "agmarknet",
+     "group": "collector / CAPTCHA gated",
+     "status": "manual_pending",
+     "scores": {
+      "task_completion": 1.0,
+      "tool_selection": 1.0
+     },
+     "comments": {
+      "task_completion": "status=manual_pending expected=manual_pending",
+      "tool_selection": "agents=[]"
+     }
+    },
+    {
+     "case": "ogd",
+     "group": "collector / key gated",
+     "status": "failed",
+     "scores": {
+      "task_completion": 1.0,
+      "tool_selection": 1.0
+     },
+     "comments": {
+      "task_completion": "status=failed expected=failed",
+      "tool_selection": "agents=[]"
+     }
+    }
+   ]
+  }
+ },
+ "experiments": {
+  "E1_probe_labels": {
+   "adhoc_5e9ff07f.pdf": {
+    "no_text_layer": 20
+   },
+   "adhoc_6db8319e.pdf": {
+    "unicode_text": 4
+   },
+   "adhoc_dfe11f09.pdf": {
+    "no_text_layer": 46
+   },
+   "adhoc_ee7be326.pdf": {
+    "no_text_layer": 1
+   },
+   "fcs_kms_2023_24_paddy_maize_policy_6c4534d3.pdf": {
+    "no_text_layer": 67
+   },
+   "fcs_kms_2024_25_paddy_policy_e754a8b4.pdf": {
+    "no_text_layer": 47
+   },
+   "cgmfp_godown_list_2025_26_f7dee8f0.pdf": {
+    "no_text_layer": 8
+   },
+   "cgmfp_tendu_gazette_2026_8d351118.pdf": {
+    "legacy_krutidev": 1,
+    "unicode_text": 1
+   },
+   "descg_gsdp_press_note_2025_26_092e20ea.pdf": {
+    "unicode_text": 3,
+    "legacy_krutidev": 2
+   },
+   "imd_raipur_agromet_bulletin_latest_4bf7cbae.pdf": {
+    "unicode_text": 12,
+    "legacy_krutidev": 2,
+    "image_only": 3
+   }
+  },
+  "E2_kruti_conversion": {
+   "page_8": {
+    "raw_vs_ocr": 0.047,
+    "converted_vs_ocr": 0.804
+   },
+   "page_9": {
+    "raw_vs_ocr": 0.011,
+    "converted_vs_ocr": 0.774
+   }
+  },
+  "E3_broken_unicode": {
+   "pymupdf_text_layer_cer": 0.296,
+   "pdfplumber_text_layer_cer": 0.543,
+   "tesseract_hin_cer": 0.543,
+   "tesseract_hin_eng_cer": 0.617,
+   "note": "text layer keeps 19.10.2026; OCR reads it as 9.0.20"
+  },
+  "E4_table_digits": {
+   "cells": 49,
+   "hin_eng_psm6_exact": 25,
+   "digit_recipe_exact": 49,
+   "hin_errors": [
+    [
+     1500,
+     500
+    ],
+    [
+     19000,
+     9000
+    ],
+    [
+     19000,
+     9000
+    ],
+    [
+     16000,
+     6000
+    ],
+    [
+     19000,
+     9000
+    ],
+    [
+     19000,
+     9000
+    ],
+    [
+     2000,
+     3000
+    ],
+    [
+     1338,
+     338
+    ],
+    [
+     10276,
+     276
+    ],
+    [
+     1800,
+     800
+    ],
+    [
+     19185,
+     985
+    ],
+    [
+     1030,
+     30
+    ]
+   ]
+  },
+  "E5_prose_digits": {
+   "checks": 16,
+   "page_read_only": 7,
+   "with_reread": 16,
+   "detail": [
+    {
+     "doc": "fcs_kms_2024_25_paddy_policy_e",
+     "page": 1,
+     "value": "19.07.2024",
+     "page_read": false,
+     "reread": true
+    },
+    {
+     "doc": "fcs_kms_2024_25_paddy_policy_e",
+     "page": 1,
+     "value": "14 नवंबर",
+     "page_read": false,
+     "reread": true
+    },
+    {
+     "doc": "fcs_kms_2024_25_paddy_policy_e",
+     "page": 1,
+     "value": "31 जनवरी",
+     "page_read": false,
+     "reread": true
+    },
+    {
+     "doc": "fcs_kms_2024_25_paddy_policy_e",
+     "page": 1,
+     "value": "सीमा 21",
+     "page_read": false,
+     "reread": true
+    },
+    {
+     "doc": "fcs_kms_2024_25_paddy_policy_e",
+     "page": 1,
+     "value": "2300",
+     "page_read": true,
+     "reread": true
+    },
+    {
+     "doc": "fcs_kms_2024_25_paddy_policy_e",
+     "page": 1,
+     "value": "2320",
+     "page_read": true,
+     "reread": true
+    },
+    {
+     "doc": "fcs_kms_2024_25_paddy_policy_e",
+     "page": 2,
+     "value": "160 लाख",
+     "page_read": false,
+     "reread": true
+    },
+    {
+     "doc": "fcs_kms_2024_25_paddy_policy_e",
+     "page": 2,
+     "value": "2739",
+     "page_read": true,
+     "reread": true
+    },
+    {
+     "doc": "fcs_kms_2023_24_paddy_maize_po",
+     "page": 1,
+     "value": "2183",
+     "page_read": false,
+     "reread": true
+    },
+    {
+     "doc": "fcs_kms_2023_24_paddy_maize_po",
+     "page": 1,
+     "value": "2203",
+     "page_read": true,
+     "reread": true
+    },
+    {
+     "doc": "fcs_kms_2023_24_paddy_maize_po",
+     "page": 1,
+     "value": "2090",
+     "page_read": true,
+     "reread": true
+    },
+    {
+     "doc": "fcs_kms_2023_24_paddy_maize_po",
+     "page": 1,
+     "value": "20.06.2023",
+     "page_read": true,
+     "reread": true
+    },
+    {
+     "doc": "fcs_kms_2023_24_paddy_maize_po",
+     "page": 1,
+     "value": "28 फरवरी",
+     "page_read": true,
+     "reread": true
+    },
+    {
+     "doc": "fcs_kms_2023_24_paddy_maize_po",
+     "page": 2,
+     "value": "2617",
+     "page_read": false,
+     "reread": true
+    },
+    {
+     "doc": "fcs_kms_2023_24_paddy_maize_po",
+     "page": 2,
+     "value": "130 लाख",
+     "page_read": false,
+     "reread": true
+    },
+    {
+     "doc": "fcs_kms_2023_24_paddy_maize_po",
+     "page": 2,
+     "value": "10000",
+     "page_read": false,
+     "reread": true
+    }
+   ]
+  },
+  "E6_table_detection": {
+   "ours": {
+    "grid_shape": [
+     53,
+     9
+    ],
+    "seconds": 0.14
+   },
+   "img2table_error": "module 'cv2.ximgproc' has no attribute 'niBlackThreshold'"
+  },
+  "E7_osd_script": {
+   "pages": [
+    {
+     "doc": "cgmfp_godown_list_2025_26_f7de",
+     "page": 1,
+     "osd_script": "Cyrillic",
+     "osd_script_conf": 3.02,
+     "osd_rotate": 0,
+     "our_lang": "hin+eng",
+     "our_counts": {
+      "devanagari_chars": 828,
+      "latin_chars": 206
+     }
+    },
+    {
+     "doc": "fcs_kms_2024_25_paddy_policy_e",
+     "page": 1,
+     "osd_script": "Devanagari",
+     "osd_script_conf": 1.58,
+     "osd_rotate": 0,
+     "our_lang": "hin+eng",
+     "our_counts": {
+      "devanagari_chars": 1122,
+      "latin_chars": 41
+     }
+    },
+    {
+     "doc": "fcs_kms_2024_25_paddy_policy_e",
+     "page": 27,
+     "osd_script": "Devanagari",
+     "osd_script_conf": 1.03,
+     "osd_rotate": 270,
+     "our_lang": "hin+eng",
+     "our_counts": {
+      "devanagari_chars": 713,
+      "latin_chars": 170
+     }
+    }
+   ]
+  },
+  "E9_surya": {
+   "surya_version": "0.17.0",
+   "model_load_s": 4.8,
+   "table_cells_exact": 49,
+   "table_cells": 49,
+   "table_seconds": 24.9,
+   "table_errors": [],
+   "prose_values_found": 16,
+   "prose_values": 16,
+   "prose_missing": [],
+   "prose_seconds": 63.9,
+   "device": "cpu/mps (torch default)"
+  }
+ },
+ "database": {
+  "procurement": 27,
+  "prices": 0,
+  "storage": 417,
+  "advisories": 24,
+  "weather_observation": 590,
+  "quarantine": 102,
+  "document": 9,
+  "agent_step": 776,
+  "extraction_run": 1
+ },
+ "quarantine_reasons": [
+  {
+   "reason": "required_field_missing",
+   "n": 51
+  },
+  {
+   "reason": "unit_missing_or_unknown",
+   "n": 20
+  },
+  {
+   "reason": "district_unresolved",
+   "n": 19
+  },
+  {
+   "reason": "no_measure",
+   "n": 12
+  }
+ ],
+ "estimates_2024_25": [
+  {
+   "district": "Bemetara",
+   "t": 1031939.0
+  },
+  {
+   "district": "Balod",
+   "t": 826617.0
+  },
+  {
+   "district": "Bilaspur",
+   "t": 780348.0
+  },
+  {
+   "district": "Rajnandgaon",
+   "t": 773756.0
+  },
+  {
+   "district": "Mungeli",
+   "t": 616735.0
+  },
+  {
+   "district": "Raigarh",
+   "t": 595263.0
+  },
+  {
+   "district": "Sakti",
+   "t": 571318.0
+  },
+  {
+   "district": "Kanker",
+   "t": 544224.0
+  },
+  {
+   "district": "Sarangarh-Bilaigarh",
+   "t": 517943.0
+  },
+  {
+   "district": "Khairagarh-Chhuikhadan-Gandai",
+   "t": 426350.0
+  },
+  {
+   "district": "Korba",
+   "t": 316567.0
+  },
+  {
+   "district": "Kondagaon",
+   "t": 306790.0
+  },
+  {
+   "district": "Bastar",
+   "t": 270742.0
+  },
+  {
+   "district": "Mohla-Manpur-Ambagarh Chowki",
+   "t": 239787.0
+  },
+  {
+   "district": "Gaurela-Pendra-Marwahi",
+   "t": 130249.0
+  },
+  {
+   "district": "Bijapur",
+   "t": 112096.0
+  },
+  {
+   "district": "Sukma",
+   "t": 81040.0
+  },
+  {
+   "district": "Narayanpur",
+   "t": 32317.0
+  },
+  {
+   "district": "Dantewada",
+   "t": 30493.0
+  }
+ ],
+ "msp": [
+  {
+   "kms": "2023-24",
+   "commodity": "Maize",
+   "variety": "-",
+   "msp": 2090.0
+  },
+  {
+   "kms": "2023-24",
+   "commodity": "Paddy",
+   "variety": "common",
+   "msp": 2183.0
+  },
+  {
+   "kms": "2023-24",
+   "commodity": "Paddy",
+   "variety": "grade_a",
+   "msp": 2203.0
+  },
+  {
+   "kms": "2024-25",
+   "commodity": "Paddy",
+   "variety": "common",
+   "msp": 2300.0
+  },
+  {
+   "kms": "2024-25",
+   "commodity": "Paddy",
+   "variety": "grade_a",
+   "msp": 2320.0
+  }
+ ],
+ "corpus": {
+  "artifacts": 29,
+  "sources": [
+   "adhoc_upload",
+   "cg_fcs_procurement_policy",
+   "cgmfp_federation",
+   "cgswc",
+   "descg",
+   "imd_gkms",
+   "nasa_power"
+  ],
+  "pages": 234
+ },
+ "unseen_report": "# Unseen document test\n\nRun `8560b372-5bbc-487e-b5bd-48aeeea719a4`, model `mlx-community/Llama-3.2-3B-Instruct-4bit + models/adapters/cg-agri-extract-v1`, 87.7 s total. Documents never seen by the pipeline, the eval set or the training set (`config/unseen_docs.yaml`). Every loaded row below is to be ticked against the page image.\n\n## MSP for Kharif crops, KMS 2026-27 (DES, Ministry of Agriculture)\n\n- Language: en; status **loaded**; agents ['ocr']; model calls 0; OCR pages 1; 0.0 s\n- Router: per page text layer probe: no_text_layer=1\n- Rows loaded **3**, quarantined 14; expected facts found **3/3**\n\n| ✓ | table | page | district | commodity | kms / date | value | unit | evidence |\n|---|---|---|---|---|---|---|---|---|\n| ☐ | procurement | 1 | CG-ALL | paddy | 2026-27 | 2441.0 | per_quintal | Paddy / Common / 2441 |\n| ☐ | procurement | 1 | CG-ALL | paddy | 2026-27 | 2461.0 | per_quintal | Grade 'A' / 2461 |\n| ☐ | procurement | 1 | CG-ALL | maize | 2026-27 | 2410.0 | per_quintal | Maize / 2410 |\n\nQuarantined by reason: commodity_out_of_scope_or_unresolved ×14\n\n## खरीफ विपणन वर्ष 2024-25 कस्टम मिलिंग नीति (FCS custom milling policy)\n\n- Language: hi; status **loaded**; agents ['ocr']; model calls 12; OCR pages 46; 60.9 s\n- Router: per page text layer probe: no_text_layer=46\n- Rows loaded **20**, quarantined 12\n\n| ✓ | table | page | district | commodity | kms / date | value | unit | evidence |\n|---|---|---|---|---|---|---|---|---|\n| ☐ | procurement | 45 | CG-BST | paddy | 2024-25 | 270742.0 | metric_tonne | हर / बस्तर / 270742 / 57672 / 150000 / रायपुर / दुर्ग धमतरी एवं अन्य मैदानी जिले / 50000 / |\n| ☐ | procurement | 45 | CG-BIJ | paddy | 2024-25 | 112096.0 | metric_tonne | 2 / बीजापुर / 112096 / 3200. / 9000 / बस्तर एवं अन्य मैदानी. जिले / 50000 / 59000 / 0 |\n| ☐ | procurement | 45 | CG-DAN | paddy | 2024-25 | 30493.0 | metric_tonne | 3 / दन्तेदाड़ा / 30493 / 4400 / 11500 / बस्तर एवं अन्य मैदानीं जिले / 5000 / 16500 / 0 |\n| ☐ | procurement | 45 | CG-KAN | paddy | 2024-25 | 544224.0 | metric_tonne | 4 / कांकेर / 544224 / 90200 / 277318 / धमतरी —75000 रायपुर 65000 \"wa दुर्ग 30000, / 170000 |\n| ☐ | procurement | 45 | CG-KON | paddy | 2024-25 | 306790.0 | metric_tonne | 5 / . कॉडागांव / 306790 / 49600 / 148000 / घमतरी / 100000 / 248000 / 0 |\n| ☐ | procurement | 45 | CG-NAR | paddy | 2024-25 | 32317.0 | metric_tonne | 6 / नारायणपुर / . 32317 / 4392 / 15000 / धमतरी ' / रायपुर / 10000 / 25000 / 0 |\n| ☐ | procurement | 45 | CG-SUK | paddy | 2024-25 | 81040.0 | metric_tonne | 7 / सुकमा / 81040 / 7728 / 33000 / बस्तर एवं अन्य मैदानी जिले / 25000 / 58000 / 0 |\n| ☐ | procurement | 45 | CG-BIL | paddy | 2024-25 | 780348.0 | metric_tonne | 8 / बिलासपुर / 780348 / 262656 / 600000 / 0 / 609000 / 180348 |\n| ☐ | procurement | 45 | CG-GPM | paddy | 2024-25 | 130249.0 | metric_tonne | 9 / गोरेलापेडडामरवाही / 130249 / 49784 / 130249 / 0 / 130249 / पे |\n| ☐ | procurement | 45 | CG-JAN | paddy | 2024-25 | 707437.0 | metric_tonne | 0 / जांजगीरचाम्पा / 707437 / 226764 / 707437 / 0 / 707437 / 0 |\n| ☐ | procurement | 45 | CG-KOR | paddy | 2024-25 | 316567.0 | metric_tonne | il / कोरबा / 316567 / 134732 / 310567 / ह पे / 316567 / 0 |\n| ☐ | procurement | 45 | CG-MUN | paddy | 2024-25 | 616735.0 | metric_tonne | 2 / मुगेदों / 616735 / 82824 / ⁇3309060./330960./30000 / विलासपुर-20000 कोरबा-30000 / ⁇150 |\n| ☐ | procurement | 45 | CG-RGH | paddy | 2024-25 | 595263.0 | metric_tonne | 3 / रायगंद / 595263 / 188068 / 450900 / 0 / 450000 / ⁇145263/145265/145268 |\n| ☐ | procurement | 45 | CG-SKT | paddy | 2024-25 | 571318.0 | metric_tonne | 4 / सकती / 571318 / 192800 / 571318 / 0 / ⁇571318/71318/ / ‘ 0 |\n| ☐ | procurement | 45 | CG-SBL | paddy | 2024-25 | 517943.0 | metric_tonne | (5 / रारंगटदिलाईगढ़ / 517943 / 170272 / ⁇537943/517943/7 / 0 / 517943 / Oo .. / |\n| ☐ | procurement | 45 | CG-BAL | paddy | 2024-25 | 326617.0 | metric_tonne | 16 / बाज़ोद / 326617 / 156928 / 600060 / घमतरी-25000 दुर्ग 25000 / 50000 / 650000, / 17661 |\n| ☐ | procurement | 45 | CG-BEM | paddy | 2024-25 | 1031939.0 | metric_tonne | श्र / बेमेतरा : / 1031939 / 151608 / 450000 / 200000 / 650000 / 50000 |\n| ☐ | procurement | 45 | CG-RJN | paddy | 2024-25 | 773756.0 | metric_tonne | 20 / राजनांदगीव / ⁇7713756/3156/ / 158560 / 450000 / a 60000 / 60000 / धमतरी —30000 / / 15 |\n| ☐ | procurement | 45 | CG-KCG | paddy | 2024-25 | 426350.0 | metric_tonne | ai / खैरागढ़छुईडदानगण्डई / 426350 / 28992 / 120000 / रायपुर--40000 5 दुर्ग-30000 'राजनांदग |\n| ☐ | procurement | 45 | CG-MMC | paddy | 2024-25 | 239787.0 | metric_tonne | ⁇22// / मोहलामानपुरअ,चौकी / 239787 / 15104 / 51000 / दुर्ग-45000 राजनांद्गांव--4 5000 रायप |\n\nQuarantined by reason: no_measure:quantity_rate_or_centres ×3; commodity_out_of_scope_or_unresolved;no_ ×3; required_field_missing:district;required ×1; required_field_missing:district;commodit ×1; required_field_missing:district ×1; district_unresolved:too_short:0.0 ×1; district_unresolved:below_threshold:57.1 ×1; commodity_out_of_scope_or_unresolved ×1\n\n## मौसम की प्रेस विज्ञप्ति, मौसम विज्ञान केंद्र रायपुर (IMD Raipur weather press release)\n\n- Language: mixed; status **no_records**; agents ['document']; model calls 2; OCR pages 0; 5.0 s\n- Router: per page text layer probe: unicode_text=4\n- Rows loaded **0**, quarantined 0\n\n## छत्तीसगढ़ हर्बल्स उत्पाद वितरण नीति (CGMFP Herbals distribution policy)\n\n- Language: hi; status **no_records**; agents ['ocr']; model calls 9; OCR pages 20; 21.8 s\n- Router: per page text layer probe: no_text_layer=20\n- Rows loaded **0**, quarantined 0\n\n**Expected in-scope facts found: 3/3**\n"
+}

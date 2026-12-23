@@ -1,0 +1,157 @@
+{
+  "label": "smoke",
+  "run_id": "038de3ec-a435-46d8-818d-d9367de54275",
+  "model": null,
+  "adapter": null,
+  "automation": {
+    "inputs_attempted": 2,
+    "inputs_completed_automatically": 2,
+    "manual_items": []
+  },
+  "cases": [
+    {
+      "case": "godown",
+      "item": "cgmfp_godown_list_2025_26",
+      "agent_group": "ocr / scanned Hindi table",
+      "status": "loaded",
+      "scores": {
+        "task_completion": {
+          "key": "task_completion",
+          "score": 1.0,
+          "comment": "status=loaded expected=loaded"
+        },
+        "record_coverage": {
+          "key": "record_coverage",
+          "score": 0.8154,
+          "comment": "loaded 265 of 325 expected; quarantined 64"
+        },
+        "tool_selection": {
+          "key": "tool_selection",
+          "score": 1.0,
+          "comment": "agents=['ocr'] pages correctly routed 8/8"
+        },
+        "tool_call_success": {
+          "key": "tool_call_success",
+          "score": 1.0,
+          "comment": "20/20 tool calls ok"
+        },
+        "tool_output_utilization": {
+          "key": "tool_output_utilization",
+          "score": 1.0,
+          "comment": "329 of 329 candidates accounted for"
+        },
+        "groundedness": {
+          "key": "groundedness",
+          "score": 0.9962,
+          "comment": "264/265 rows: every number found in its evidence span"
+        },
+        "trajectory_superset": {
+          "key": "trajectory_superset",
+          "score": 1.0,
+          "comment": "all reference tools called"
+        },
+        "trajectory_order": {
+          "key": "trajectory_order",
+          "score": 1.0,
+          "comment": "reference tools in order"
+        },
+        "value_accuracy": {
+          "key": "value_accuracy",
+          "score": 0.4565,
+          "comment": "page 1 capacity_value: 21/46 reference values loaded correctly; 21/21 of loaded rows correct (value precision 1.00)"
+        },
+        "grand_total_recovered": {
+          "key": "grand_total_recovered",
+          "score": 0.8342,
+          "comment": "sum of loaded capacities 2379425 vs stated grand total 2852248"
+        }
+      }
+    },
+    {
+      "case": "cgswc",
+      "item": "cgswc_branch_offices",
+      "agent_group": "web_table / HTML",
+      "status": "loaded",
+      "scores": {
+        "task_completion": {
+          "key": "task_completion",
+          "score": 1.0,
+          "comment": "status=loaded expected=loaded"
+        },
+        "record_coverage": {
+          "key": "record_coverage",
+          "score": 0.5248,
+          "comment": "loaded 74 of 141 expected; quarantined 67"
+        },
+        "tool_selection": {
+          "key": "tool_selection",
+          "score": 1.0,
+          "comment": "agents=['web_table']"
+        },
+        "tool_call_success": {
+          "key": "tool_call_success",
+          "score": 1.0,
+          "comment": "4/4 tool calls ok"
+        },
+        "tool_output_utilization": {
+          "key": "tool_output_utilization",
+          "score": 1.0,
+          "comment": "141 of 141 candidates accounted for"
+        },
+        "groundedness": {
+          "key": "groundedness",
+          "score": 1.0,
+          "comment": "74/74 rows: every number found in its evidence span"
+        },
+        "trajectory_superset": {
+          "key": "trajectory_superset",
+          "score": 1.0,
+          "comment": "all reference tools called"
+        },
+        "trajectory_order": {
+          "key": "trajectory_order",
+          "score": 1.0,
+          "comment": "reference tools in order"
+        }
+      }
+    }
+  ],
+  "by_agent_group": {
+    "ocr / scanned Hindi table": {
+      "task_completion": 1.0,
+      "record_coverage": 0.8154,
+      "tool_selection": 1.0,
+      "tool_call_success": 1.0,
+      "tool_output_utilization": 1.0,
+      "groundedness": 0.9962,
+      "trajectory_superset": 1.0,
+      "trajectory_order": 1.0,
+      "value_accuracy": 0.4565,
+      "grand_total_recovered": 0.8342
+    },
+    "web_table / HTML": {
+      "task_completion": 1.0,
+      "record_coverage": 0.5248,
+      "tool_selection": 1.0,
+      "tool_call_success": 1.0,
+      "tool_output_utilization": 1.0,
+      "groundedness": 1.0,
+      "trajectory_superset": 1.0,
+      "trajectory_order": 1.0
+    }
+  },
+  "workflow": {
+    "task_completion": 1.0,
+    "record_coverage": 0.6701,
+    "tool_selection": 1.0,
+    "tool_call_success": 1.0,
+    "tool_output_utilization": 1.0,
+    "groundedness": 0.9981,
+    "trajectory_superset": 1.0,
+    "trajectory_order": 1.0,
+    "value_accuracy": 0.4565,
+    "grand_total_recovered": 0.8342
+  },
+  "test_case_count": 2,
+  "langsmith_experiment": null
+}

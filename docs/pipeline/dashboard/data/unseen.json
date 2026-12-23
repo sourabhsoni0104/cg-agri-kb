@@ -1,0 +1,42 @@
+[
+ {
+  "document": "MSP for Kharif crops, KMS 2026-27",
+  "language": "en",
+  "form": "scanned table",
+  "status": "loaded",
+  "rows_loaded": 3,
+  "rows_correct": 3,
+  "quarantined": 14,
+  "seconds": 0
+ },
+ {
+  "document": "खरीफ विपणन वर्ष 2024-25 कस्टम मिलिंग नीति",
+  "language": "hi",
+  "form": "scanned prose + appendix",
+  "status": "loaded",
+  "rows_loaded": 20,
+  "rows_correct": 19,
+  "quarantined": 12,
+  "seconds": 61
+ },
+ {
+  "document": "मौसम की प्रेस विज्ञप्ति, मौसम विज्ञान केंद्र रायपुर",
+  "language": "mixed",
+  "form": "text, broken Unicode",
+  "status": "no_records",
+  "rows_loaded": 0,
+  "rows_correct": 0,
+  "quarantined": 0,
+  "seconds": 5
+ },
+ {
+  "document": "छत्तीसगढ़ हर्बल्स उत्पाद वितरण नीति",
+  "language": "hi",
+  "form": "scanned (negative)",
+  "status": "no_records",
+  "rows_loaded": 0,
+  "rows_correct": 0,
+  "quarantined": 0,
+  "seconds": 22
+ }
+]

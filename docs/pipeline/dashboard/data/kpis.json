@@ -1,0 +1,44 @@
+[
+ {
+  "metric": "automation",
+  "display": "9 of 11",
+  "value": 0.8181818181818182,
+  "detail": "manual: Agmarknet CAPTCHA, data.gov.in key"
+ },
+ {
+  "metric": "task_completion",
+  "display": "1.00",
+  "value": 1.0,
+  "detail": "every artifact reached its expected status"
+ },
+ {
+  "metric": "tool_selection",
+  "display": "1.00",
+  "value": 1.0,
+  "detail": "router: agents and per page routes"
+ },
+ {
+  "metric": "value_accuracy",
+  "display": "0.935",
+  "value": 0.9353333333333333,
+  "detail": "loaded values vs page-image references"
+ },
+ {
+  "metric": "groundedness",
+  "display": "0.991",
+  "value": 0.9909,
+  "detail": "rows whose numbers occur in their evidence"
+ },
+ {
+  "metric": "rows_loaded",
+  "display": "1,058",
+  "value": 1058,
+  "detail": "102 quarantined with a reason"
+ },
+ {
+  "metric": "takeaway",
+  "display": "",
+  "value": null,
+  "detail": "The workflow finished 9 of 11 inputs on its own with task completion 1.00 and value accuracy 0.935; the QLoRA adapter v1 lifts field F1 from 0.34 to 0.75 on the held out set."
+ }
+]

@@ -1,0 +1,182 @@
+{
+  "db": "db/snapshots/agri_v3.db",
+  "n_districts_estimates": {
+    "2023-24": 33,
+    "2024-25": 33,
+    "both": 33
+  },
+  "statewide_estimate_t": {
+    "2023-24": 13000370.0,
+    "2024-25": 16000000.0,
+    "change_t": 2999630.0,
+    "change_pct": 23.1
+  },
+  "R1_spatial_storage": {
+    "division_share_pct": {
+      "estimate": {
+        "Raipur": 26.3,
+        "Durg": 28.8,
+        "Bilaspur": 26.5,
+        "Surguja": 9.8,
+        "Bastar": 8.6
+      },
+      "swc": {
+        "Raipur": 16.8,
+        "Durg": 17.8,
+        "Bilaspur": 22.8,
+        "Surguja": 12.9,
+        "Bastar": 29.7
+      },
+      "mfp": {
+        "Raipur": 11.2,
+        "Durg": 13.3,
+        "Bilaspur": 12.0,
+        "Surguja": 27.6,
+        "Bastar": 35.9
+      }
+    },
+    "spearman_estimate_vs_swc_branches": 0.36,
+    "p_value": 0.038,
+    "n": 33,
+    "swc_branches_resolved": 101,
+    "mfp_godowns": 316,
+    "mfp_capacity_bags": 2756905.0,
+    "districts_with_no_swc_branch": [
+      "Mohla-Manpur-Ambagarh Chowki"
+    ],
+    "swc_branches_per_lakh_t": {
+      "Bastar": 0.74,
+      "Bijapur": 3.57,
+      "Dantewada": 9.84,
+      "Kanker": 1.65,
+      "Kondagaon": 2.28,
+      "Narayanpur": 6.19,
+      "Sukma": 3.7,
+      "Bilaspur": 0.51,
+      "Gaurela-Pendra-Marwahi": 1.54,
+      "Janjgir-Champa": 0.42,
+      "Korba": 0.95,
+      "Mungeli": 0.49,
+      "Raigarh": 0.5,
+      "Sakti": 0.53,
+      "Sarangarh-Bilaigarh": 0.39,
+      "Balod": 0.48,
+      "Bemetara": 0.29,
+      "Kabirdham": 0.45,
+      "Rajnandgaon": 0.52,
+      "Khairagarh-Chhuikhadan-Gandai": 0.23,
+      "Mohla-Manpur-Ambagarh Chowki": 0.0,
+      "Durg": 0.46,
+      "Baloda Bazar": 0.21,
+      "Dhamtari": 0.3,
+      "Mahasamund": 0.32,
+      "Raipur": 0.76,
+      "Balrampur": 1.05,
+      "Jashpur": 1.19,
+      "Koriya": 0.73,
+      "Surguja": 0.28,
+      "Surajpur": 0.55,
+      "Manendragarh-Chirmiri-Bharatpur": 2.09,
+      "Gariaband": 0.56
+    }
+  },
+  "R2_spatiotemporal_change": {
+    "division_change_t": {
+      "Raipur": 829928,
+      "Durg": 861713,
+      "Bilaspur": 868319,
+      "Surguja": 313468,
+      "Bastar": 126202
+    },
+    "division_share_of_rise_pct": {
+      "Raipur": 27.7,
+      "Durg": 28.7,
+      "Bilaspur": 28.9,
+      "Surguja": 10.5,
+      "Bastar": 4.2
+    },
+    "division_change_pct": {
+      "Raipur": 24.6,
+      "Durg": 23.0,
+      "Bilaspur": 25.8,
+      "Surguja": 25.0,
+      "Bastar": 10.1
+    },
+    "top5_increase": [
+      {
+        "district": "Mahasamund",
+        "change_t": 249715,
+        "from_t": 996248.0,
+        "to_t": 1245963.0,
+        "pct": 25.1
+      },
+      {
+        "district": "Bemetara",
+        "change_t": 229097,
+        "from_t": 802842.0,
+        "to_t": 1031939.0,
+        "pct": 28.5
+      },
+      {
+        "district": "Baloda Bazar",
+        "change_t": 215018,
+        "from_t": 747892.0,
+        "to_t": 962910.0,
+        "pct": 28.7
+      },
+      {
+        "district": "Raipur",
+        "change_t": 163476,
+        "from_t": 624195.0,
+        "to_t": 787671.0,
+        "pct": 26.2
+      },
+      {
+        "district": "Bilaspur",
+        "change_t": 160133,
+        "from_t": 620215.0,
+        "to_t": 780348.0,
+        "pct": 25.8
+      }
+    ],
+    "top5_share_of_rise_pct": 33.9,
+    "declines": [
+      "Bijapur",
+      "Dantewada",
+      "Narayanpur"
+    ],
+    "n": 33
+  },
+  "R3_rain_confound": {
+    "kharif_rain_mean_mm": {
+      "2023": 1260.0,
+      "2024": 1278.0
+    },
+    "spearman_rain_change_vs_estimate_change": -0.36,
+    "p_value": 0.041,
+    "n": 33,
+    "wettest_2024": [
+      [
+        "Mohla-Manpur-Ambagarh Chowki",
+        1503
+      ],
+      [
+        "Bijapur",
+        1405
+      ],
+      [
+        "Sukma",
+        1403
+      ]
+    ],
+    "procurement_window_rain_mean_mm": {
+      "2023-24": 52.2,
+      "2024-25": 17.4
+    },
+    "procurement_window_rainy_days_mean": {
+      "2023-24": 4.5,
+      "2024-25": 1.8
+    }
+  },
+  "gif_frames": 23
+}

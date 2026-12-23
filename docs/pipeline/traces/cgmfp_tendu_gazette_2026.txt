@@ -1,0 +1,29 @@
+SOURCE INPUT  Chhattisgarh State Minor Forest Produce Federation (cgmfp_federation)
+              तेन्दूपत्ता राजपत्र अधिसूचना 2026 (Tendu leaf gazette notification 2026)
+              https://cgmfpfed.org/new/pdf/Gazette_Notification_Tendupatta_2026.pdf  pages=2  sha256=8d3511186b54
+RUN           4f2cfe75-7879-4fd5-a324-79fb6f48df85  model=mlx-community/Llama-3.2-3B-Instruct-4bit  adapter=models/adapters/cg-agri-extract-v1
+
+DECIDE collector       select_fetch_method                [rule]  {"kind": "download", "item": "cgmfp_tendu_gazette_2026", "source": "cgmfp_federation"}
+CALL   collector       http_get                                   {"url": "https://cgmfpfed.org/new/pdf/Gazette_Notification_Tendupatta_2026.pdf"}
+RESULT collector       http_get                                   {"status": "ok", "bytes": 418346, "content_type": "application/pdf", "attempts": 1} 497ms
+DECIDE collector       skip_unchanged                     [rule]  {"sha256": "8d3511186b54c286", "reason": "identical bytes already collected"}
+CALL   router          pdf_probe.probe_pdf                        {"file": "cgmfp_tendu_gazette_2026_8d351118.pdf"}
+RESULT router          pdf_probe.probe_pdf                        {"status": "ok", "pages": 2, "labels": {"legacy_krutidev": 1, "unicode_text": 1}} 28ms
+DECIDE router          route                              [rule]  {"agents": ["document"], "modality": "digital_pdf", "document_pages": [1, 2], "ocr_pages": [], "reason": "per page text layer probe: legacy_krutidev=1…
+DECIDE supervisor      dispatch                           [rule]  {"agent": "document", "remaining": []}
+CALL   document        pdf.text_layer                             {"page": 1, "label": "legacy_krutidev"}
+RESULT document        pdf.text_layer                             {"status": "ok", "chars": 1614} 8ms
+CALL   document        legacy_font.krutidev_to_unicode            {"page": 1}
+RESULT document        legacy_font.krutidev_to_unicode            {"status": "ok", "devanagari_chars": 1202} 41ms
+CALL   document        pdf.text_layer                             {"page": 2, "label": "unicode_text"}
+RESULT document        pdf.text_layer                             {"status": "ok", "chars": 1344} 1ms
+DECIDE document        document_context                   [rule]  {"document_commodities": ["tendu"]}
+DECIDE document        gate                               [rule]  {"page": 1, "record_types": [], "reason": "nothing the schema stores on this page"}
+DECIDE document        gate                               [rule]  {"page": 2, "record_types": [], "reason": "nothing the schema stores on this page"}
+OUTPUT document        candidates                                 {"count": 0, "pages_without_records": []}
+DECIDE validator       validate                           [rule]  {"accepted": 0, "quarantined": 0, "reasons": {}, "subtotal_checks": 0, "subtotal_mismatches": 0}
+CALL   loader          kb.upsert_document                         {"doc_id": "cgmfp_tendu_gazette_2026@8d351118"}
+RESULT loader          kb.upsert_document                         {"status": "ok", "document_id": 3}
+CALL   loader          kb.insert_facts                            {"candidates": 0}
+RESULT loader          kb.insert_facts                            {"status": "ok", "inserted": {}, "duplicates": 0, "conflicts": 0, "quarantined": 0}
+

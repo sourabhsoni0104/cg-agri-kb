@@ -1,0 +1,211 @@
+# v2 fetch plan: the concrete artifacts the collector agent retrieves.
+#
+# config/sources.yaml says which sources exist. This file says which specific
+# documents and API calls are pulled from them. The collector never fetches a
+# URL that is not listed here, and every entry's source_id must exist in
+# sources.yaml. Modality is NOT declared here: the router decides it from the
+# artifact itself, because new, unseen documents must work too.
+#
+# kind:
+#   download   fetch url, store bytes under data/raw/<source_id>/
+#   api        call a registered API adapter (src/agents/collector.py) with params
+#   manual     a human places the file (CAPTCHA or login gated). Counted as a
+#              manual intervention in the automation report.
+
+defaults:
+  min_interval_seconds: 3          # matches selectors.yaml policy: 20 requests/minute
+
+items:
+  # ------------------------------------------------------------ procurement
+  - id: fcs_kms_2024_25_paddy_policy
+    source_id: cg_fcs_procurement_policy
+    kind: download
+    url: "https://fcs.cg.gov.in/Documents/kms%202024-25%20%20dhaan%20%20upargan%20niti.pdf"
+    title: "खरीफ विपणन वर्ष 2024-25 धान उपार्जन नीति (KMS 2024-25 paddy procurement policy)"
+    language_hint: hi
+    commodities: [paddy]
+    notes: Scanned, 47 pages. Page 1 MSP and season dates; appendix 3 (p27) district-wise estimate, rotated table.
+
+  - id: fcs_kms_2023_24_paddy_maize_policy
+    source_id: cg_fcs_procurement_policy
+    kind: download
+    url: "https://fcs.cg.gov.in/Documents/Dhaan_Kharid_Policy.pdf"
+    title: "खरीफ विपणन वर्ष 2023-24 धान एवं मक्का उपार्जन नीति (KMS 2023-24 paddy and maize policy)"
+    language_hint: hi
+    commodities: [paddy, maize]
+    notes: Scanned, 67 pages, 24 MB. Second season of the same series, adds maize.
+
+  - id: cgmfp_tendu_gazette_2026
+    source_id: cgmfp_federation
+    kind: download
+    url: "https://cgmfpfed.org/new/pdf/Gazette_Notification_Tendupatta_2026.pdf"
+    title: "तेन्दूपत्ता राजपत्र अधिसूचना 2026 (Tendu leaf gazette notification 2026)"
+    language_hint: hi
+    commodities: [tendu]
+    notes: Text layer in a legacy (non Unicode) Devanagari font. Looks digital, reads as mojibake.
+
+  # ------------------------------------------------------------ storage
+  - id: cgmfp_godown_list_2025_26
+    source_id: cgmfp_federation
+    kind: download
+    url: "https://www.cgmfpfed.org/new/pdf/FEDERATION%20GODOWN%20YEAR%202025-26.pdf"
+    title: "संघ के गोदामों का विवरण वर्ष 2025-26 (Federation godown list 2025-26)"
+    language_hint: hi
+    commodities: [tendu]
+    notes: Scanned ruled table, capacity in standard bags (वा.बो.).
+
+  - id: cgswc_branch_offices
+    source_id: cgswc
+    kind: download
+    url: "https://cgswc.cg.gov.in/BranchOffice"
+    title: "CGSWC branch office listing"
+    language_hint: en
+    notes: HTML table of warehouse branches. No district column, no capacity.
+
+  # ------------------------------------------------------------ advisories
+  - id: imd_raipur_agromet_bulletin_latest
+    source_id: imd_gkms
+    kind: download
+    url: "https://mausam.imd.gov.in/raipur/mcdata/agromet.pdf"
+    title: "कृषि मौसम परामर्श बुलेटिन, छत्तीसगढ़ (IMD Raipur state agromet advisory bulletin)"
+    language_hint: mixed
+    refresh: true                  # overwritten twice weekly upstream; re-fetch every run
+    notes: Mixed per page. Unicode Hindi with broken glyph mapping, Kruti Dev legacy pages, English, image-only maps.
+
+  # ------------------------------------------------------------ negative control
+  - id: descg_gsdp_press_note_2025_26
+    source_id: descg
+    kind: download
+    url: "https://descg.gov.in/pdf/publications/latest/ES2025-26/Press_Note202526.pdf"
+    title: "GSDP estimates press note 2025-26"
+    language_hint: hi
+    notes: Contains no procurement, price, storage or advisory facts. The correct output is zero rows.
+
+  # ------------------------------------------------------------ weather confound
+  - id: nasa_power_kms_2024_25
+    source_id: nasa_power
+    kind: api
+    adapter: nasa_power_daily
+    params:
+      start: "20241101"
+      end: "20250131"
+      parameters: [PRECTOTCORR, T2M_MAX, T2M_MIN, RH2M]
+      # District headquarters, one grid cell each. Coordinates are approximate
+      # town centres; NASA POWER resolves them to its 0.5 x 0.625 degree grid.
+      points:
+        - {district: Raipur, lat: 21.25, lon: 81.63}
+        - {district: Bilaspur, lat: 22.08, lon: 82.15}
+        - {district: Durg, lat: 21.19, lon: 81.28}
+        - {district: Bastar, lat: 19.08, lon: 82.03}
+        - {district: Surguja, lat: 23.12, lon: 83.20}
+        - {district: Rajnandgaon, lat: 21.10, lon: 81.03}
+
+  - id: nasa_power_oct_2026
+    source_id: nasa_power
+    kind: api
+    adapter: nasa_power_daily
+    params:
+      start: "20261001"
+      end: "20261019"
+      parameters: [PRECTOTCORR, T2M_MAX, T2M_MIN, RH2M]
+      points:
+        - {district: Raipur, lat: 21.25, lon: 81.63}
+        - {district: Bastar, lat: 19.08, lon: 82.03}
+
+  # ------------------------------------------------------------ v3: every district
+  # One NASA POWER point per district headquarters (data/geo/district_hq.csv,
+  # 33 districts, each point checked to lie inside its district polygon or its
+  # parent's for the 2022 districts). Seasons match the two KMS policies whose
+  # district estimates are loaded (2023-24, 2024-25): the kharif growing season
+  # (June-October) and the procurement window (November-January), plus the
+  # weeks around the advisory bulletins in the corpus.
+  - id: nasa_power_kharif_2023_districts
+    source_id: nasa_power
+    kind: api
+    adapter: nasa_power_daily
+    params: {start: "20230601", end: "20231031", parameters: [PRECTOTCORR, T2M_MAX, T2M_MIN, RH2M],
+             points_file: data/geo/district_hq.csv}
+
+  - id: nasa_power_kms_2023_24_districts
+    source_id: nasa_power
+    kind: api
+    adapter: nasa_power_daily
+    params: {start: "20231101", end: "20240131", parameters: [PRECTOTCORR, T2M_MAX, T2M_MIN, RH2M],
+             points_file: data/geo/district_hq.csv}
+
+  - id: nasa_power_kharif_2024_districts
+    source_id: nasa_power
+    kind: api
+    adapter: nasa_power_daily
+    params: {start: "20240601", end: "20241031", parameters: [PRECTOTCORR, T2M_MAX, T2M_MIN, RH2M],
+             points_file: data/geo/district_hq.csv}
+
+  - id: nasa_power_kms_2024_25_districts
+    source_id: nasa_power
+    kind: api
+    adapter: nasa_power_daily
+    params: {start: "20241101", end: "20250131", parameters: [PRECTOTCORR, T2M_MAX, T2M_MIN, RH2M],
+             points_file: data/geo/district_hq.csv}
+
+  - id: nasa_power_autumn_2026_districts
+    source_id: nasa_power
+    kind: api
+    adapter: nasa_power_daily
+    params: {start: "20261001", end: "20261120", parameters: [PRECTOTCORR, T2M_MAX, T2M_MIN, RH2M],
+             points_file: data/geo/district_hq.csv}
+
+  # ------------------------------------------------------------ gated sources
+  - id: agmarknet_cg_paddy_export
+    source_id: agmarknet
+    kind: manual
+    file: data/raw/agmarknet/manual/agmarknet_cg_prices.csv
+    title: "Agmarknet daily price and arrival report, Chhattisgarh (manual export)"
+    notes: >
+      api.agmarknet.gov.in/v1/daily-price-arrival/report requires a CAPTCHA
+      (TOKEN_OR_CAPTCHA_REQUIRED). The pipeline does not circumvent it. A project
+      member downloads the report from agmarknet.gov.in and places it here.
+
+  - id: ogd_mandi_prices_cg
+    source_id: ogd_mandi_prices
+    kind: api
+    adapter: data_gov_in
+    params:
+      resource: 9ef84268-d588-465a-a308-a864a43d0070
+      filters: {state.keyword: Chhattisgarh}
+      limit: 500
+    notes: Requires DATA_GOV_IN_API_KEY; the public sample key returns "Rate limit exceeded".
+
+  # Daily variety-wise mandi prices (Agmarknet data republished on data.gov.in),
+  # Chhattisgarh, the three field crops in scope. Paged; capped per commodity.
+  - id: ogd_price_history_cg_paddy
+    source_id: ogd_mandi_prices
+    kind: api
+    adapter: data_gov_in
+    params:
+      resource: 35985678-0d79-46b4-9ed6-6f13308a1d24
+      filters: {State: Chhattisgarh, Commodity: "Paddy(Dhan)(Common)"}
+      limit: 1000
+      max_records: 20000
+    notes: Requires DATA_GOV_IN_API_KEY.
+
+  - id: ogd_price_history_cg_maize
+    source_id: ogd_mandi_prices
+    kind: api
+    adapter: data_gov_in
+    params:
+      resource: 35985678-0d79-46b4-9ed6-6f13308a1d24
+      filters: {State: Chhattisgarh, Commodity: Maize}
+      limit: 1000
+      max_records: 20000
+    notes: Requires DATA_GOV_IN_API_KEY.
+
+  - id: ogd_price_history_cg_chana
+    source_id: ogd_mandi_prices
+    kind: api
+    adapter: data_gov_in
+    params:
+      resource: 35985678-0d79-46b4-9ed6-6f13308a1d24
+      filters: {State: Chhattisgarh, Commodity: "Bengal Gram(Gram)(Whole)"}
+      limit: 1000
+      max_records: 20000
+    notes: Requires DATA_GOV_IN_API_KEY.

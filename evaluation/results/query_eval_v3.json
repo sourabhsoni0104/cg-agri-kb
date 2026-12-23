@@ -1,0 +1,530 @@
+{
+  "summary": {
+    "db": "db/snapshots/agri_v3.db",
+    "date": "2026-11-24",
+    "queries": 10,
+    "correct": 10,
+    "routing_ok": 10,
+    "by_type": {
+      "provenance": "3/3",
+      "spatial": "3/3",
+      "temporal": "4/4"
+    },
+    "provenance_traced": "3/3",
+    "sources_traced_all": "6/6",
+    "extra_routing_ok": "3/3",
+    "mean_seconds": 0.005
+  },
+  "results": [
+    {
+      "id": "Q1",
+      "type": "spatial",
+      "extra": false,
+      "question": "Which five districts had the largest estimated paddy procurement in KMS 2024-25?",
+      "routed_to": "district_estimate_rank",
+      "expected_intent": "district_estimate_rank",
+      "routing_ok": true,
+      "decided_by": "rule",
+      "correct": true,
+      "source_traced": true,
+      "problems": [],
+      "answer": "The 5 districts with the largest estimated paddy procurement in KMS 2024-25: Mahasamund 1,245,963 t; Bemetara 1,031,939 t; Baloda Bazar 962,910 t; Balod 826,617 t; Raipur 787,671 t (33 districts loaded).",
+      "expected": [
+        {
+          "district_name": "Mahasamund",
+          "estimate_tonnes": 1245963
+        },
+        {
+          "district_name": "Bemetara",
+          "estimate_tonnes": 1031939
+        },
+        {
+          "district_name": "Baloda Bazar",
+          "estimate_tonnes": 962910
+        },
+        {
+          "district_name": "Balod",
+          "estimate_tonnes": 826617
+        },
+        {
+          "district_name": "Raipur",
+          "estimate_tonnes": 787671
+        }
+      ],
+      "sources": [
+        {
+          "document": "खरीफ विपणन वर्ष 2024-25 धान उपार्जन नीति (KMS 2024-25 paddy procurement policy)",
+          "page": 28
+        },
+        {
+          "document": "खरीफ विपणन वर्ष 2024-25 धान उपार्जन नीति (KMS 2024-25 paddy procurement policy)",
+          "page": 27
+        }
+      ],
+      "sql_file": "q01_district_estimate_rank.sql",
+      "params": {
+        "kms_year": "2024-25",
+        "descending": 1
+      },
+      "seconds": 0.005,
+      "reference": "FCS KMS 2024-25 paddy procurement policy, appendix 3, pages 27-28 (page images)"
+    },
+    {
+      "id": "Q2",
+      "type": "spatial",
+      "extra": false,
+      "question": "Which district had the smallest estimated paddy procurement in KMS 2023-24?",
+      "routed_to": "district_estimate_rank",
+      "expected_intent": "district_estimate_rank",
+      "routing_ok": true,
+      "decided_by": "rule",
+      "correct": true,
+      "source_traced": true,
+      "problems": [],
+      "answer": "Dantewada has the smallest estimated paddy procurement in KMS 2023-24: 30,516 tonnes (33 districts loaded).",
+      "expected": [
+        {
+          "district_name": "Dantewada",
+          "estimate_tonnes": 30516
+        }
+      ],
+      "sources": [
+        {
+          "document": "खरीफ विपणन वर्ष 2023-24 धान एवं मक्का उपार्जन नीति (KMS 2023-24 paddy and maize policy)",
+          "page": 32
+        }
+      ],
+      "sql_file": "q01_district_estimate_rank.sql",
+      "params": {
+        "kms_year": "2023-24",
+        "descending": 0
+      },
+      "seconds": 0.002,
+      "reference": "FCS KMS 2023-24 paddy and maize procurement policy, appendix 3, page 32"
+    },
+    {
+      "id": "Q3",
+      "type": "spatial",
+      "extra": false,
+      "question": "Which three districts received the most rain in the 2024 kharif season?",
+      "routed_to": "rainfall_by_district",
+      "expected_intent": "rainfall_by_district",
+      "routing_ok": true,
+      "decided_by": "rule",
+      "correct": true,
+      "source_traced": null,
+      "problems": [],
+      "answer": "Between 2024-06-01 and 2024-10-31, Mohla-Manpur-Ambagarh Chowki 1,502.6 mm; Bijapur 1,405.3 mm; Sukma 1,402.6 mm (most rain first, 33 district headquarters, NASA POWER).",
+      "expected": [
+        {
+          "district_name": "Mohla-Manpur-Ambagarh Chowki",
+          "rain_mm": 1502.6
+        },
+        {
+          "district_name": "Bijapur",
+          "rain_mm": 1405.3
+        },
+        {
+          "district_name": "Sukma",
+          "rain_mm": 1402.6
+        }
+      ],
+      "sources": [],
+      "sql_file": "q02_rainfall_by_district.sql",
+      "params": {
+        "start_date": "2024-06-01",
+        "end_date": "2024-10-31"
+      },
+      "seconds": 0.01,
+      "reference": "NASA POWER daily API, one point per district headquarters (raw CSV)"
+    },
+    {
+      "id": "Q4",
+      "type": "temporal",
+      "extra": false,
+      "question": "How did the MSP for common paddy change between KMS 2023-24 and 2024-25?",
+      "routed_to": "msp_by_season",
+      "expected_intent": "msp_by_season",
+      "routing_ok": true,
+      "decided_by": "rule",
+      "correct": true,
+      "source_traced": true,
+      "problems": [],
+      "answer": "MSP for paddy (common): KMS 2023-24: Rs 2,183/quintal; KMS 2024-25: Rs 2,300/quintal (change 117 Rs, +5.4%).",
+      "expected": [
+        {
+          "kms_year": "2023-24",
+          "msp_rs_per_quintal": 2183
+        },
+        {
+          "kms_year": "2024-25",
+          "msp_rs_per_quintal": 2300
+        }
+      ],
+      "sources": [
+        {
+          "document": "खरीफ विपणन वर्ष 2023-24 धान एवं मक्का उपार्जन नीति (KMS 2023-24 paddy and maize policy)",
+          "page": 1
+        },
+        {
+          "document": "खरीफ विपणन वर्ष 2024-25 धान उपार्जन नीति (KMS 2024-25 paddy procurement policy)",
+          "page": 1
+        }
+      ],
+      "sql_file": "q04_msp_by_season.sql",
+      "params": {},
+      "seconds": 0.001,
+      "reference": "page 1 of each policy order (Rs 2183 and Rs 2300 per quintal)"
+    },
+    {
+      "id": "Q5",
+      "type": "temporal",
+      "extra": false,
+      "question": "How did the statewide estimated paddy procurement change from KMS 2023-24 to 2024-25?",
+      "routed_to": "statewide_estimate",
+      "expected_intent": "statewide_estimate",
+      "routing_ok": true,
+      "decided_by": "rule",
+      "correct": true,
+      "source_traced": null,
+      "problems": [],
+      "answer": "Statewide estimated paddy procurement (sum of district estimates): KMS 2023-24: 13,000,370 t over 33 districts; KMS 2024-25: 16,000,000 t over 33 districts (change 2,999,630 t, +23.1%).",
+      "expected": [
+        {
+          "kms_year": "2023-24",
+          "district_sum_t": 13000370,
+          "districts": 33
+        },
+        {
+          "kms_year": "2024-25",
+          "district_sum_t": 16000000,
+          "districts": 33
+        }
+      ],
+      "sources": [],
+      "sql_file": "q05_statewide_estimate_by_season.sql",
+      "params": {},
+      "seconds": 0.001,
+      "reference": "column sums of appendix 3 in both policies (+23.1%)"
+    },
+    {
+      "id": "Q6",
+      "type": "temporal",
+      "extra": false,
+      "question": "Which districts' estimated paddy procurement grew the most between KMS 2023-24 and 2024-25?",
+      "routed_to": "district_estimate_change",
+      "expected_intent": "district_estimate_change",
+      "routing_ok": true,
+      "decided_by": "rule",
+      "correct": true,
+      "source_traced": null,
+      "problems": [],
+      "answer": "Districts with the largest increase in estimated paddy procurement, KMS 2023-24 to 2024-25: Mahasamund +249,715 t (996,248 -> 1,245,963 t); Bemetara +229,097 t (802,842 -> 1,031,939 t); Baloda Bazar +215,018 t (747,892 -> 962,910 t); Raipur +163,476 t (624,195 -> 787,671 t); Bilaspur +160,133 t (620,215 -> 780,348 t) (33 districts in both seasons).",
+      "expected": [
+        {
+          "district_name": "Mahasamund",
+          "change_t": 249715
+        },
+        {
+          "district_name": "Bemetara",
+          "change_t": 229097
+        },
+        {
+          "district_name": "Baloda Bazar",
+          "change_t": 215018
+        },
+        {
+          "district_name": "Raipur",
+          "change_t": 163476
+        },
+        {
+          "district_name": "Bilaspur",
+          "change_t": 160133
+        }
+      ],
+      "sources": [],
+      "sql_file": "q06_district_estimate_change.sql",
+      "params": {
+        "from_year": "2023-24",
+        "to_year": "2024-25"
+      },
+      "seconds": 0.001,
+      "reference": "differences of the two appendix 3 tables (page images)"
+    },
+    {
+      "id": "Q7",
+      "type": "temporal",
+      "extra": false,
+      "question": "How much rain fell in the week before the latest agromet advisory was issued?",
+      "routed_to": "weather_before_advisory",
+      "expected_intent": "weather_before_advisory",
+      "routing_ok": true,
+      "decided_by": "rule",
+      "correct": true,
+      "source_traced": null,
+      "problems": [],
+      "answer": "Advisories issued 2026-11-23: Balrampur (irrigation): 10.5 mm rain and mean maximum 22.2 C in the 7 days to the issue date; Bemetara (harvest): 3.8 mm rain and mean maximum 26.6 C in the 7 days to the issue date; Bilaspur (harvest): 4.0 mm rain and mean maximum 26.4 C in the 7 days to the issue date; Dhamtari (harvest): 3.8 mm rain and mean maximum 24.6 C in the 7 days to the issue date; Janjgir-Champa (harvest): 4.8 mm rain and mean maximum 25.3 C in the 7 days to the issue date; Kabirdham (harvest): 3.2 mm rain and mean maximum 26.3 C in the 7 days to the issue date.",
+      "expected": [
+        {
+          "issue_date": "2026-11-23",
+          "district_name": "Balrampur",
+          "rain_7d_mm": 10.5
+        },
+        {
+          "issue_date": "2026-11-23",
+          "district_name": "Bemetara",
+          "rain_7d_mm": 3.8
+        },
+        {
+          "issue_date": "2026-11-23",
+          "district_name": "Bilaspur",
+          "rain_7d_mm": 4.0
+        },
+        {
+          "issue_date": "2026-11-23",
+          "district_name": "Dhamtari",
+          "rain_7d_mm": 3.8
+        },
+        {
+          "issue_date": "2026-11-23",
+          "district_name": "Janjgir-Champa",
+          "rain_7d_mm": 4.8
+        },
+        {
+          "issue_date": "2026-11-23",
+          "district_name": "Kabirdham",
+          "rain_7d_mm": 3.2
+        },
+        {
+          "issue_date": "2026-11-23",
+          "district_name": "Kanker",
+          "rain_7d_mm": 3.8
+        },
+        {
+          "issue_date": "2026-11-23",
+          "district_name": "Korba",
+          "rain_7d_mm": 3.3
+        },
+        {
+          "issue_date": "2026-11-23",
+          "district_name": "Koriya",
+          "rain_7d_mm": 3.4
+        },
+        {
+          "issue_date": "2026-11-23",
+          "district_name": "Mungeli",
+          "rain_7d_mm": 4.0
+        },
+        {
+          "issue_date": "2026-11-23",
+          "district_name": "Raigarh",
+          "rain_7d_mm": 7.6
+        },
+        {
+          "issue_date": "2026-11-23",
+          "district_name": "Raipur",
+          "rain_7d_mm": 4.7
+        },
+        {
+          "issue_date": "2026-11-23",
+          "district_name": "Surajpur",
+          "rain_7d_mm": 6.0
+        },
+        {
+          "issue_date": "2026-11-23",
+          "district_name": "Surguja",
+          "rain_7d_mm": 6.0
+        }
+      ],
+      "sources": [],
+      "sql_file": "q07_weather_before_advisory.sql",
+      "params": {
+        "district_code": ""
+      },
+      "seconds": 0.024,
+      "reference": "advisory issue date from the bulletin; rain from the raw NASA POWER CSV"
+    },
+    {
+      "id": "Q8",
+      "type": "provenance",
+      "extra": false,
+      "question": "Which document and page did the Mahasamund estimate for KMS 2024-25 come from?",
+      "routed_to": "procurement_provenance",
+      "expected_intent": "procurement_provenance",
+      "routing_ok": true,
+      "decided_by": "rule",
+      "correct": true,
+      "source_traced": true,
+      "problems": [],
+      "answer": "Mahasamund KMS 2024-25: 1,245,963 metric_tonne. Source: Department of Food, Civil Supplies and Consumer Protection, document \"खरीफ विपणन वर्ष 2024-25 धान उपार्जन नीति (KMS 2024-25 paddy procurement policy)\" (https://fcs.cg.gov.in/Documents/kms%202024-25%20%20dhaan%20%20upargan%20niti.pdf), page 28, table row 5 (p28:t0:r5). Evidence: \"26 | महासमुंद | 1245963 | 272972 | 00 | सकती-35000 सारंगठ-25000. ‘ जांजगीर-25000 रायंगढ-25000 WAR-45000 STRA—45000. | 450000 | 950000 | , 29\". Read by the ocr agent (rule), confidence medium, run beaa884b, collected 2026-10-21.",
+      "expected": [
+        {
+          "district_name": "Mahasamund",
+          "value": 1245963,
+          "page_number": 28
+        }
+      ],
+      "sources": [
+        {
+          "document": "खरीफ विपणन वर्ष 2024-25 धान उपार्जन नीति (KMS 2024-25 paddy procurement policy)",
+          "page": 28
+        }
+      ],
+      "sql_file": "q08_procurement_provenance.sql",
+      "params": {
+        "district_code": "CG-MAH",
+        "kms_year": "2024-25",
+        "quantity_kind": "estimated"
+      },
+      "seconds": 0.001,
+      "reference": "appendix 3, page 28, serial 26"
+    },
+    {
+      "id": "Q9",
+      "type": "provenance",
+      "extra": false,
+      "question": "Which document, page and row gives the capacity of the first godown listed for Bijapur?",
+      "routed_to": "storage_provenance",
+      "expected_intent": "storage_provenance",
+      "routing_ok": true,
+      "decided_by": "rule",
+      "correct": true,
+      "source_traced": true,
+      "problems": [],
+      "answer": "लघु वनोपज भंडारण गोदाम बांस डिपो (बीजापुर), capacity 1,500 standard_bag (2025-26). Source: \"संघ के गोदामों का विवरण वर्ष 2025-26 (Federation godown list 2025-26)\", page 1, table row 3 (p1:t0:r3); read by the ocr agent, confidence low.",
+      "expected": [
+        {
+          "district_name": "Bijapur",
+          "capacity_value": 1500,
+          "page_number": 1
+        }
+      ],
+      "sources": [
+        {
+          "document": "संघ के गोदामों का विवरण वर्ष 2025-26 (Federation godown list 2025-26)",
+          "page": 1
+        }
+      ],
+      "sql_file": "q09_storage_provenance.sql",
+      "params": {
+        "district_code": "CG-BIJ"
+      },
+      "seconds": 0.001,
+      "reference": "CGMFP godown list 2025-26, page 1, first data row (1500 standard bags)"
+    },
+    {
+      "id": "Q10",
+      "type": "provenance",
+      "extra": false,
+      "question": "Where does the Rs 2300 per quintal support price for KMS 2024-25 come from?",
+      "routed_to": "rate_provenance",
+      "expected_intent": "rate_provenance",
+      "routing_ok": true,
+      "decided_by": "rule",
+      "correct": true,
+      "source_traced": true,
+      "problems": [],
+      "answer": "Rs 2,300/quintal is the KMS 2024-25 support price for paddy (common). Source: \"खरीफ विपणन वर्ष 2024-25 धान उपार्जन नीति (KMS 2024-25 paddy procurement policy)\", page 1. Evidence: \"धान कॉमन - रूपए 2300 प्रति क्विंटल\". Extracted by the ocr agent with the model (models/adapters/cg-agri-extract-v1), confidence low.",
+      "expected": [
+        {
+          "kms_year": "2024-25",
+          "declared_rate_per_quintal": 2300,
+          "page_number": 1
+        }
+      ],
+      "sources": [
+        {
+          "document": "खरीफ विपणन वर्ष 2024-25 धान उपार्जन नीति (KMS 2024-25 paddy procurement policy)",
+          "page": 1
+        }
+      ],
+      "sql_file": "q10_rate_provenance.sql",
+      "params": {
+        "rate": 2300.0,
+        "kms_year": "2024-25"
+      },
+      "seconds": 0.0,
+      "reference": "FCS KMS 2024-25 paddy procurement policy, page 1"
+    },
+    {
+      "id": "Q11",
+      "type": "spatio-temporal",
+      "extra": true,
+      "question": "How did kharif rainfall change by district between 2023 and 2024?",
+      "routed_to": "rainfall_change",
+      "expected_intent": "rainfall_change",
+      "routing_ok": true,
+      "decided_by": "rule",
+      "correct": true,
+      "source_traced": null,
+      "problems": [],
+      "answer": "Kharif (June-October) rainfall 2023 to 2024, largest falls first: Sarangarh-Bilaigarh -18.3% (1,349 -> 1,102 mm); Mahasamund -17.6% (1,450 -> 1,196 mm); Baloda Bazar -15.6% (1,451 -> 1,224 mm); Raipur -15.6% (1,451 -> 1,224 mm); Durg -12.5% (1,505 -> 1,317 mm). Largest rise: Sukma +36.3%.",
+      "expected": [
+        {
+          "district_name": "Sarangarh-Bilaigarh",
+          "change_pct": -18.3
+        },
+        {
+          "district_name": "Mahasamund",
+          "change_pct": -17.6
+        },
+        {
+          "district_name": "Baloda Bazar",
+          "change_pct": -15.6
+        }
+      ],
+      "sources": [],
+      "sql_file": "q11_rainfall_change_by_district.sql",
+      "params": {
+        "year_a": "2023",
+        "year_b": "2024"
+      },
+      "seconds": 0.012,
+      "reference": "NASA POWER raw CSV, June-October of each year"
+    },
+    {
+      "id": "Q12",
+      "type": "spatial",
+      "extra": true,
+      "question": "Which districts with large paddy estimates have the fewest warehouse branches?",
+      "routed_to": "storage_vs_procurement",
+      "expected_intent": "storage_vs_procurement",
+      "routing_ok": true,
+      "decided_by": "rule",
+      "correct": null,
+      "source_traced": null,
+      "problems": [],
+      "answer": "KMS 2024-25 estimate vs listed storage, largest estimates first: Mahasamund 1,245,963 t, 4 CGSWC branches; Bemetara 1,031,939 t, 3 CGSWC branches; Baloda Bazar 962,910 t, 2 CGSWC branches; Balod 826,617 t, 4 CGSWC branches; Raipur 787,671 t, 6 CGSWC branches; Bilaspur 780,348 t, 4 CGSWC branches; Rajnandgaon 773,756 t, 4 CGSWC branches; Janjgir-Champa 707,437 t, 3 CGSWC branches. Districts with an estimate but no CGSWC branch resolved: Mohla-Manpur-Ambagarh Chowki.",
+      "expected": null,
+      "sources": [],
+      "sql_file": "q03_storage_vs_procurement.sql",
+      "params": {
+        "kms_year": "2024-25"
+      },
+      "seconds": 0.001,
+      "reference": "routing only (CGSWC branch towns resolved through the gazetteer)"
+    },
+    {
+      "id": "Q13",
+      "type": "temporal",
+      "extra": true,
+      "question": "Were mandi prices for paddy below the MSP during the procurement season?",
+      "routed_to": "price_vs_msp",
+      "expected_intent": "price_vs_msp",
+      "routing_ok": true,
+      "decided_by": "rule",
+      "correct": null,
+      "source_traced": null,
+      "problems": [],
+      "answer": "No mandi prices are loaded (the price sources need a data.gov.in key; Agmarknet requires a CAPTCHA). The query runs as soon as prices are collected.",
+      "expected": null,
+      "sources": [],
+      "sql_file": "q14_modal_price_vs_msp.sql",
+      "params": {
+        "commodity": "paddy"
+      },
+      "seconds": 0.001,
+      "reference": "needs the data.gov.in price sources (routing only until a key is configured)"
+    }
+  ]
+}

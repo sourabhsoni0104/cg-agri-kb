@@ -1,0 +1,39 @@
+{
+  "db": "db/snapshots/agri_v3.db",
+  "rows": 18358,
+  "ok": 18358,
+  "accuracy": 1.0,
+  "by_agent": {
+    "document / advisories (model)": {
+      "ok": 15,
+      "n": 15,
+      "accuracy": 1.0
+    },
+    "ocr / procurement (model)": {
+      "ok": 7,
+      "n": 7,
+      "accuracy": 1.0
+    },
+    "ocr / procurement (rule)": {
+      "ok": 66,
+      "n": 66,
+      "accuracy": 1.0
+    },
+    "ocr / storage (rule)": {
+      "ok": 316,
+      "n": 316,
+      "accuracy": 1.0
+    },
+    "structured_data / weather_observation (api)": {
+      "ok": 17853,
+      "n": 17853,
+      "accuracy": 1.0
+    },
+    "web_table / storage (rule)": {
+      "ok": 101,
+      "n": 101,
+      "accuracy": 1.0
+    }
+  },
+  "failures": []
+}

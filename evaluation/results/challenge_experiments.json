@@ -1,0 +1,292 @@
+{
+  "E1_probe_labels": {
+    "adhoc_5e9ff07f.pdf": {
+      "no_text_layer": 20
+    },
+    "adhoc_6db8319e.pdf": {
+      "unicode_text": 4
+    },
+    "adhoc_dfe11f09.pdf": {
+      "no_text_layer": 46
+    },
+    "adhoc_ee7be326.pdf": {
+      "no_text_layer": 1
+    },
+    "fcs_kms_2023_24_paddy_maize_policy_6c4534d3.pdf": {
+      "no_text_layer": 67
+    },
+    "fcs_kms_2024_25_paddy_policy_e754a8b4.pdf": {
+      "no_text_layer": 47
+    },
+    "cgmfp_godown_list_2025_26_f7dee8f0.pdf": {
+      "no_text_layer": 8
+    },
+    "cgmfp_tendu_gazette_2026_8d351118.pdf": {
+      "legacy_krutidev": 1,
+      "unicode_text": 1
+    },
+    "descg_gsdp_press_note_2025_26_092e20ea.pdf": {
+      "unicode_text": 3,
+      "legacy_krutidev": 2
+    },
+    "imd_raipur_agromet_bulletin_latest_4bf7cbae.pdf": {
+      "unicode_text": 12,
+      "legacy_krutidev": 2,
+      "image_only": 3
+    }
+  },
+  "E2_kruti_conversion": {
+    "page_8": {
+      "raw_vs_ocr": 0.047,
+      "converted_vs_ocr": 0.804
+    },
+    "page_9": {
+      "raw_vs_ocr": 0.011,
+      "converted_vs_ocr": 0.774
+    }
+  },
+  "E3_broken_unicode": {
+    "pymupdf_text_layer_cer": 0.296,
+    "pdfplumber_text_layer_cer": 0.543,
+    "tesseract_hin_cer": 0.543,
+    "tesseract_hin_eng_cer": 0.617,
+    "note": "text layer keeps 19.10.2026; OCR reads it as 9.0.20"
+  },
+  "E4_table_digits": {
+    "cells": 49,
+    "hin_eng_psm6_exact": 25,
+    "digit_recipe_exact": 49,
+    "hin_errors": [
+      [
+        1500,
+        500
+      ],
+      [
+        19000,
+        9000
+      ],
+      [
+        19000,
+        9000
+      ],
+      [
+        16000,
+        6000
+      ],
+      [
+        19000,
+        9000
+      ],
+      [
+        19000,
+        9000
+      ],
+      [
+        2000,
+        3000
+      ],
+      [
+        1338,
+        338
+      ],
+      [
+        10276,
+        276
+      ],
+      [
+        1800,
+        800
+      ],
+      [
+        19185,
+        985
+      ],
+      [
+        1030,
+        30
+      ]
+    ]
+  },
+  "E5_prose_digits": {
+    "checks": 16,
+    "page_read_only": 7,
+    "with_reread": 16,
+    "detail": [
+      {
+        "doc": "fcs_kms_2024_25_paddy_policy_e",
+        "page": 1,
+        "value": "19.07.2024",
+        "page_read": false,
+        "reread": true
+      },
+      {
+        "doc": "fcs_kms_2024_25_paddy_policy_e",
+        "page": 1,
+        "value": "14 नवंबर",
+        "page_read": false,
+        "reread": true
+      },
+      {
+        "doc": "fcs_kms_2024_25_paddy_policy_e",
+        "page": 1,
+        "value": "31 जनवरी",
+        "page_read": false,
+        "reread": true
+      },
+      {
+        "doc": "fcs_kms_2024_25_paddy_policy_e",
+        "page": 1,
+        "value": "सीमा 21",
+        "page_read": false,
+        "reread": true
+      },
+      {
+        "doc": "fcs_kms_2024_25_paddy_policy_e",
+        "page": 1,
+        "value": "2300",
+        "page_read": true,
+        "reread": true
+      },
+      {
+        "doc": "fcs_kms_2024_25_paddy_policy_e",
+        "page": 1,
+        "value": "2320",
+        "page_read": true,
+        "reread": true
+      },
+      {
+        "doc": "fcs_kms_2024_25_paddy_policy_e",
+        "page": 2,
+        "value": "160 लाख",
+        "page_read": false,
+        "reread": true
+      },
+      {
+        "doc": "fcs_kms_2024_25_paddy_policy_e",
+        "page": 2,
+        "value": "2739",
+        "page_read": true,
+        "reread": true
+      },
+      {
+        "doc": "fcs_kms_2023_24_paddy_maize_po",
+        "page": 1,
+        "value": "2183",
+        "page_read": false,
+        "reread": true
+      },
+      {
+        "doc": "fcs_kms_2023_24_paddy_maize_po",
+        "page": 1,
+        "value": "2203",
+        "page_read": true,
+        "reread": true
+      },
+      {
+        "doc": "fcs_kms_2023_24_paddy_maize_po",
+        "page": 1,
+        "value": "2090",
+        "page_read": true,
+        "reread": true
+      },
+      {
+        "doc": "fcs_kms_2023_24_paddy_maize_po",
+        "page": 1,
+        "value": "20.06.2023",
+        "page_read": true,
+        "reread": true
+      },
+      {
+        "doc": "fcs_kms_2023_24_paddy_maize_po",
+        "page": 1,
+        "value": "28 फरवरी",
+        "page_read": true,
+        "reread": true
+      },
+      {
+        "doc": "fcs_kms_2023_24_paddy_maize_po",
+        "page": 2,
+        "value": "2617",
+        "page_read": false,
+        "reread": true
+      },
+      {
+        "doc": "fcs_kms_2023_24_paddy_maize_po",
+        "page": 2,
+        "value": "130 लाख",
+        "page_read": false,
+        "reread": true
+      },
+      {
+        "doc": "fcs_kms_2023_24_paddy_maize_po",
+        "page": 2,
+        "value": "10000",
+        "page_read": false,
+        "reread": true
+      }
+    ]
+  },
+  "E6_table_detection": {
+    "ours": {
+      "grid_shape": [
+        53,
+        9
+      ],
+      "seconds": 0.14
+    },
+    "img2table_error": "module 'cv2.ximgproc' has no attribute 'niBlackThreshold'"
+  },
+  "E7_osd_script": {
+    "pages": [
+      {
+        "doc": "cgmfp_godown_list_2025_26_f7de",
+        "page": 1,
+        "osd_script": "Cyrillic",
+        "osd_script_conf": 3.02,
+        "osd_rotate": 0,
+        "our_lang": "hin+eng",
+        "our_counts": {
+          "devanagari_chars": 828,
+          "latin_chars": 206
+        }
+      },
+      {
+        "doc": "fcs_kms_2024_25_paddy_policy_e",
+        "page": 1,
+        "osd_script": "Devanagari",
+        "osd_script_conf": 1.58,
+        "osd_rotate": 0,
+        "our_lang": "hin+eng",
+        "our_counts": {
+          "devanagari_chars": 1122,
+          "latin_chars": 41
+        }
+      },
+      {
+        "doc": "fcs_kms_2024_25_paddy_policy_e",
+        "page": 27,
+        "osd_script": "Devanagari",
+        "osd_script_conf": 1.03,
+        "osd_rotate": 270,
+        "our_lang": "hin+eng",
+        "our_counts": {
+          "devanagari_chars": 713,
+          "latin_chars": 170
+        }
+      }
+    ]
+  },
+  "E9_surya": {
+    "surya_version": "0.17.0",
+    "model_load_s": 4.8,
+    "table_cells_exact": 49,
+    "table_cells": 49,
+    "table_seconds": 24.9,
+    "table_errors": [],
+    "prose_values_found": 16,
+    "prose_values": 16,
+    "prose_missing": [],
+    "prose_seconds": 63.9,
+    "device": "cpu/mps (torch default)"
+  }
+}

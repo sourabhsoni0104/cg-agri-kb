@@ -1,0 +1,38 @@
+[
+ {
+  "reference": "49 table cells",
+  "method": "Tesseract hin (as shipped)",
+  "correct": 25,
+  "total": 49
+ },
+ {
+  "reference": "49 table cells",
+  "method": "Our pipeline (Tesseract + digit recipe)",
+  "correct": 49,
+  "total": 49
+ },
+ {
+  "reference": "16 prose values",
+  "method": "Tesseract hin (as shipped)",
+  "correct": 7,
+  "total": 16
+ },
+ {
+  "reference": "16 prose values",
+  "method": "Our pipeline (Tesseract + digit recipe)",
+  "correct": 16,
+  "total": 16
+ },
+ {
+  "reference": "49 table cells",
+  "method": "Surya 0.17 (transformer OCR)",
+  "correct": 49,
+  "total": 49
+ },
+ {
+  "reference": "16 prose values",
+  "method": "Surya 0.17 (transformer OCR)",
+  "correct": 16,
+  "total": 16
+ }
+]

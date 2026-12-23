@@ -1,0 +1,77 @@
+[
+ {
+  "model": "Baseline (prompt only)",
+  "metric": "Field F1",
+  "value": 0.3445
+ },
+ {
+  "model": "Baseline (prompt only)",
+  "metric": "Precision",
+  "value": 0.2993
+ },
+ {
+  "model": "Baseline (prompt only)",
+  "metric": "Recall",
+  "value": 0.4059
+ },
+ {
+  "model": "Baseline (prompt only)",
+  "metric": "Numeric acc.",
+  "value": 0.2
+ },
+ {
+  "model": "Baseline (prompt only)",
+  "metric": "Negatives invented",
+  "value": 1.0
+ },
+ {
+  "model": "QLoRA adapter v1",
+  "metric": "Field F1",
+  "value": 0.7534
+ },
+ {
+  "model": "QLoRA adapter v1",
+  "metric": "Precision",
+  "value": 0.6885
+ },
+ {
+  "model": "QLoRA adapter v1",
+  "metric": "Recall",
+  "value": 0.8317
+ },
+ {
+  "model": "QLoRA adapter v1",
+  "metric": "Numeric acc.",
+  "value": 0.7
+ },
+ {
+  "model": "QLoRA adapter v1",
+  "metric": "Negatives invented",
+  "value": 1.0
+ },
+ {
+  "model": "QLoRA adapter v2",
+  "metric": "Field F1",
+  "value": 0.3
+ },
+ {
+  "model": "QLoRA adapter v2",
+  "metric": "Precision",
+  "value": 0.9474
+ },
+ {
+  "model": "QLoRA adapter v2",
+  "metric": "Recall",
+  "value": 0.1782
+ },
+ {
+  "model": "QLoRA adapter v2",
+  "metric": "Numeric acc.",
+  "value": 0.0
+ },
+ {
+  "model": "QLoRA adapter v2",
+  "metric": "Negatives invented",
+  "value": 0.0
+ }
+]

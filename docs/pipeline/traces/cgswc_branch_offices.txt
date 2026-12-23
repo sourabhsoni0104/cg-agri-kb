@@ -1,0 +1,30 @@
+SOURCE INPUT  Chhattisgarh State Warehousing Corporation (cgswc)
+              CGSWC branch office listing
+              https://cgswc.cg.gov.in/BranchOffice  pages=None  sha256=ce59346af06e
+RUN           4f2cfe75-7879-4fd5-a324-79fb6f48df85  model=mlx-community/Llama-3.2-3B-Instruct-4bit  adapter=models/adapters/cg-agri-extract-v1
+
+DECIDE collector       select_fetch_method                [rule]  {"kind": "download", "item": "cgswc_branch_offices", "source": "cgswc"}
+CALL   collector       http_get                                   {"url": "https://cgswc.cg.gov.in/BranchOffice"}
+RESULT collector       http_get                                   {"status": "ok", "bytes": 66061, "content_type": "text/html; charset=utf-8", "attempts": 1} 304ms
+OUTPUT collector       manifest_row                               {"doc_id": "cgswc_branch_offices@ce59346a", "file": "data/raw/cgswc/cgswc_branch_offices_ce59346a.html", "pages": ""}
+DECIDE router          route                              [rule]  {"agents": ["web_table"], "modality": "html_table", "reason": "HTML markup, table parsed deterministically"}
+DECIDE supervisor      dispatch                           [rule]  {"agent": "web_table", "remaining": []}
+CALL   web_table       bs4.read_tables                            {"file": "cgswc_branch_offices_ce59346a.html"}
+RESULT web_table       bs4.read_tables                            {"status": "ok", "tables": 1, "shapes": [[142, 3]]} 21ms
+DECIDE web_table       map_table                          [rule]  {"table_index": 0, "record_type": "storage", "columns": {"facility_name": 1}, "headers": ["Sr.No.", "Branch Name", "EmailID"]}
+OUTPUT web_table       candidates                                 {"count": 141}
+DECIDE validator       validate                           [rule]  {"accepted": 101, "quarantined": 40, "reasons": {"required_field_missing:district": 40}, "subtotal_checks": 0, "subtotal_mismatches": 0}
+CALL   loader          kb.upsert_document                         {"doc_id": "cgswc_branch_offices@ce59346a"}
+RESULT loader          kb.upsert_document                         {"status": "ok", "document_id": 5}
+CALL   loader          kb.insert_facts                            {"candidates": 101}
+RESULT loader          kb.insert_facts                            {"status": "ok", "inserted": {"storage": 101}, "duplicates": 0, "conflicts": 0, "quarantined": 40} 3ms
+
+OUTPUT  storage: 101 rows. First 3:
+    {"storage_id": 317, "location_id": 199, "facility_name": "Mandirhasaud", "snapshot_date": "2026-10-26", "source_id": 9, "document_id": 5, "table_index": 0, "row_index": 1, "record_ref": "table0:row1", "evidence_text": "1 | Mandirhasaud | tscgswc@gmail.com", "agent": "web_table", "extraction_method": "rule", "confidence": "high", "natural_key": "cgswc|CG-RAI|Mandirhasaud|None|None|table0:row1"}
+    {"storage_id": 318, "location_id": 200, "facility_name": "Devbhog", "snapshot_date": "2026-10-26", "source_id": 9, "document_id": 5, "table_index": 0, "row_index": 2, "record_ref": "table0:row2", "evidence_text": "2 | Devbhog | cgswcdevbhog@gmail.com", "agent": "web_table", "extraction_method": "rule", "confidence": "high", "natural_key": "cgswc|CG-GAR|Devbhog|None|None|table0:row2"}
+    {"storage_id": 319, "location_id": 201, "facility_name": "Bhopalpatnam", "snapshot_date": "2026-10-26", "source_id": 9, "document_id": 5, "table_index": 0, "row_index": 3, "record_ref": "table0:row3", "evidence_text": "3 | Bhopalpatnam | cgswcbhopalpatnam@gmail.com", "agent": "web_table", "extraction_method": "rule", "confidence": "high", "natural_key": "cgswc|CG-BIJ|Bhopalpatnam|None|None|table0:…
+
+QUARANTINE  40 rows. First 3:
+    pNone required_field_missing:district  {"district": null, "facility_name": "Mainpur", "location": null, "agency_type": null, "capacity": null, "capacity_unit": null, "reference_year": null}
+    pNone required_field_missing:district  {"district": null, "facility_name": "Chouki", "location": null, "agency_type": null, "capacity": null, "capacity_unit": null, "reference_year": null}
+    pNone required_field_missing:district  {"district": null, "facility_name": "Thankamharia", "location": null, "agency_type": null, "capacity": null, "capacity_unit": null, "reference_year": null}

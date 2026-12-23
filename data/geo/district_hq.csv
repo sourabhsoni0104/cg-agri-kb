@@ -1,0 +1,34 @@
+district_code,district_name,hq_town,latitude,longitude,division
+CG-BAL,Balod,Balod,20.73,81.20,Durg
+CG-BBZ,Baloda Bazar,Baloda Bazar,21.66,82.16,Raipur
+CG-BRP,Balrampur,Balrampur,23.61,83.61,Surguja
+CG-BST,Bastar,Jagdalpur,19.08,82.03,Bastar
+CG-BEM,Bemetara,Bemetara,21.71,81.53,Durg
+CG-BIJ,Bijapur,Bijapur,18.79,80.82,Bastar
+CG-BIL,Bilaspur,Bilaspur,22.08,82.15,Bilaspur
+CG-DAN,Dantewada,Dantewada,18.90,81.35,Bastar
+CG-DHA,Dhamtari,Dhamtari,20.71,81.55,Raipur
+CG-DUR,Durg,Durg,21.19,81.28,Durg
+CG-GAR,Gariaband,Gariaband,20.63,82.06,Raipur
+CG-GPM,Gaurela-Pendra-Marwahi,Gaurela,22.75,81.90,Bilaspur
+CG-JAN,Janjgir-Champa,Janjgir,22.01,82.58,Bilaspur
+CG-JAS,Jashpur,Jashpur Nagar,22.88,84.14,Surguja
+CG-KAB,Kabirdham,Kawardha,22.01,81.23,Durg
+CG-KAN,Kanker,Kanker,20.27,81.49,Bastar
+CG-KCG,Khairagarh-Chhuikhadan-Gandai,Khairagarh,21.42,80.98,Durg
+CG-KON,Kondagaon,Kondagaon,19.59,81.66,Bastar
+CG-KOR,Korba,Korba,22.35,82.68,Bilaspur
+CG-KOY,Koriya,Baikunthpur,23.26,82.56,Surguja
+CG-MCB,Manendragarh-Chirmiri-Bharatpur,Manendragarh,23.21,82.20,Surguja
+CG-MAH,Mahasamund,Mahasamund,21.11,82.10,Raipur
+CG-MMC,Mohla-Manpur-Ambagarh Chowki,Mohla,20.58,80.73,Durg
+CG-MUN,Mungeli,Mungeli,22.07,81.69,Bilaspur
+CG-NAR,Narayanpur,Narayanpur,19.72,81.25,Bastar
+CG-RAI,Raipur,Raipur,21.25,81.63,Raipur
+CG-RGH,Raigarh,Raigarh,21.90,83.40,Bilaspur
+CG-RJN,Rajnandgaon,Rajnandgaon,21.10,81.03,Durg
+CG-SKT,Sakti,Sakti,22.03,82.96,Bilaspur
+CG-SBL,Sarangarh-Bilaigarh,Sarangarh,21.59,83.08,Bilaspur
+CG-SUK,Sukma,Sukma,18.39,81.66,Bastar
+CG-SRJ,Surajpur,Surajpur,23.22,82.87,Surguja
+CG-SUR,Surguja,Ambikapur,23.12,83.20,Surguja

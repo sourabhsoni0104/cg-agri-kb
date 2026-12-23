@@ -1,0 +1,233 @@
+<style>
+  #dash-root .p2 { display: grid; gap: var(--cds-gap-xl); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  #dash-root .p2 h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; text-wrap: balance; }
+  #dash-root .p2 .lede { color: var(--color-fg-muted); margin: var(--cds-gap-xs) 0 0; max-width: 70ch; }
+  #dash-root .p2 h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-sm); }
+  #dash-root .p2 .note { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: 0 0 var(--cds-gap-md); }
+  #dash-root .p2 .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr)); gap: var(--cds-gap-md); }
+  #dash-root .p2 .tile, #dash-root .p2 .card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); min-width: 0; }
+  #dash-root .p2 .tile .k { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); letter-spacing: .02em; }
+  #dash-root .p2 .tile .v { font-family: Georgia, "Times New Roman", serif; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; margin-top: var(--cds-gap-xs); }
+  #dash-root .p2 .tile .d { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-top: var(--cds-gap-xs); }
+  #dash-root .p2 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: var(--cds-gap-md); }
+  #dash-root .p2 .scroll { overflow-x: auto; }
+  #dash-root .p2 table { border-collapse: collapse; width: 100%; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+  #dash-root .p2 th, #dash-root .p2 td { text-align: left; padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+  #dash-root .p2 th { color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); }
+  #dash-root .p2 td.num { text-align: right; }
+  #dash-root .p2 td.score { text-align: center; border-radius: 4px; }
+  #dash-root .p2 .chart { position: relative; min-height: 220px; }
+  #dash-root .p2 .tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); border-radius: var(--cds-radius); box-shadow: var(--cds-shadow-popover); padding: var(--cds-pad-xs) var(--cds-pad-sm); font-size: var(--cds-font-size-caption); white-space: nowrap; }
+  #dash-root .p2 .tip .t { color: var(--cds-text-secondary); }
+  #dash-root .p2 .legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-bottom: var(--cds-gap-sm); }
+  #dash-root .p2 .sw { display: inline-block; width: .7rem; height: .7rem; border-radius: 2px; margin-right: .35rem; vertical-align: -1px; }
+  #dash-root .p2 .fail { display: flex; align-items: center; justify-content: center; gap: .4rem; min-height: 120px; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+  #dash-root .p2 .fail::before { content: ""; width: .375rem; height: .375rem; border-radius: 50%; background: var(--color-bad); }
+  #dash-root [data-dash-source-state=empty] { color: transparent; }
+  #dash-root [data-dash-source-state=refreshing] { opacity: .5; transition: opacity var(--cds-dur-slow); }
+</style>
+
+<div class="p2">
+  <header id="top">
+    <h1>Chhattisgarh AgriAgent · v2</h1>
+    <p class="lede dash-skeleton" id="takeaway" data-source="kpis" data-field="detail" data-where="metric=takeaway">—</p>
+  </header>
+
+  <section class="tiles" aria-label="Headline figures">
+    <div class="tile"><div class="k">Inputs completed without manual help</div><div class="v dash-skeleton" data-source="kpis" data-field="display" data-where="metric=automation">—</div><div class="d" data-source="kpis" data-field="detail" data-where="metric=automation">—</div></div>
+    <div class="tile"><div class="k">Task completion</div><div class="v dash-skeleton" data-source="kpis" data-field="display" data-where="metric=task_completion">—</div><div class="d" data-source="kpis" data-field="detail" data-where="metric=task_completion">—</div></div>
+    <div class="tile"><div class="k">Tool selection</div><div class="v dash-skeleton" data-source="kpis" data-field="display" data-where="metric=tool_selection">—</div><div class="d" data-source="kpis" data-field="detail" data-where="metric=tool_selection">—</div></div>
+    <div class="tile"><div class="k">Value accuracy</div><div class="v dash-skeleton" data-source="kpis" data-field="display" data-where="metric=value_accuracy">—</div><div class="d" data-source="kpis" data-field="detail" data-where="metric=value_accuracy">—</div></div>
+    <div class="tile"><div class="k">Groundedness</div><div class="v dash-skeleton" data-source="kpis" data-field="display" data-where="metric=groundedness">—</div><div class="d" data-source="kpis" data-field="detail" data-where="metric=groundedness">—</div></div>
+    <div class="tile"><div class="k">Rows in the knowledge base</div><div class="v dash-skeleton" data-source="kpis" data-field="display" data-where="metric=rows_loaded">—</div><div class="d" data-source="kpis" data-field="detail" data-where="metric=rows_loaded">—</div></div>
+  </section>
+
+  <section class="card" id="workflow">
+    <h2>Workflow evaluation by case</h2>
+    <p class="note">Every fetch plan item run on a fresh database with the adapted model. Scores 0 to 1 against references taken from the documents; a dash means the evaluator does not apply to that case.</p>
+    <div class="scroll"><table id="wf" data-source="workflow_cases" data-row-key="case">
+      <thead><tr>
+        <th data-field="case">Case</th><th data-field="group">Agent group</th><th data-field="status">Status</th>
+        <th data-field="task_completion">Task</th><th data-field="tool_selection">Tool sel.</th>
+        <th data-field="tool_input_accuracy">Tool input</th><th data-field="tool_call_success">Tool calls</th>
+        <th data-field="groundedness">Grounded</th><th data-field="trajectory_superset">Trajectory</th>
+        <th data-field="record_coverage">Coverage</th><th data-field="value_accuracy">Values</th>
+      </tr></thead><tbody></tbody>
+    </table></div>
+  </section>
+
+  <section class="grid">
+    <div class="card" id="models">
+      <h2>Adapter vs baseline on the held out set</h2>
+      <p class="note">17 real spans (8 procurement, 9 advisory, 5 negatives), model output before any pipeline check. Same base model, prompt and spans; only the adapter differs.</p>
+      <div class="legend" id="models-legend"></div>
+      <div class="chart" id="models-chart" data-source="models"></div>
+    </div>
+    <div class="card" id="ocr">
+      <h2>Digits on scanned Hindi pages</h2>
+      <p class="note">Exact values recovered against references read off the page images: 49 godown capacity cells and 16 prose values on two FCS policies.</p>
+      <div class="legend" id="ocr-legend"></div>
+      <div class="chart" id="ocr-chart" data-source="ocr_experiments"></div>
+    </div>
+  </section>
+
+  <section class="card" id="unseen">
+    <h2>Unseen documents, processed cold</h2>
+    <p class="note">Four documents never used in development, the held out set or training. Every loaded row was checked against its page.</p>
+    <div class="scroll"><table id="un" data-source="unseen" data-row-key="document">
+      <thead><tr><th data-field="document">Document</th><th data-field="language">Language</th><th data-field="form">Form</th>
+        <th data-field="status">Status</th><th data-field="rows_loaded">Rows loaded</th><th data-field="rows_correct">Rows correct</th>
+        <th data-field="quarantined">Quarantined</th><th data-field="seconds">Seconds</th></tr></thead><tbody></tbody>
+    </table></div>
+  </section>
+
+  <section class="grid">
+    <div class="card" id="estimates">
+      <h2>Estimated paddy procurement by district, KMS 2024-25</h2>
+      <p class="note">Read by the OCR agent from a rotated scanned appendix of the FCS policy; tonnes as published.</p>
+      <div class="chart" id="est-chart" data-source="estimates"></div>
+    </div>
+    <div class="card" id="kb">
+      <h2>Support prices by season</h2>
+      <p class="note">State level policy rows extracted from the FCS orders and the DES notification.</p>
+      <div class="scroll"><table id="msp" data-source="msp" data-row-key="kms,commodity,variety">
+        <thead><tr><th data-field="kms">Season</th><th data-field="commodity">Crop</th><th data-field="variety">Variety</th><th data-field="msp">Rs / quintal</th><th data-field="source">From</th></tr></thead><tbody></tbody>
+      </table></div>
+      <h2 style="margin-top: var(--cds-gap-lg)">Why rows were quarantined</h2>
+      <p class="note">Rows that failed validation are kept with a reason, never dropped.</p>
+      <div class="chart" id="q-chart" data-source="quarantine" style="min-height: 160px"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+(() => {
+  const fmt = d3.format(',');
+  const pct = d3.format('.2f');
+  const status = (id) => dash.data(id);
+  const fail = (el) => { el.innerHTML = ''; const d = document.createElement('div'); d.className = 'fail'; d.textContent = 'Failed to load'; el.appendChild(d); };
+  const num = (x) => (x === null || x === undefined || x === '') ? null : Number(x);
+
+  function tooltip(box) {
+    let t = box.querySelector('.tip');
+    if (!t) { t = document.createElement('div'); t.className = 'tip'; t.hidden = true; box.appendChild(t); }
+    return {
+      show(html, x, y) {
+        t.replaceChildren(...html); t.hidden = false;
+        const w = box.clientWidth, tw = t.offsetWidth;
+        t.style.left = Math.max(0, Math.min(w - tw, x + 12)) + 'px'; t.style.top = Math.max(0, y - 10) + 'px';
+      },
+      hide() { t.hidden = true; }
+    };
+  }
+  const line = (cls, text) => { const s = document.createElement('div'); if (cls) s.className = cls; s.textContent = text; return s; };
+
+  function bars(box, rows, groups, series, colors, opts = {}) {
+    box.querySelectorAll('svg').forEach(s => s.remove());
+    const w = box.clientWidth || 600, h = opts.height || 240, m = {t: 8, r: 8, b: 44, l: 36};
+    const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${w} ${h}`);
+    const x0 = d3.scaleBand(groups, [m.l, w - m.r]).padding(0.25);
+    const x1 = d3.scaleBand(series, [0, x0.bandwidth()]).padding(0.12);
+    const y = d3.scaleLinear([0, opts.max || 1], [h - m.b, m.t]);
+    svg.append('g').selectAll('line').data(y.ticks(4)).join('line')
+      .attr('x1', m.l).attr('x2', w - m.r).attr('y1', d => y(d)).attr('y2', d => y(d)).attr('stroke', 'var(--cds-chart-grid)');
+    const ya = svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat(opts.tick || d3.format('.1f')).tickSize(0));
+    ya.attr('font-size', null).attr('font-family', null).select('.domain').remove();
+    ya.selectAll('text').attr('fill', 'var(--color-fg-muted)').attr('font-size', 'var(--cds-font-size-caption)');
+    const xa = svg.append('g').attr('transform', `translate(0,${h - m.b})`).call(d3.axisBottom(x0).tickSize(0).tickPadding(8));
+    xa.attr('font-size', null).attr('font-family', null).select('.domain').attr('stroke', 'var(--cds-chart-axis)');
+    xa.selectAll('text').attr('fill', 'var(--color-fg-muted)').attr('font-size', 'var(--cds-font-size-caption)');
+    const tip = tooltip(box);
+    svg.append('g').selectAll('rect').data(rows).join('rect')
+      .attr('x', d => x0(d.group) + x1(d.series)).attr('width', x1.bandwidth())
+      .attr('y', d => y(Math.max(0, d.value))).attr('height', d => y(0) - y(Math.max(0, d.value)))
+      .attr('rx', 4).attr('fill', d => colors[series.indexOf(d.series)])
+      .on('mousemove', (ev, d) => { const [px, py] = d3.pointer(ev, box); tip.show([line('t', d.group), line('', `${d.series}: ${d.label}`)], px, py); })
+      .on('mouseleave', () => tip.hide());
+  }
+
+  function legend(el, series, colors) {
+    el.replaceChildren(...series.map((s, i) => { const span = document.createElement('span'); const sw = document.createElement('span'); sw.className = 'sw'; sw.style.background = colors[i]; span.append(sw, document.createTextNode(s)); return span; }));
+  }
+
+  function hbars(box, rows, key, val, color, fmtv) {
+    box.querySelectorAll('svg').forEach(s => s.remove());
+    const w = box.clientWidth || 600, rowH = 22, h = rows.length * rowH + 16;
+    const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${w} ${h}`);
+    const probe = svg.append('text').attr('font-size', 'var(--cds-font-size-caption)');
+    let lw = 0; rows.forEach(r => { probe.text(r[key]); lw = Math.max(lw, probe.node().getComputedTextLength()); }); probe.remove();
+    const vw = 64, x = d3.scaleLinear([0, d3.max(rows, r => r[val]) || 1], [lw + 12, w - vw]);
+    const g = svg.selectAll('g').data(rows).join('g').attr('transform', (d, i) => `translate(0,${i * rowH + 8})`);
+    g.append('text').attr('x', lw + 4).attr('y', 12).attr('text-anchor', 'end').attr('fill', 'var(--color-fg)').attr('font-size', 'var(--cds-font-size-caption)').text(d => d[key]);
+    g.append('rect').attr('x', lw + 12).attr('y', 3).attr('height', 13).attr('rx', 4).attr('width', d => Math.max(1, x(d[val]) - lw - 12)).attr('fill', color);
+    g.append('text').attr('x', d => x(d[val]) + 6).attr('y', 13).attr('fill', 'var(--color-fg-muted)').attr('font-size', 'var(--cds-font-size-caption)').attr('font-variant-numeric', 'tabular-nums').text(d => fmtv(d[val]));
+  }
+
+  const scoreColor = (v) => v === null ? 'transparent' : v >= 0.95 ? 'color-mix(in srgb, var(--color-ok) 18%, transparent)' : v >= 0.7 ? 'color-mix(in srgb, var(--color-warn) 18%, transparent)' : 'color-mix(in srgb, var(--color-bad) 18%, transparent)';
+
+  dash.onData(() => {
+    // headline
+    const k = status('kpis');
+    const tiles = document.querySelectorAll('.tile .v, .tile .d');
+    if (k.status === 'ok') {
+      const by = Object.fromEntries(k.data.map(r => [r.metric, r]));
+      document.querySelectorAll('[data-source="kpis"][data-where]').forEach(el => {
+        const m = el.getAttribute('data-where').split('=')[1]; const r = by[m];
+        el.textContent = r ? r[el.getAttribute('data-field')] : '—'; el.classList.remove('dash-skeleton');
+      });
+      const t = by['takeaway']; const tk = document.getElementById('takeaway'); tk.textContent = t ? t.detail : '—'; tk.classList.remove('dash-skeleton');
+    } else if (k.status !== 'loading') { tiles.forEach(el => el.classList.remove('dash-skeleton')); }
+
+    // workflow table
+    const wf = status('workflow_cases'); const tb = document.querySelector('#wf tbody');
+    if (wf.status === 'ok') {
+      const cols = ['case','group','status','task_completion','tool_selection','tool_input_accuracy','tool_call_success','groundedness','trajectory_superset','record_coverage','value_accuracy'];
+      tb.replaceChildren(...wf.data.map(r => { const tr = document.createElement('tr');
+        cols.forEach((c, i) => { const td = document.createElement('td'); const v = r[c];
+          if (i >= 3) { const n = num(v); td.className = 'score'; td.textContent = n === null ? '–' : pct(n); td.style.background = scoreColor(n); }
+          else td.textContent = v; tr.appendChild(td); }); return tr; }));
+    } else if (wf.status === 'error') { tb.replaceChildren(); }
+
+    // models chart
+    const md = status('models'); const mbox = document.getElementById('models-chart');
+    if (md.status === 'ok') {
+      const series = [...new Set(md.data.map(r => r.model))]; const groups = [...new Set(md.data.map(r => r.metric))];
+      const colors = series.map((s, i) => dash.colors[i]);
+      legend(document.getElementById('models-legend'), series, colors);
+      bars(mbox, md.data.map(r => ({group: r.metric, series: r.model, value: num(r.value), label: pct(num(r.value))})), groups, series, colors);
+    } else if (md.status === 'error') fail(mbox);
+
+    // ocr chart
+    const oc = status('ocr_experiments'); const obox = document.getElementById('ocr-chart');
+    if (oc.status === 'ok') {
+      const series = [...new Set(oc.data.map(r => r.method))]; const groups = [...new Set(oc.data.map(r => r.reference))];
+      const colors = series.map((s, i) => i === series.length - 1 ? dash.colors[0] : (i === 0 ? 'var(--cds-chart-muted)' : dash.colors[2]));
+      legend(document.getElementById('ocr-legend'), series, colors);
+      bars(obox, oc.data.map(r => ({group: r.reference, series: r.method, value: num(r.correct) / num(r.total), label: `${r.correct} of ${r.total}`})), groups, series, colors, {tick: d3.format('.0%')});
+    } else if (oc.status === 'error') fail(obox);
+
+    // unseen table
+    const un = status('unseen'); const ub = document.querySelector('#un tbody');
+    if (un.status === 'ok') {
+      const cols = ['document','language','form','status','rows_loaded','rows_correct','quarantined','seconds'];
+      ub.replaceChildren(...un.data.map(r => { const tr = document.createElement('tr');
+        cols.forEach((c, i) => { const td = document.createElement('td'); td.textContent = i >= 4 ? fmt(num(r[c])) : r[c]; if (i >= 4) td.className = 'num'; tr.appendChild(td); }); return tr; }));
+    }
+
+    // estimates
+    const es = status('estimates'); const ebox = document.getElementById('est-chart');
+    if (es.status === 'ok') hbars(ebox, es.data.map(r => ({district: r.district, t: num(r.tonnes)})), 'district', 't', dash.colors[0], d3.format(','));
+    else if (es.status === 'error') fail(ebox);
+
+    // msp
+    const ms = status('msp'); const mb = document.querySelector('#msp tbody');
+    if (ms.status === 'ok') mb.replaceChildren(...ms.data.map(r => { const tr = document.createElement('tr');
+      ['kms','commodity','variety','msp','source'].forEach((c, i) => { const td = document.createElement('td'); td.textContent = c === 'msp' ? fmt(num(r[c])) : r[c]; if (c === 'msp') td.className = 'num'; tr.appendChild(td); }); return tr; }));
+
+    // quarantine
+    const qq = status('quarantine'); const qbox = document.getElementById('q-chart');
+    if (qq.status === 'ok') hbars(qbox, qq.data.map(r => ({reason: r.reason, n: num(r.rows)})), 'reason', 'n', 'var(--cds-chart-muted)', d3.format(','));
+    else if (qq.status === 'error') fail(qbox);
+  });
+})();
+</script>

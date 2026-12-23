@@ -1,0 +1,20 @@
+Extract {record_type} records from this passage of a Chhattisgarh government document.
+
+Return one JSON object: {{"records": [ ... ]}}. Each record has exactly these keys:
+{field_notes}
+
+Rules:
+1. Only extract what the passage states. If a field is not stated, use null. Do not infer,
+   do not carry values between records, do not use typical values. A null is a correct answer.
+2. If the passage contains no {record_type} information, return {{"records": []}}.
+3. Numbers as numbers, without thousands separators or unit words. Units go in their own field.
+4. Do not convert units. Report the figure and unit as the passage states them.
+5. Names (districts, crops, godowns) exactly as written, in the passage's script.
+6. Dates as YYYY-MM-DD.
+7. Output only the JSON object. No explanation, no markdown.
+
+Context (from the document, not this passage): {context}
+Document language: {language}
+
+Passage:
+{text}

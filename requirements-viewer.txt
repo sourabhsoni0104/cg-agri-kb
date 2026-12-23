@@ -1,0 +1,2 @@
+# Optional: SQL viewer in the browser (python -m scripts.sql_viewer)
+datasette>=0.65

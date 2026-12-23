@@ -1,0 +1,58 @@
+[
+ {
+  "kms": "2023-24",
+  "commodity": "Maize",
+  "variety": "-",
+  "msp": 2090.0,
+  "source": "cg_fcs_procurement_policy"
+ },
+ {
+  "kms": "2023-24",
+  "commodity": "Paddy",
+  "variety": "common",
+  "msp": 2183.0,
+  "source": "cg_fcs_procurement_policy"
+ },
+ {
+  "kms": "2023-24",
+  "commodity": "Paddy",
+  "variety": "grade_a",
+  "msp": 2203.0,
+  "source": "cg_fcs_procurement_policy"
+ },
+ {
+  "kms": "2024-25",
+  "commodity": "Paddy",
+  "variety": "common",
+  "msp": 2300.0,
+  "source": "cg_fcs_procurement_policy"
+ },
+ {
+  "kms": "2024-25",
+  "commodity": "Paddy",
+  "variety": "grade_a",
+  "msp": 2320.0,
+  "source": "cg_fcs_procurement_policy"
+ },
+ {
+  "kms": "2026-27",
+  "commodity": "Maize",
+  "variety": "-",
+  "msp": 2410.0,
+  "source": "DES notification (unseen run)"
+ },
+ {
+  "kms": "2026-27",
+  "commodity": "Paddy",
+  "variety": "common",
+  "msp": 2441.0,
+  "source": "DES notification (unseen run)"
+ },
+ {
+  "kms": "2026-27",
+  "commodity": "Paddy",
+  "variety": "grade_a",
+  "msp": 2461.0,
+  "source": "DES notification (unseen run)"
+ }
+]

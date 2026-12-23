@@ -1,0 +1,39 @@
+digraph G {
+  rankdir=LR; splines=spline; nodesep=0.28; ranksep=0.42;
+  graph [fontname="Helvetica", fontsize=11, bgcolor="white", pad=0.2];
+  node  [fontname="Helvetica", fontsize=10, shape=box, style="rounded,filled", color="#9aa5b1", fillcolor="#f5f7fa", penwidth=1.0];
+  edge  [fontname="Helvetica", fontsize=8.5, color="#6b7785", arrowsize=0.6];
+
+  subgraph cluster_src { label="Sources (36 inventoried; 9 collected)"; style="rounded,dashed"; color="#c9d1d9"; fontcolor="#1f2933";
+    s1 [label="FCS KMS policies\nscanned Hindi PDF"];
+    s2 [label="CGMFP godown list\nscanned Hindi table"];
+    s3 [label="IMD Raipur bulletin\nmixed Hindi/English PDF\n(Kruti Dev, image pages)"];
+    s4 [label="CGSWC branches\nHTML table"];
+    s5 [label="NASA POWER\nREST API (33 points)"];
+    s6 [label="data.gov.in prices\nAPI (key)  ·  Agmarknet\n(CAPTCHA: manual)", fillcolor="#fbf3e8", color="#d8b27a"];
+  }
+  col [label="Collector agent\nrobots.txt · 3 s/host · retries\nsha256 · manifest row", fillcolor="#e8f1fb", color="#2f6db5"];
+  rt  [label="Router / supervisor\n(LangGraph)\nper-page text-layer probe:\nunicode · Kruti Dev · scan", fillcolor="#e8f1fb", color="#2f6db5"];
+  subgraph cluster_ag { label="Extraction agents"; style="rounded"; color="#c9d1d9";
+    sd  [label="Structured data\n(pandas; rule)"];
+    wt  [label="Web table\n(BeautifulSoup; rule)"];
+    doc [label="Document\ntext layer · Kruti Dev→Unicode\n+ LLM (prose)"];
+    ocr [label="OCR\nTesseract grid (fast path)\n+ Surya table engine\n+ LLM (prose)"];
+  }
+  llm [label="Llama 3.2 3B Instruct (4-bit, MLX)\n+ QLoRA adapter v1\nprose extraction · header mapping\nquery routing (fallback)", shape=box, fillcolor="#fdeeea", color="#c2532b"];
+  val [label="Validator\nschema · units · districts\nsubtotals · column totals\ngrounding", fillcolor="#eaf6f0", color="#1b7f5b"];
+  ld  [label="Loader\nnatural keys · dedup\nconflict → quarantine", fillcolor="#eaf6f0", color="#1b7f5b"];
+  kb  [label="SQLite knowledge base\n5 fact tables + provenance\nrun / agent_step trace", shape=cylinder, fillcolor="#f0f3f6", color="#1f2933"];
+  q   [label="Query agent\nquestion → catalogue query\n→ answer + document/page", fillcolor="#e8f1fb", color="#2f6db5"];
+  an  [label="Analytics\nmaps · relationships", fillcolor="#f5f7fa"];
+  qq  [label="quarantine\n(reason, page)", shape=note, fillcolor="#fbf3e8", color="#d8b27a"];
+
+  {s1 s2 s3 s4 s5 s6} -> col;
+  col -> rt [label="artifact"];
+  rt -> sd [label="api_csv"]; rt -> wt [label="html"]; rt -> doc [label="text pages"]; rt -> ocr [label="scanned pages"];
+  doc -> ocr [label="escalate after\n2 failures", style=dashed];
+  llm -> doc [dir=both, style=dashed, color="#c2532b"]; llm -> ocr [dir=both, style=dashed, color="#c2532b"];
+  {sd wt doc ocr} -> val [label="candidates"];
+  val -> ld [label="accepted"]; val -> qq [label="rejected", style=dashed];
+  ld -> kb; kb -> q; kb -> an; llm -> q [style=dashed, color="#c2532b"];
+}

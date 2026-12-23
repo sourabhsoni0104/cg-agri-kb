@@ -1,0 +1,10 @@
+# Optional, separate environment (.venv-exp): open source OCR compared in
+# evaluation/experiments and used by the OCR agent as a second opinion on
+# uncertain cells. Kept apart because surya pins Pillow / transformers
+# versions the pipeline does not use.
+#   python3.12 -m venv .venv-exp && .venv-exp/bin/pip install -r requirements-experiments.txt
+surya-ocr==0.17.0
+transformers>=4.51,<5
+pymupdf>=1.24
+opencv-python-headless>=4.9
+# easyocr>=1.7   # tested (E8) but its model weights could not be downloaded from our network
